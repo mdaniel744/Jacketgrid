@@ -1,0 +1,421 @@
+.page-checkout.wrap,
+.page-order.wrap {
+  max-width: 1120px;
+}
+.page-checkout .pageTitle,
+.page-order .pageTitle {
+  font-size: clamp(36px, 3.8vw, 56px);
+  margin: 18px 0 22px;
+}
+.commerceFlow,
+.flowGrid {
+  min-width: 0;
+}
+.checkoutSteps {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr 1fr;
+  gap: 6px;
+  margin-bottom: 32px;
+  scroll-margin-top: 130px;
+}
+.checkoutSteps:focus {
+  outline: none;
+}
+.checkoutSteps li {
+  border-bottom: 3px solid var(--line);
+}
+.checkoutSteps li.reached {
+  border-color: var(--ink);
+}
+.checkoutSteps li[aria-current] {
+  border-color: var(--red);
+}
+.checkoutSteps button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.checkoutSteps button:disabled {
+  opacity: 1;
+  color: #72716d;
+}
+.checkoutSteps .reached button {
+  color: var(--ink);
+}
+.checkoutSteps span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: var(--fog);
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 50%;
+  color: inherit;
+}
+.checkoutSteps .reached span {
+  background: var(--ink);
+  color: white;
+}
+.checkoutSteps [aria-current] span {
+  background: var(--red);
+}
+.checkout.flowGrid {
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 70px);
+}
+.flowGrid > aside,
+.flowGrid > section,
+.flowGrid fieldset {
+  min-width: 0;
+}
+.flowGrid fieldset[hidden] {
+  display: none;
+}
+.flowGrid aside {
+  background: #f3f2ef;
+  padding: clamp(18px, 2.3vw, 32px);
+}
+.flowGrid h2,
+.checkout.flowGrid h2:not(:first-child) {
+  font-size: clamp(24px, 2.1vw, 30px);
+  margin: 0 0 16px;
+}
+.flowGrid .flowTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.flowGrid .flowTitle h2 {
+  margin: 0;
+}
+.flowTitle h2 span {
+  color: #73716e;
+  font-size: 0.78em;
+}
+.flowTitle .under,
+.flowGrid .under {
+  font-size: 13px;
+  font-weight: 600;
+}
+.flowTitle .under {
+  white-space: nowrap;
+}
+.checkout.flowGrid .shippingTitle,
+.checkout.flowGrid fieldset > h2:not(:first-child) {
+  margin-top: 24px;
+}
+.flowGrid .flowIntro {
+  font-size: 14px;
+  margin: -6px 0 18px;
+  line-height: 1.55;
+}
+.flowGrid .formgrid label > span {
+  color: #666;
+  font-weight: 400;
+}
+.flowGrid .formgrid label {
+  margin-bottom: 15px;
+}
+.flowGrid .sameBilling {
+  margin: 2px 0 20px;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+}
+.flowGrid .sameBilling input,
+.flowGrid input[type="radio"] {
+  margin: 0;
+}
+.flowGrid .flowOption {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 62px;
+  padding: 15px 16px;
+  border: 1px solid #d6d5d2;
+  margin-bottom: 9px;
+  background: white;
+  cursor: pointer;
+  line-height: 1.35;
+  font-size: 15px;
+}
+.flowOption b {
+  margin-left: auto;
+}
+.flowOption small {
+  font-weight: 400;
+  margin-top: 3px;
+  font-size: 13px;
+}
+.flowOption:has(input:checked) {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.flowGrid .flowOption:hover {
+  border-color: var(--ink);
+}
+.flowGrid .checkoutActions {
+  margin-top: 9px;
+}
+.flowGrid .btn {
+  min-height: 52px;
+  gap: 14px;
+}
+.checkoutBack {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 16px auto 0;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 5px 0;
+}
+.checkoutBack:hover,
+.receiptTools button:hover {
+  color: var(--red);
+}
+.chargeNotice {
+  text-align: center;
+  margin-top: 12px;
+  color: #464440;
+}
+.flowGrid .checkoutPolicies {
+  display: flex;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  margin: 22px 0 0;
+}
+.flowGrid .checkoutPolicies a {
+  font-size: 12px;
+  font-weight: 400;
+}
+.checkoutLines {
+  margin: 8px 0 18px;
+}
+.checkoutLine {
+  padding: 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid #deddd9;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.checkoutLine > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.checkoutLine small {
+  margin-top: 4px;
+  font-size: 13px;
+}
+.checkoutLine > b {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.checkoutLine .orderPreview {
+  overflow: hidden;
+  background: white;
+  width: 78px;
+  flex: 0 0 78px;
+}
+.checkoutLine .orderPreview > img {
+  width: 100%;
+  object-fit: contain;
+  aspect-ratio: 1;
+}
+.flowGrid .totals {
+  margin-bottom: 20px;
+}
+.receiptAddresses > div,
+.reviewMethod {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+  line-height: 1.55;
+}
+.receiptAddresses > div {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.receiptAddresses h3 {
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  margin: 5px 0 0;
+}
+.receiptAddresses address {
+  font-style: normal;
+}
+.reviewMethod small {
+  font-size: 14px;
+}
+.receiptState {
+  padding: 0 0 15px;
+  overflow-wrap: anywhere;
+}
+.statusLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  background: #e8eee9;
+  color: #234233;
+  padding: 8px 12px;
+}
+.unpaid .statusLabel {
+  background: #fcf1d8;
+  color: #774811;
+}
+.checkout.flowGrid .receiptState h2 {
+  margin: 20px 0 5px;
+}
+.receiptState > b {
+  font-size: 14px;
+  letter-spacing: 0.03em;
+}
+.receiptState p {
+  margin: 10px 0 0;
+}
+.receiptTools {
+  margin: 0 0 12px;
+  padding: 16px 0;
+  border-block: 1px solid var(--line);
+}
+.receiptTools p {
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+.receiptTools > div {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.receiptTools button {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 11px 14px;
+  background: white;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: bold;
+}
+.receiptTools [role="status"]:not(:empty) {
+  margin: 10px 0 0;
+}
+.receipt .cancelReservation {
+  margin-top: 20px;
+}
+.receipt .orderHistory p {
+  font-size: 13px;
+}
+.recentOrders > a,
+.accountOrder {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  overflow-wrap: anywhere;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+  font-size: 14px;
+}
+.recentOrders {
+  margin-bottom: 35px;
+}
+.accountOrder:last-of-type {
+  margin-bottom: 15px;
+}
+@media (min-width: 900px) and (min-height: 790px) {
+  .flowGrid > aside:not(:has(.checkoutLine:nth-child(3))) {
+    position: sticky;
+    top: 110px;
+  }
+}
+@media (max-width: 760px) {
+  .checkout.flowGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .checkoutSteps {
+    grid-template-columns: 1fr 1.65fr 0.91fr;
+    margin-bottom: 24px;
+    scroll-margin-top: 100px;
+  }
+  .checkoutSteps button {
+    font-size: 12px;
+    gap: 5px;
+    line-height: 1.25;
+  }
+  .checkoutSteps span {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+  }
+  .checkoutLine .orderPreview {
+    width: 60px;
+    flex-basis: 60px;
+  }
+  .flowGrid .formgrid input:not([type="hidden"]),
+  .flowGrid .formgrid select {
+    font-size: 16px;
+  }
+  .flowGrid .flowOption {
+    padding: 13px;
+    gap: 10px;
+  }
+  .checkout.flowGrid .shippingTitle,
+  .checkout.flowGrid fieldset > h2:not(:first-child) {
+    margin-top: 14px;
+  }
+  .flowGrid .checkoutLine {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .receiptAddresses > div {
+    grid-template-columns: 78px minmax(0, 1fr);
+  }
+  .flowGrid .flowTitle {
+    gap: 6px;
+  }
+  .receiptTools button {
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 510px) {
+  .flowGrid .formgrid > label:nth-child(-n + 4) {
+    grid-column: 1/-1;
+  }
+  .flowGrid .formgrid {
+    gap: 0 10px;
+  }
+}
+@media print {
+  .receipt .printHide,
+  .page-order .crumbs {
+    display: none !important;
+  }
+  .receipt.flowGrid {
+    display: block;
+  }
+  .receipt > aside {
+    position: static !important;
+    padding: 0;
+  }
+  .checkoutLine {
+    break-inside: avoid;
+  }
+}

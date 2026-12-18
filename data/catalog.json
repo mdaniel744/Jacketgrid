@@ -1,0 +1,4694 @@
+{
+  "schemaVersion": 1,
+  "mode": "demo",
+  "currency": "USD",
+  "brand": "Turn 27",
+  "notice": "Fictional sample data. Confirm all names, imagery, product details, prices, stock and permissions before public use.",
+  "categories": [
+    {
+      "key": "leather",
+      "department": "Racing Jackets",
+      "name": "Leather Jackets",
+      "slug": "leather-jackets",
+      "type": "jacket",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ],
+      "closure": "Zip front"
+    },
+    {
+      "key": "bomber",
+      "department": "Racing Jackets",
+      "name": "Bomber Jackets",
+      "slug": "bomber-jackets",
+      "type": "jacket",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ],
+      "closure": "Zip front"
+    },
+    {
+      "key": "varsity",
+      "department": "Racing Jackets",
+      "name": "Hooded Varsity Jackets",
+      "slug": "hooded-varsity-jackets",
+      "type": "jacket",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ],
+      "closure": "Snap front"
+    },
+    {
+      "key": "vintage",
+      "department": "Racing Jackets",
+      "name": "Vintage Racing Jackets",
+      "slug": "vintage-racing-jackets",
+      "type": "jacket",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ],
+      "closure": "Zip front"
+    },
+    {
+      "key": "windbreaker",
+      "department": "Racing Jackets",
+      "name": "Windbreakers",
+      "slug": "windbreakers",
+      "type": "jacket",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ],
+      "closure": "Zip front"
+    },
+    {
+      "key": "pit",
+      "department": "Racing Jackets",
+      "name": "Pit Crew Jackets",
+      "slug": "pit-crew-jackets",
+      "type": "jacket",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ],
+      "closure": "Zip front"
+    },
+    {
+      "key": "hoodie",
+      "department": "Racing Apparel",
+      "name": "Hoodies",
+      "slug": "hoodies",
+      "type": "apparel",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ],
+      "closure": "Pullover"
+    },
+    {
+      "key": "jersey",
+      "department": "Racing Apparel",
+      "name": "Jerseys",
+      "slug": "jerseys",
+      "type": "apparel",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ],
+      "closure": "Pullover"
+    },
+    {
+      "key": "tee",
+      "department": "Racing Apparel",
+      "name": "T-Shirts",
+      "slug": "t-shirts",
+      "type": "apparel",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ],
+      "closure": "Pullover"
+    },
+    {
+      "key": "polo",
+      "department": "Racing Apparel",
+      "name": "Polo Shirts",
+      "slug": "polo-shirts",
+      "type": "apparel",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ],
+      "closure": "Button placket"
+    },
+    {
+      "key": "cap",
+      "department": "Accessories",
+      "name": "Caps",
+      "slug": "caps",
+      "type": "accessory",
+      "sizes": [
+        "Adjustable"
+      ],
+      "closure": "Adjustable strap"
+    },
+    {
+      "key": "bag",
+      "department": "Accessories",
+      "name": "Bags",
+      "slug": "bags",
+      "type": "accessory",
+      "sizes": [
+        "One"
+      ],
+      "closure": "Zip closure"
+    },
+    {
+      "key": "keyring",
+      "department": "Accessories",
+      "name": "Keyrings",
+      "slug": "keyrings",
+      "type": "accessory",
+      "sizes": [
+        "One"
+      ],
+      "closure": "Split ring"
+    },
+    {
+      "key": "tumbler",
+      "department": "Accessories",
+      "name": "Tumblers",
+      "slug": "tumblers",
+      "type": "accessory",
+      "sizes": [
+        "One"
+      ],
+      "closure": "Slide lid"
+    }
+  ],
+  "themes": [
+    {
+      "key": "A",
+      "series": "Single-seater",
+      "team": "Ember Works",
+      "competitor": {
+        "name": "Nia Vale",
+        "number": 27,
+        "alias": "NV27"
+      },
+      "make": "Avero",
+      "model": "S1",
+      "motif": "a split chevron"
+    },
+    {
+      "key": "B",
+      "series": "Single-seater",
+      "team": "North Arrow",
+      "competitor": {
+        "name": "Theo Marin",
+        "number": 8,
+        "alias": "TM8"
+      },
+      "make": "Orsen",
+      "model": "F8",
+      "motif": "a narrow compass stripe"
+    },
+    {
+      "key": "C",
+      "series": "Stock car",
+      "team": "Copper Bend",
+      "competitor": {
+        "name": "Jo Mercer",
+        "number": 51,
+        "alias": "JM51"
+      },
+      "make": "Halden",
+      "model": "V8",
+      "motif": "a checker band"
+    },
+    {
+      "key": "D",
+      "series": "Rally",
+      "team": "Pinecrest Sport",
+      "competitor": {
+        "name": "Mara Sol",
+        "number": 16,
+        "alias": "MS16"
+      },
+      "make": "Veylin",
+      "model": "R4",
+      "motif": "a contour-line pattern"
+    },
+    {
+      "key": "E",
+      "series": "Motorcycle",
+      "team": "Coastline GP",
+      "competitor": {
+        "name": "Kenji Asa",
+        "number": 63,
+        "alias": "KA63"
+      },
+      "make": "Miroku",
+      "model": "RS6",
+      "motif": "a wave graphic"
+    },
+    {
+      "key": "F",
+      "series": "Endurance",
+      "team": "Night Relay",
+      "competitor": {
+        "name": "Elio Venn",
+        "number": 92,
+        "alias": "EV92"
+      },
+      "make": "Lunor",
+      "model": "GT9",
+      "motif": "twin offset stripes"
+    }
+  ],
+  "products": [
+    {
+      "id": "T27-001",
+      "name": "Rosso 27 Leather Racing Jacket",
+      "slug": "rosso-27-leather-racing-jacket",
+      "category": "leather",
+      "theme": "A",
+      "material": "Cowhide leather",
+      "fit": "Regular",
+      "description": "A stand collar frames the neck. Zipped cuffs let you adjust the opening over a watch.",
+      "colors": [
+        "Red",
+        "Black"
+      ],
+      "collections": [
+        "new-arrivals",
+        "sale"
+      ],
+      "personalizable": true,
+      "variants": [
+        {
+          "sku": "T27-001-RED-XS",
+          "color": "Red",
+          "size": "XS",
+          "stock": 3,
+          "priceCents": 17900,
+          "compareAtCents": 21900
+        },
+        {
+          "sku": "T27-001-RED-S",
+          "color": "Red",
+          "size": "S",
+          "stock": 10,
+          "priceCents": 17900,
+          "compareAtCents": 21900
+        },
+        {
+          "sku": "T27-001-RED-M",
+          "color": "Red",
+          "size": "M",
+          "stock": 0,
+          "priceCents": 17900,
+          "compareAtCents": 21900
+        },
+        {
+          "sku": "T27-001-RED-L",
+          "color": "Red",
+          "size": "L",
+          "stock": 11,
+          "priceCents": 17900,
+          "compareAtCents": 21900
+        },
+        {
+          "sku": "T27-001-RED-XL",
+          "color": "Red",
+          "size": "XL",
+          "stock": 5,
+          "priceCents": 17900,
+          "compareAtCents": 21900
+        },
+        {
+          "sku": "T27-001-RED-2XL",
+          "color": "Red",
+          "size": "2XL",
+          "stock": 6,
+          "priceCents": 17900,
+          "compareAtCents": 21900
+        },
+        {
+          "sku": "T27-001-RED-3XL",
+          "color": "Red",
+          "size": "3XL",
+          "stock": 6,
+          "priceCents": 17900,
+          "compareAtCents": 21900
+        },
+        {
+          "sku": "T27-001-BLACK-XS",
+          "color": "Black",
+          "size": "XS",
+          "stock": 6,
+          "priceCents": 17900,
+          "compareAtCents": 21900
+        },
+        {
+          "sku": "T27-001-BLACK-S",
+          "color": "Black",
+          "size": "S",
+          "stock": 13,
+          "priceCents": 17900,
+          "compareAtCents": 21900
+        },
+        {
+          "sku": "T27-001-BLACK-M",
+          "color": "Black",
+          "size": "M",
+          "stock": 5,
+          "priceCents": 17900,
+          "compareAtCents": 21900
+        },
+        {
+          "sku": "T27-001-BLACK-L",
+          "color": "Black",
+          "size": "L",
+          "stock": 14,
+          "priceCents": 17900,
+          "compareAtCents": 21900
+        },
+        {
+          "sku": "T27-001-BLACK-XL",
+          "color": "Black",
+          "size": "XL",
+          "stock": 8,
+          "priceCents": 17900,
+          "compareAtCents": 21900
+        },
+        {
+          "sku": "T27-001-BLACK-2XL",
+          "color": "Black",
+          "size": "2XL",
+          "stock": 0,
+          "priceCents": 17900,
+          "compareAtCents": 21900
+        },
+        {
+          "sku": "T27-001-BLACK-3XL",
+          "color": "Black",
+          "size": "3XL",
+          "stock": 9,
+          "priceCents": 17900,
+          "compareAtCents": 21900
+        }
+      ]
+    },
+    {
+      "id": "T27-002",
+      "name": "Gravel Line Leather Jacket",
+      "slug": "gravel-line-leather-jacket",
+      "category": "leather",
+      "theme": "D",
+      "material": "Goatskin leather",
+      "fit": "Relaxed",
+      "description": "A two-way zip opens from the hem for a more comfortable seated fit. The map pattern runs across the shoulders.",
+      "colors": [
+        "Olive",
+        "Tan"
+      ],
+      "collections": [
+        "best-sellers"
+      ],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-002-OLIVE-XS",
+          "color": "Olive",
+          "size": "XS",
+          "stock": 8,
+          "priceCents": 23900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-002-OLIVE-S",
+          "color": "Olive",
+          "size": "S",
+          "stock": 15,
+          "priceCents": 23900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-002-OLIVE-M",
+          "color": "Olive",
+          "size": "M",
+          "stock": 9,
+          "priceCents": 23900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-002-OLIVE-L",
+          "color": "Olive",
+          "size": "L",
+          "stock": 3,
+          "priceCents": 23900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-002-OLIVE-XL",
+          "color": "Olive",
+          "size": "XL",
+          "stock": 10,
+          "priceCents": 23900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-002-OLIVE-2XL",
+          "color": "Olive",
+          "size": "2XL",
+          "stock": 4,
+          "priceCents": 23900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-002-OLIVE-3XL",
+          "color": "Olive",
+          "size": "3XL",
+          "stock": 11,
+          "priceCents": 23900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-002-TAN-XS",
+          "color": "Tan",
+          "size": "XS",
+          "stock": 0,
+          "priceCents": 23900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-002-TAN-S",
+          "color": "Tan",
+          "size": "S",
+          "stock": 5,
+          "priceCents": 23900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-002-TAN-M",
+          "color": "Tan",
+          "size": "M",
+          "stock": 12,
+          "priceCents": 23900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-002-TAN-L",
+          "color": "Tan",
+          "size": "L",
+          "stock": 6,
+          "priceCents": 23900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-002-TAN-XL",
+          "color": "Tan",
+          "size": "XL",
+          "stock": 13,
+          "priceCents": 23900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-002-TAN-2XL",
+          "color": "Tan",
+          "size": "2XL",
+          "stock": 7,
+          "priceCents": 23900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-002-TAN-3XL",
+          "color": "Tan",
+          "size": "3XL",
+          "stock": 14,
+          "priceCents": 23900,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-003",
+      "name": "Midnight GT Leather Jacket",
+      "slug": "midnight-gt-leather-jacket",
+      "category": "leather",
+      "theme": "F",
+      "material": "Lambskin leather",
+      "fit": "Slim",
+      "description": "A low collar and narrow sleeves give the GT a close fit. The stripe continues across the back yoke.",
+      "colors": [
+        "Navy",
+        "Black"
+      ],
+      "collections": [
+        "limited-editions"
+      ],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-003-NAVY-XS",
+          "color": "Navy",
+          "size": "XS",
+          "stock": 13,
+          "priceCents": 25900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-003-NAVY-S",
+          "color": "Navy",
+          "size": "S",
+          "stock": 7,
+          "priceCents": 25900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-003-NAVY-M",
+          "color": "Navy",
+          "size": "M",
+          "stock": 14,
+          "priceCents": 25900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-003-NAVY-L",
+          "color": "Navy",
+          "size": "L",
+          "stock": 8,
+          "priceCents": 25900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-003-NAVY-XL",
+          "color": "Navy",
+          "size": "XL",
+          "stock": 15,
+          "priceCents": 25900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-003-NAVY-2XL",
+          "color": "Navy",
+          "size": "2XL",
+          "stock": 9,
+          "priceCents": 25900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-003-NAVY-3XL",
+          "color": "Navy",
+          "size": "3XL",
+          "stock": 3,
+          "priceCents": 25900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-003-BLACK-XS",
+          "color": "Black",
+          "size": "XS",
+          "stock": 3,
+          "priceCents": 25900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-003-BLACK-S",
+          "color": "Black",
+          "size": "S",
+          "stock": 10,
+          "priceCents": 25900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-003-BLACK-M",
+          "color": "Black",
+          "size": "M",
+          "stock": 4,
+          "priceCents": 25900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-003-BLACK-L",
+          "color": "Black",
+          "size": "L",
+          "stock": 11,
+          "priceCents": 25900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-003-BLACK-XL",
+          "color": "Black",
+          "size": "XL",
+          "stock": 5,
+          "priceCents": 25900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-003-BLACK-2XL",
+          "color": "Black",
+          "size": "2XL",
+          "stock": 12,
+          "priceCents": 25900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-003-BLACK-3XL",
+          "color": "Black",
+          "size": "3XL",
+          "stock": 6,
+          "priceCents": 25900,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-004",
+      "name": "North Arrow Flight Bomber",
+      "slug": "north-arrow-flight-bomber",
+      "category": "bomber",
+      "theme": "B",
+      "material": "Nylon twill",
+      "fit": "Relaxed",
+      "description": "A gathered waistband shapes the roomy body. A zipped sleeve pocket holds small essentials.",
+      "colors": [
+        "Navy",
+        "Ivory"
+      ],
+      "collections": [
+        "new-arrivals",
+        "gifts"
+      ],
+      "personalizable": true,
+      "variants": [
+        {
+          "sku": "T27-004-NAVY-XS",
+          "color": "Navy",
+          "size": "XS",
+          "stock": 5,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-004-NAVY-S",
+          "color": "Navy",
+          "size": "S",
+          "stock": 12,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-004-NAVY-M",
+          "color": "Navy",
+          "size": "M",
+          "stock": 6,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-004-NAVY-L",
+          "color": "Navy",
+          "size": "L",
+          "stock": 13,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-004-NAVY-XL",
+          "color": "Navy",
+          "size": "XL",
+          "stock": 7,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-004-NAVY-2XL",
+          "color": "Navy",
+          "size": "2XL",
+          "stock": 14,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-004-NAVY-3XL",
+          "color": "Navy",
+          "size": "3XL",
+          "stock": 8,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-004-IVORY-XS",
+          "color": "Ivory",
+          "size": "XS",
+          "stock": 8,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-004-IVORY-S",
+          "color": "Ivory",
+          "size": "S",
+          "stock": 15,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-004-IVORY-M",
+          "color": "Ivory",
+          "size": "M",
+          "stock": 9,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-004-IVORY-L",
+          "color": "Ivory",
+          "size": "L",
+          "stock": 3,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-004-IVORY-XL",
+          "color": "Ivory",
+          "size": "XL",
+          "stock": 10,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-004-IVORY-2XL",
+          "color": "Ivory",
+          "size": "2XL",
+          "stock": 4,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-004-IVORY-3XL",
+          "color": "Ivory",
+          "size": "3XL",
+          "stock": 11,
+          "priceCents": 14900,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-005",
+      "name": "Banked Oval Bomber",
+      "slug": "banked-oval-bomber",
+      "category": "bomber",
+      "theme": "C",
+      "material": "Cotton twill",
+      "fit": "Regular",
+      "description": "Contrast shoulder panels lead into striped cuffs. The embroidered number sits high on the back.",
+      "colors": [
+        "Rust",
+        "Black"
+      ],
+      "collections": [
+        "best-sellers",
+        "sale"
+      ],
+      "personalizable": true,
+      "variants": [
+        {
+          "sku": "T27-005-RUST-XS",
+          "color": "Rust",
+          "size": "XS",
+          "stock": 10,
+          "priceCents": 12900,
+          "compareAtCents": 15900
+        },
+        {
+          "sku": "T27-005-RUST-S",
+          "color": "Rust",
+          "size": "S",
+          "stock": 4,
+          "priceCents": 12900,
+          "compareAtCents": 15900
+        },
+        {
+          "sku": "T27-005-RUST-M",
+          "color": "Rust",
+          "size": "M",
+          "stock": 11,
+          "priceCents": 12900,
+          "compareAtCents": 15900
+        },
+        {
+          "sku": "T27-005-RUST-L",
+          "color": "Rust",
+          "size": "L",
+          "stock": 5,
+          "priceCents": 12900,
+          "compareAtCents": 15900
+        },
+        {
+          "sku": "T27-005-RUST-XL",
+          "color": "Rust",
+          "size": "XL",
+          "stock": 12,
+          "priceCents": 12900,
+          "compareAtCents": 15900
+        },
+        {
+          "sku": "T27-005-RUST-2XL",
+          "color": "Rust",
+          "size": "2XL",
+          "stock": 6,
+          "priceCents": 12900,
+          "compareAtCents": 15900
+        },
+        {
+          "sku": "T27-005-RUST-3XL",
+          "color": "Rust",
+          "size": "3XL",
+          "stock": 0,
+          "priceCents": 12900,
+          "compareAtCents": 15900
+        },
+        {
+          "sku": "T27-005-BLACK-XS",
+          "color": "Black",
+          "size": "XS",
+          "stock": 13,
+          "priceCents": 12900,
+          "compareAtCents": 15900
+        },
+        {
+          "sku": "T27-005-BLACK-S",
+          "color": "Black",
+          "size": "S",
+          "stock": 7,
+          "priceCents": 12900,
+          "compareAtCents": 15900
+        },
+        {
+          "sku": "T27-005-BLACK-M",
+          "color": "Black",
+          "size": "M",
+          "stock": 14,
+          "priceCents": 12900,
+          "compareAtCents": 15900
+        },
+        {
+          "sku": "T27-005-BLACK-L",
+          "color": "Black",
+          "size": "L",
+          "stock": 8,
+          "priceCents": 12900,
+          "compareAtCents": 15900
+        },
+        {
+          "sku": "T27-005-BLACK-XL",
+          "color": "Black",
+          "size": "XL",
+          "stock": 15,
+          "priceCents": 12900,
+          "compareAtCents": 15900
+        },
+        {
+          "sku": "T27-005-BLACK-2XL",
+          "color": "Black",
+          "size": "2XL",
+          "stock": 9,
+          "priceCents": 12900,
+          "compareAtCents": 15900
+        },
+        {
+          "sku": "T27-005-BLACK-3XL",
+          "color": "Black",
+          "size": "3XL",
+          "stock": 3,
+          "priceCents": 12900,
+          "compareAtCents": 15900
+        }
+      ]
+    },
+    {
+      "id": "T27-006",
+      "name": "Breakwater GP Bomber",
+      "slug": "breakwater-gp-bomber",
+      "category": "bomber",
+      "theme": "E",
+      "material": "Polyester satin",
+      "fit": "Cropped",
+      "description": "A shorter ribbed hem meets high-rise jeans. The back graphic follows the curve of the shoulders.",
+      "colors": [
+        "Teal",
+        "Stone"
+      ],
+      "collections": [],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-006-TEAL-XS",
+          "color": "Teal",
+          "size": "XS",
+          "stock": 15,
+          "priceCents": 14500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-006-TEAL-S",
+          "color": "Teal",
+          "size": "S",
+          "stock": 0,
+          "priceCents": 14500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-006-TEAL-M",
+          "color": "Teal",
+          "size": "M",
+          "stock": 3,
+          "priceCents": 14500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-006-TEAL-L",
+          "color": "Teal",
+          "size": "L",
+          "stock": 10,
+          "priceCents": 14500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-006-TEAL-XL",
+          "color": "Teal",
+          "size": "XL",
+          "stock": 4,
+          "priceCents": 14500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-006-TEAL-2XL",
+          "color": "Teal",
+          "size": "2XL",
+          "stock": 11,
+          "priceCents": 14500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-006-TEAL-3XL",
+          "color": "Teal",
+          "size": "3XL",
+          "stock": 5,
+          "priceCents": 14500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-006-STONE-XS",
+          "color": "Stone",
+          "size": "XS",
+          "stock": 5,
+          "priceCents": 14500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-006-STONE-S",
+          "color": "Stone",
+          "size": "S",
+          "stock": 12,
+          "priceCents": 14500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-006-STONE-M",
+          "color": "Stone",
+          "size": "M",
+          "stock": 6,
+          "priceCents": 14500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-006-STONE-L",
+          "color": "Stone",
+          "size": "L",
+          "stock": 13,
+          "priceCents": 14500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-006-STONE-XL",
+          "color": "Stone",
+          "size": "XL",
+          "stock": 0,
+          "priceCents": 14500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-006-STONE-2XL",
+          "color": "Stone",
+          "size": "2XL",
+          "stock": 14,
+          "priceCents": 14500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-006-STONE-3XL",
+          "color": "Stone",
+          "size": "3XL",
+          "stock": 8,
+          "priceCents": 14500,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-007",
+      "name": "No. 27 Hooded Varsity Jacket",
+      "slug": "no-27-hooded-varsity-jacket",
+      "category": "varsity",
+      "theme": "A",
+      "material": "Cotton blend fleece",
+      "fit": "Relaxed",
+      "description": "A double-layer hood sits above the stitched back number. Contrast sleeves frame the snap front.",
+      "colors": [
+        "Black",
+        "Red"
+      ],
+      "collections": [
+        "new-arrivals",
+        "gifts",
+        "sale"
+      ],
+      "personalizable": true,
+      "variants": [
+        {
+          "sku": "T27-007-BLACK-XS",
+          "color": "Black",
+          "size": "XS",
+          "stock": 7,
+          "priceCents": 12900,
+          "compareAtCents": 14900
+        },
+        {
+          "sku": "T27-007-BLACK-S",
+          "color": "Black",
+          "size": "S",
+          "stock": 14,
+          "priceCents": 12900,
+          "compareAtCents": 14900
+        },
+        {
+          "sku": "T27-007-BLACK-M",
+          "color": "Black",
+          "size": "M",
+          "stock": 8,
+          "priceCents": 12900,
+          "compareAtCents": 14900
+        },
+        {
+          "sku": "T27-007-BLACK-L",
+          "color": "Black",
+          "size": "L",
+          "stock": 15,
+          "priceCents": 12900,
+          "compareAtCents": 14900
+        },
+        {
+          "sku": "T27-007-BLACK-XL",
+          "color": "Black",
+          "size": "XL",
+          "stock": 9,
+          "priceCents": 12900,
+          "compareAtCents": 14900
+        },
+        {
+          "sku": "T27-007-BLACK-2XL",
+          "color": "Black",
+          "size": "2XL",
+          "stock": 3,
+          "priceCents": 12900,
+          "compareAtCents": 14900
+        },
+        {
+          "sku": "T27-007-BLACK-3XL",
+          "color": "Black",
+          "size": "3XL",
+          "stock": 10,
+          "priceCents": 12900,
+          "compareAtCents": 14900
+        },
+        {
+          "sku": "T27-007-RED-XS",
+          "color": "Red",
+          "size": "XS",
+          "stock": 10,
+          "priceCents": 12900,
+          "compareAtCents": 14900
+        },
+        {
+          "sku": "T27-007-RED-S",
+          "color": "Red",
+          "size": "S",
+          "stock": 4,
+          "priceCents": 12900,
+          "compareAtCents": 14900
+        },
+        {
+          "sku": "T27-007-RED-M",
+          "color": "Red",
+          "size": "M",
+          "stock": 11,
+          "priceCents": 12900,
+          "compareAtCents": 14900
+        },
+        {
+          "sku": "T27-007-RED-L",
+          "color": "Red",
+          "size": "L",
+          "stock": 5,
+          "priceCents": 12900,
+          "compareAtCents": 14900
+        },
+        {
+          "sku": "T27-007-RED-XL",
+          "color": "Red",
+          "size": "XL",
+          "stock": 12,
+          "priceCents": 12900,
+          "compareAtCents": 14900
+        },
+        {
+          "sku": "T27-007-RED-2XL",
+          "color": "Red",
+          "size": "2XL",
+          "stock": 6,
+          "priceCents": 12900,
+          "compareAtCents": 14900
+        },
+        {
+          "sku": "T27-007-RED-3XL",
+          "color": "Red",
+          "size": "3XL",
+          "stock": 13,
+          "priceCents": 12900,
+          "compareAtCents": 14900
+        }
+      ]
+    },
+    {
+      "id": "T27-008",
+      "name": "Polar Grid Hooded Varsity Jacket",
+      "slug": "polar-grid-hooded-varsity-jacket",
+      "category": "varsity",
+      "theme": "B",
+      "material": "Brushed fleece",
+      "fit": "Regular",
+      "description": "A lined hood and angled hand pockets add warmth. Striped ribbing ties the cuffs to the hem.",
+      "colors": [
+        "Ivory",
+        "Navy"
+      ],
+      "collections": [
+        "best-sellers"
+      ],
+      "personalizable": true,
+      "variants": [
+        {
+          "sku": "T27-008-IVORY-XS",
+          "color": "Ivory",
+          "size": "XS",
+          "stock": 12,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-008-IVORY-S",
+          "color": "Ivory",
+          "size": "S",
+          "stock": 6,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-008-IVORY-M",
+          "color": "Ivory",
+          "size": "M",
+          "stock": 13,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-008-IVORY-L",
+          "color": "Ivory",
+          "size": "L",
+          "stock": 7,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-008-IVORY-XL",
+          "color": "Ivory",
+          "size": "XL",
+          "stock": 14,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-008-IVORY-2XL",
+          "color": "Ivory",
+          "size": "2XL",
+          "stock": 8,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-008-IVORY-3XL",
+          "color": "Ivory",
+          "size": "3XL",
+          "stock": 15,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-008-NAVY-XS",
+          "color": "Navy",
+          "size": "XS",
+          "stock": 15,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-008-NAVY-S",
+          "color": "Navy",
+          "size": "S",
+          "stock": 9,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-008-NAVY-M",
+          "color": "Navy",
+          "size": "M",
+          "stock": 3,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-008-NAVY-L",
+          "color": "Navy",
+          "size": "L",
+          "stock": 10,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-008-NAVY-XL",
+          "color": "Navy",
+          "size": "XL",
+          "stock": 4,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-008-NAVY-2XL",
+          "color": "Navy",
+          "size": "2XL",
+          "stock": 11,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-008-NAVY-3XL",
+          "color": "Navy",
+          "size": "3XL",
+          "stock": 5,
+          "priceCents": 13900,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-009",
+      "name": "Night Shift Hooded Varsity Jacket",
+      "slug": "night-shift-hooded-varsity-jacket",
+      "category": "varsity",
+      "theme": "F",
+      "material": "Wool blend",
+      "fit": "Relaxed",
+      "description": "A roomy cut leaves space for a sweatshirt. The contrasting hood picks up the lighter of the two back stripes.",
+      "colors": [
+        "Plum",
+        "Black"
+      ],
+      "collections": [
+        "limited-editions"
+      ],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-009-PLUM-XS",
+          "color": "Plum",
+          "size": "XS",
+          "stock": 4,
+          "priceCents": 16900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-009-PLUM-S",
+          "color": "Plum",
+          "size": "S",
+          "stock": 11,
+          "priceCents": 16900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-009-PLUM-M",
+          "color": "Plum",
+          "size": "M",
+          "stock": 5,
+          "priceCents": 16900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-009-PLUM-L",
+          "color": "Plum",
+          "size": "L",
+          "stock": 12,
+          "priceCents": 16900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-009-PLUM-XL",
+          "color": "Plum",
+          "size": "XL",
+          "stock": 6,
+          "priceCents": 16900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-009-PLUM-2XL",
+          "color": "Plum",
+          "size": "2XL",
+          "stock": 13,
+          "priceCents": 16900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-009-PLUM-3XL",
+          "color": "Plum",
+          "size": "3XL",
+          "stock": 7,
+          "priceCents": 16900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-009-BLACK-XS",
+          "color": "Black",
+          "size": "XS",
+          "stock": 7,
+          "priceCents": 16900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-009-BLACK-S",
+          "color": "Black",
+          "size": "S",
+          "stock": 14,
+          "priceCents": 16900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-009-BLACK-M",
+          "color": "Black",
+          "size": "M",
+          "stock": 8,
+          "priceCents": 16900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-009-BLACK-L",
+          "color": "Black",
+          "size": "L",
+          "stock": 15,
+          "priceCents": 16900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-009-BLACK-XL",
+          "color": "Black",
+          "size": "XL",
+          "stock": 9,
+          "priceCents": 16900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-009-BLACK-2XL",
+          "color": "Black",
+          "size": "2XL",
+          "stock": 3,
+          "priceCents": 16900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-009-BLACK-3XL",
+          "color": "Black",
+          "size": "3XL",
+          "stock": 10,
+          "priceCents": 16900,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-010",
+      "name": "Speedway 51 Vintage Jacket",
+      "slug": "speedway-51-vintage-jacket",
+      "category": "vintage",
+      "theme": "C",
+      "material": "Washed cotton canvas",
+      "fit": "Boxy",
+      "description": "A pointed collar and broad chest band give this new jacket a vintage look. Two flap pockets sit below the band.",
+      "colors": [
+        "Cream",
+        "Rust"
+      ],
+      "collections": [
+        "best-sellers"
+      ],
+      "personalizable": true,
+      "variants": [
+        {
+          "sku": "T27-010-CREAM-XS",
+          "color": "Cream",
+          "size": "XS",
+          "stock": 9,
+          "priceCents": 17900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-010-CREAM-S",
+          "color": "Cream",
+          "size": "S",
+          "stock": 3,
+          "priceCents": 17900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-010-CREAM-M",
+          "color": "Cream",
+          "size": "M",
+          "stock": 10,
+          "priceCents": 17900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-010-CREAM-L",
+          "color": "Cream",
+          "size": "L",
+          "stock": 4,
+          "priceCents": 17900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-010-CREAM-XL",
+          "color": "Cream",
+          "size": "XL",
+          "stock": 11,
+          "priceCents": 17900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-010-CREAM-2XL",
+          "color": "Cream",
+          "size": "2XL",
+          "stock": 0,
+          "priceCents": 17900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-010-CREAM-3XL",
+          "color": "Cream",
+          "size": "3XL",
+          "stock": 12,
+          "priceCents": 17900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-010-RUST-XS",
+          "color": "Rust",
+          "size": "XS",
+          "stock": 12,
+          "priceCents": 17900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-010-RUST-S",
+          "color": "Rust",
+          "size": "S",
+          "stock": 6,
+          "priceCents": 17900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-010-RUST-M",
+          "color": "Rust",
+          "size": "M",
+          "stock": 13,
+          "priceCents": 17900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-010-RUST-L",
+          "color": "Rust",
+          "size": "L",
+          "stock": 7,
+          "priceCents": 17900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-010-RUST-XL",
+          "color": "Rust",
+          "size": "XL",
+          "stock": 14,
+          "priceCents": 17900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-010-RUST-2XL",
+          "color": "Rust",
+          "size": "2XL",
+          "stock": 8,
+          "priceCents": 17900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-010-RUST-3XL",
+          "color": "Rust",
+          "size": "3XL",
+          "stock": 15,
+          "priceCents": 17900,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-011",
+      "name": "Forest Stage Vintage Jacket",
+      "slug": "forest-stage-vintage-jacket",
+      "category": "vintage",
+      "theme": "D",
+      "material": "Cotton corduroy",
+      "fit": "Regular",
+      "description": "Wide corduroy ribs meet a smooth shoulder panel. The fold-down collar leaves room for a scarf.",
+      "colors": [
+        "Green",
+        "Cream"
+      ],
+      "collections": [
+        "new-arrivals",
+        "sale"
+      ],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-011-GREEN-XS",
+          "color": "Green",
+          "size": "XS",
+          "stock": 0,
+          "priceCents": 13900,
+          "compareAtCents": 16900
+        },
+        {
+          "sku": "T27-011-GREEN-S",
+          "color": "Green",
+          "size": "S",
+          "stock": 8,
+          "priceCents": 13900,
+          "compareAtCents": 16900
+        },
+        {
+          "sku": "T27-011-GREEN-M",
+          "color": "Green",
+          "size": "M",
+          "stock": 15,
+          "priceCents": 13900,
+          "compareAtCents": 16900
+        },
+        {
+          "sku": "T27-011-GREEN-L",
+          "color": "Green",
+          "size": "L",
+          "stock": 9,
+          "priceCents": 13900,
+          "compareAtCents": 16900
+        },
+        {
+          "sku": "T27-011-GREEN-XL",
+          "color": "Green",
+          "size": "XL",
+          "stock": 3,
+          "priceCents": 13900,
+          "compareAtCents": 16900
+        },
+        {
+          "sku": "T27-011-GREEN-2XL",
+          "color": "Green",
+          "size": "2XL",
+          "stock": 10,
+          "priceCents": 13900,
+          "compareAtCents": 16900
+        },
+        {
+          "sku": "T27-011-GREEN-3XL",
+          "color": "Green",
+          "size": "3XL",
+          "stock": 4,
+          "priceCents": 13900,
+          "compareAtCents": 16900
+        },
+        {
+          "sku": "T27-011-CREAM-XS",
+          "color": "Cream",
+          "size": "XS",
+          "stock": 4,
+          "priceCents": 13900,
+          "compareAtCents": 16900
+        },
+        {
+          "sku": "T27-011-CREAM-S",
+          "color": "Cream",
+          "size": "S",
+          "stock": 11,
+          "priceCents": 13900,
+          "compareAtCents": 16900
+        },
+        {
+          "sku": "T27-011-CREAM-M",
+          "color": "Cream",
+          "size": "M",
+          "stock": 5,
+          "priceCents": 13900,
+          "compareAtCents": 16900
+        },
+        {
+          "sku": "T27-011-CREAM-L",
+          "color": "Cream",
+          "size": "L",
+          "stock": 0,
+          "priceCents": 13900,
+          "compareAtCents": 16900
+        },
+        {
+          "sku": "T27-011-CREAM-XL",
+          "color": "Cream",
+          "size": "XL",
+          "stock": 6,
+          "priceCents": 13900,
+          "compareAtCents": 16900
+        },
+        {
+          "sku": "T27-011-CREAM-2XL",
+          "color": "Cream",
+          "size": "2XL",
+          "stock": 13,
+          "priceCents": 13900,
+          "compareAtCents": 16900
+        },
+        {
+          "sku": "T27-011-CREAM-3XL",
+          "color": "Cream",
+          "size": "3XL",
+          "stock": 7,
+          "priceCents": 13900,
+          "compareAtCents": 16900
+        }
+      ]
+    },
+    {
+      "id": "T27-012",
+      "name": "Coastal Circuit Vintage Jacket",
+      "slug": "coastal-circuit-vintage-jacket",
+      "category": "vintage",
+      "theme": "E",
+      "material": "Cotton denim",
+      "fit": "Boxy",
+      "description": "Contrast stitching traces the dropped shoulders. Button tabs at the waist let you draw in the hem.",
+      "colors": [
+        "Blue",
+        "Sand"
+      ],
+      "collections": [
+        "limited-editions"
+      ],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-012-BLUE-XS",
+          "color": "Blue",
+          "size": "XS",
+          "stock": 6,
+          "priceCents": 17500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-012-BLUE-S",
+          "color": "Blue",
+          "size": "S",
+          "stock": 13,
+          "priceCents": 17500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-012-BLUE-M",
+          "color": "Blue",
+          "size": "M",
+          "stock": 7,
+          "priceCents": 17500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-012-BLUE-L",
+          "color": "Blue",
+          "size": "L",
+          "stock": 14,
+          "priceCents": 17500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-012-BLUE-XL",
+          "color": "Blue",
+          "size": "XL",
+          "stock": 8,
+          "priceCents": 17500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-012-BLUE-2XL",
+          "color": "Blue",
+          "size": "2XL",
+          "stock": 15,
+          "priceCents": 17500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-012-BLUE-3XL",
+          "color": "Blue",
+          "size": "3XL",
+          "stock": 9,
+          "priceCents": 17500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-012-SAND-XS",
+          "color": "Sand",
+          "size": "XS",
+          "stock": 9,
+          "priceCents": 17500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-012-SAND-S",
+          "color": "Sand",
+          "size": "S",
+          "stock": 3,
+          "priceCents": 17500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-012-SAND-M",
+          "color": "Sand",
+          "size": "M",
+          "stock": 10,
+          "priceCents": 17500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-012-SAND-L",
+          "color": "Sand",
+          "size": "L",
+          "stock": 4,
+          "priceCents": 17500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-012-SAND-XL",
+          "color": "Sand",
+          "size": "XL",
+          "stock": 11,
+          "priceCents": 17500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-012-SAND-2XL",
+          "color": "Sand",
+          "size": "2XL",
+          "stock": 5,
+          "priceCents": 17500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-012-SAND-3XL",
+          "color": "Sand",
+          "size": "3XL",
+          "stock": 12,
+          "priceCents": 17500,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-013",
+      "name": "Ridgeline Rally Windbreaker",
+      "slug": "ridgeline-rally-windbreaker",
+      "category": "windbreaker",
+      "theme": "D",
+      "material": "Ripstop nylon",
+      "fit": "Relaxed",
+      "description": "A drawcord hem adjusts over layers. The jacket folds into its own side pocket for the trip home.",
+      "colors": [
+        "Olive",
+        "Orange"
+      ],
+      "collections": [
+        "new-arrivals",
+        "gifts"
+      ],
+      "personalizable": true,
+      "variants": [
+        {
+          "sku": "T27-013-OLIVE-XS",
+          "color": "Olive",
+          "size": "XS",
+          "stock": 11,
+          "priceCents": 10900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-013-OLIVE-S",
+          "color": "Olive",
+          "size": "S",
+          "stock": 5,
+          "priceCents": 10900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-013-OLIVE-M",
+          "color": "Olive",
+          "size": "M",
+          "stock": 12,
+          "priceCents": 10900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-013-OLIVE-L",
+          "color": "Olive",
+          "size": "L",
+          "stock": 6,
+          "priceCents": 10900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-013-OLIVE-XL",
+          "color": "Olive",
+          "size": "XL",
+          "stock": 13,
+          "priceCents": 10900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-013-OLIVE-2XL",
+          "color": "Olive",
+          "size": "2XL",
+          "stock": 7,
+          "priceCents": 10900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-013-OLIVE-3XL",
+          "color": "Olive",
+          "size": "3XL",
+          "stock": 14,
+          "priceCents": 10900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-013-ORANGE-XS",
+          "color": "Orange",
+          "size": "XS",
+          "stock": 14,
+          "priceCents": 10900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-013-ORANGE-S",
+          "color": "Orange",
+          "size": "S",
+          "stock": 8,
+          "priceCents": 10900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-013-ORANGE-M",
+          "color": "Orange",
+          "size": "M",
+          "stock": 15,
+          "priceCents": 10900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-013-ORANGE-L",
+          "color": "Orange",
+          "size": "L",
+          "stock": 9,
+          "priceCents": 10900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-013-ORANGE-XL",
+          "color": "Orange",
+          "size": "XL",
+          "stock": 3,
+          "priceCents": 10900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-013-ORANGE-2XL",
+          "color": "Orange",
+          "size": "2XL",
+          "stock": 10,
+          "priceCents": 10900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-013-ORANGE-3XL",
+          "color": "Orange",
+          "size": "3XL",
+          "stock": 4,
+          "priceCents": 10900,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-014",
+      "name": "After Hours Windbreaker",
+      "slug": "after-hours-windbreaker",
+      "category": "windbreaker",
+      "theme": "F",
+      "material": "Polyester taffeta",
+      "fit": "Regular",
+      "description": "A covered front zip keeps the stripe unbroken. Mesh at the upper back lets air circulate.",
+      "colors": [
+        "Black",
+        "Silver"
+      ],
+      "collections": [],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-014-BLACK-XS",
+          "color": "Black",
+          "size": "XS",
+          "stock": 3,
+          "priceCents": 11900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-014-BLACK-S",
+          "color": "Black",
+          "size": "S",
+          "stock": 10,
+          "priceCents": 11900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-014-BLACK-M",
+          "color": "Black",
+          "size": "M",
+          "stock": 4,
+          "priceCents": 11900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-014-BLACK-L",
+          "color": "Black",
+          "size": "L",
+          "stock": 11,
+          "priceCents": 11900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-014-BLACK-XL",
+          "color": "Black",
+          "size": "XL",
+          "stock": 5,
+          "priceCents": 11900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-014-BLACK-2XL",
+          "color": "Black",
+          "size": "2XL",
+          "stock": 12,
+          "priceCents": 11900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-014-BLACK-3XL",
+          "color": "Black",
+          "size": "3XL",
+          "stock": 6,
+          "priceCents": 11900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-014-SILVER-XS",
+          "color": "Silver",
+          "size": "XS",
+          "stock": 6,
+          "priceCents": 11900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-014-SILVER-S",
+          "color": "Silver",
+          "size": "S",
+          "stock": 13,
+          "priceCents": 11900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-014-SILVER-M",
+          "color": "Silver",
+          "size": "M",
+          "stock": 7,
+          "priceCents": 11900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-014-SILVER-L",
+          "color": "Silver",
+          "size": "L",
+          "stock": 14,
+          "priceCents": 11900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-014-SILVER-XL",
+          "color": "Silver",
+          "size": "XL",
+          "stock": 8,
+          "priceCents": 11900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-014-SILVER-2XL",
+          "color": "Silver",
+          "size": "2XL",
+          "stock": 15,
+          "priceCents": 11900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-014-SILVER-3XL",
+          "color": "Silver",
+          "size": "3XL",
+          "stock": 9,
+          "priceCents": 11900,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-015",
+      "name": "Turn Four Windbreaker",
+      "slug": "turn-four-windbreaker",
+      "category": "windbreaker",
+      "theme": "C",
+      "material": "Nylon shell",
+      "fit": "Regular",
+      "description": "A stowaway hood zips into the high collar. The checker graphic runs down one sleeve.",
+      "colors": [
+        "Yellow",
+        "Black"
+      ],
+      "collections": [
+        "sale"
+      ],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-015-YELLOW-XS",
+          "color": "Yellow",
+          "size": "XS",
+          "stock": 8,
+          "priceCents": 7900,
+          "compareAtCents": 9900
+        },
+        {
+          "sku": "T27-015-YELLOW-S",
+          "color": "Yellow",
+          "size": "S",
+          "stock": 15,
+          "priceCents": 7900,
+          "compareAtCents": 9900
+        },
+        {
+          "sku": "T27-015-YELLOW-M",
+          "color": "Yellow",
+          "size": "M",
+          "stock": 9,
+          "priceCents": 7900,
+          "compareAtCents": 9900
+        },
+        {
+          "sku": "T27-015-YELLOW-L",
+          "color": "Yellow",
+          "size": "L",
+          "stock": 3,
+          "priceCents": 7900,
+          "compareAtCents": 9900
+        },
+        {
+          "sku": "T27-015-YELLOW-XL",
+          "color": "Yellow",
+          "size": "XL",
+          "stock": 0,
+          "priceCents": 7900,
+          "compareAtCents": 9900
+        },
+        {
+          "sku": "T27-015-YELLOW-2XL",
+          "color": "Yellow",
+          "size": "2XL",
+          "stock": 4,
+          "priceCents": 7900,
+          "compareAtCents": 9900
+        },
+        {
+          "sku": "T27-015-YELLOW-3XL",
+          "color": "Yellow",
+          "size": "3XL",
+          "stock": 11,
+          "priceCents": 7900,
+          "compareAtCents": 9900
+        },
+        {
+          "sku": "T27-015-BLACK-XS",
+          "color": "Black",
+          "size": "XS",
+          "stock": 11,
+          "priceCents": 7900,
+          "compareAtCents": 9900
+        },
+        {
+          "sku": "T27-015-BLACK-S",
+          "color": "Black",
+          "size": "S",
+          "stock": 5,
+          "priceCents": 7900,
+          "compareAtCents": 9900
+        },
+        {
+          "sku": "T27-015-BLACK-M",
+          "color": "Black",
+          "size": "M",
+          "stock": 12,
+          "priceCents": 7900,
+          "compareAtCents": 9900
+        },
+        {
+          "sku": "T27-015-BLACK-L",
+          "color": "Black",
+          "size": "L",
+          "stock": 6,
+          "priceCents": 7900,
+          "compareAtCents": 9900
+        },
+        {
+          "sku": "T27-015-BLACK-XL",
+          "color": "Black",
+          "size": "XL",
+          "stock": 13,
+          "priceCents": 7900,
+          "compareAtCents": 9900
+        },
+        {
+          "sku": "T27-015-BLACK-2XL",
+          "color": "Black",
+          "size": "2XL",
+          "stock": 7,
+          "priceCents": 7900,
+          "compareAtCents": 9900
+        },
+        {
+          "sku": "T27-015-BLACK-3XL",
+          "color": "Black",
+          "size": "3XL",
+          "stock": 14,
+          "priceCents": 7900,
+          "compareAtCents": 9900
+        }
+      ]
+    },
+    {
+      "id": "T27-016",
+      "name": "Harbor GP Pit Crew Jacket",
+      "slug": "harbor-gp-pit-crew-jacket",
+      "category": "pit",
+      "theme": "E",
+      "material": "Cotton drill",
+      "fit": "Regular",
+      "description": "A short workwear cut keeps the hem above the hips. A pencil slot sits beside the chest pocket.",
+      "colors": [
+        "Teal",
+        "Navy"
+      ],
+      "collections": [
+        "best-sellers"
+      ],
+      "personalizable": true,
+      "variants": [
+        {
+          "sku": "T27-016-TEAL-XS",
+          "color": "Teal",
+          "size": "XS",
+          "stock": 13,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-016-TEAL-S",
+          "color": "Teal",
+          "size": "S",
+          "stock": 7,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-016-TEAL-M",
+          "color": "Teal",
+          "size": "M",
+          "stock": 14,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-016-TEAL-L",
+          "color": "Teal",
+          "size": "L",
+          "stock": 8,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-016-TEAL-XL",
+          "color": "Teal",
+          "size": "XL",
+          "stock": 15,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-016-TEAL-2XL",
+          "color": "Teal",
+          "size": "2XL",
+          "stock": 9,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-016-TEAL-3XL",
+          "color": "Teal",
+          "size": "3XL",
+          "stock": 3,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-016-NAVY-XS",
+          "color": "Navy",
+          "size": "XS",
+          "stock": 3,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-016-NAVY-S",
+          "color": "Navy",
+          "size": "S",
+          "stock": 10,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-016-NAVY-M",
+          "color": "Navy",
+          "size": "M",
+          "stock": 0,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-016-NAVY-L",
+          "color": "Navy",
+          "size": "L",
+          "stock": 11,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-016-NAVY-XL",
+          "color": "Navy",
+          "size": "XL",
+          "stock": 5,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-016-NAVY-2XL",
+          "color": "Navy",
+          "size": "2XL",
+          "stock": 12,
+          "priceCents": 13900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-016-NAVY-3XL",
+          "color": "Navy",
+          "size": "3XL",
+          "stock": 6,
+          "priceCents": 13900,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-017",
+      "name": "Ember Works Garage Jacket",
+      "slug": "ember-works-garage-jacket",
+      "category": "pit",
+      "theme": "A",
+      "material": "Cotton canvas",
+      "fit": "Boxy",
+      "description": "A square hem and generous patch pockets give the front a workwear shape. A numbered tab marks the cuff.",
+      "colors": [
+        "Charcoal",
+        "Red"
+      ],
+      "collections": [
+        "new-arrivals"
+      ],
+      "personalizable": true,
+      "variants": [
+        {
+          "sku": "T27-017-CHARCOAL-XS",
+          "color": "Charcoal",
+          "size": "XS",
+          "stock": 5,
+          "priceCents": 15900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-017-CHARCOAL-S",
+          "color": "Charcoal",
+          "size": "S",
+          "stock": 12,
+          "priceCents": 15900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-017-CHARCOAL-M",
+          "color": "Charcoal",
+          "size": "M",
+          "stock": 6,
+          "priceCents": 15900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-017-CHARCOAL-L",
+          "color": "Charcoal",
+          "size": "L",
+          "stock": 13,
+          "priceCents": 15900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-017-CHARCOAL-XL",
+          "color": "Charcoal",
+          "size": "XL",
+          "stock": 7,
+          "priceCents": 15900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-017-CHARCOAL-2XL",
+          "color": "Charcoal",
+          "size": "2XL",
+          "stock": 14,
+          "priceCents": 15900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-017-CHARCOAL-3XL",
+          "color": "Charcoal",
+          "size": "3XL",
+          "stock": 8,
+          "priceCents": 15900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-017-RED-XS",
+          "color": "Red",
+          "size": "XS",
+          "stock": 8,
+          "priceCents": 15900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-017-RED-S",
+          "color": "Red",
+          "size": "S",
+          "stock": 15,
+          "priceCents": 15900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-017-RED-M",
+          "color": "Red",
+          "size": "M",
+          "stock": 9,
+          "priceCents": 15900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-017-RED-L",
+          "color": "Red",
+          "size": "L",
+          "stock": 3,
+          "priceCents": 15900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-017-RED-XL",
+          "color": "Red",
+          "size": "XL",
+          "stock": 10,
+          "priceCents": 15900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-017-RED-2XL",
+          "color": "Red",
+          "size": "2XL",
+          "stock": 4,
+          "priceCents": 15900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-017-RED-3XL",
+          "color": "Red",
+          "size": "3XL",
+          "stock": 11,
+          "priceCents": 15900,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-018",
+      "name": "North Arrow Pit Jacket",
+      "slug": "north-arrow-pit-jacket",
+      "category": "pit",
+      "theme": "B",
+      "material": "Polyester twill",
+      "fit": "Relaxed",
+      "description": "A covered zip and straight hem keep the front clean. The compass stripe spans the upper back.",
+      "colors": [
+        "Ice blue",
+        "Navy"
+      ],
+      "collections": [
+        "limited-editions"
+      ],
+      "personalizable": true,
+      "variants": [
+        {
+          "sku": "T27-018-ICE-BLUE-XS",
+          "color": "Ice blue",
+          "size": "XS",
+          "stock": 10,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-018-ICE-BLUE-S",
+          "color": "Ice blue",
+          "size": "S",
+          "stock": 4,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-018-ICE-BLUE-M",
+          "color": "Ice blue",
+          "size": "M",
+          "stock": 11,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-018-ICE-BLUE-L",
+          "color": "Ice blue",
+          "size": "L",
+          "stock": 5,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-018-ICE-BLUE-XL",
+          "color": "Ice blue",
+          "size": "XL",
+          "stock": 12,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-018-ICE-BLUE-2XL",
+          "color": "Ice blue",
+          "size": "2XL",
+          "stock": 6,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-018-ICE-BLUE-3XL",
+          "color": "Ice blue",
+          "size": "3XL",
+          "stock": 13,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-018-NAVY-XS",
+          "color": "Navy",
+          "size": "XS",
+          "stock": 13,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-018-NAVY-S",
+          "color": "Navy",
+          "size": "S",
+          "stock": 7,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-018-NAVY-M",
+          "color": "Navy",
+          "size": "M",
+          "stock": 14,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-018-NAVY-L",
+          "color": "Navy",
+          "size": "L",
+          "stock": 8,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-018-NAVY-XL",
+          "color": "Navy",
+          "size": "XL",
+          "stock": 15,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-018-NAVY-2XL",
+          "color": "Navy",
+          "size": "2XL",
+          "stock": 9,
+          "priceCents": 14900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-018-NAVY-3XL",
+          "color": "Navy",
+          "size": "3XL",
+          "stock": 3,
+          "priceCents": 14900,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-019",
+      "name": "Ember 27 Pullover Hoodie",
+      "slug": "ember-27-pullover-hoodie",
+      "category": "hoodie",
+      "theme": "A",
+      "material": "Brushed cotton fleece",
+      "fit": "Relaxed",
+      "description": "A wide kangaroo pocket warms the hands. A small chest emblem leaves the large back number in focus.",
+      "colors": [
+        "Red",
+        "Charcoal"
+      ],
+      "collections": [
+        "gifts"
+      ],
+      "personalizable": true,
+      "variants": [
+        {
+          "sku": "T27-019-RED-XS",
+          "color": "Red",
+          "size": "XS",
+          "stock": 15,
+          "priceCents": 7900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-019-RED-S",
+          "color": "Red",
+          "size": "S",
+          "stock": 9,
+          "priceCents": 7900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-019-RED-M",
+          "color": "Red",
+          "size": "M",
+          "stock": 3,
+          "priceCents": 7900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-019-RED-L",
+          "color": "Red",
+          "size": "L",
+          "stock": 10,
+          "priceCents": 7900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-019-RED-XL",
+          "color": "Red",
+          "size": "XL",
+          "stock": 4,
+          "priceCents": 7900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-019-RED-2XL",
+          "color": "Red",
+          "size": "2XL",
+          "stock": 11,
+          "priceCents": 7900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-019-RED-3XL",
+          "color": "Red",
+          "size": "3XL",
+          "stock": 5,
+          "priceCents": 7900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-019-CHARCOAL-XS",
+          "color": "Charcoal",
+          "size": "XS",
+          "stock": 5,
+          "priceCents": 7900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-019-CHARCOAL-S",
+          "color": "Charcoal",
+          "size": "S",
+          "stock": 12,
+          "priceCents": 7900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-019-CHARCOAL-M",
+          "color": "Charcoal",
+          "size": "M",
+          "stock": 6,
+          "priceCents": 7900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-019-CHARCOAL-L",
+          "color": "Charcoal",
+          "size": "L",
+          "stock": 13,
+          "priceCents": 7900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-019-CHARCOAL-XL",
+          "color": "Charcoal",
+          "size": "XL",
+          "stock": 7,
+          "priceCents": 7900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-019-CHARCOAL-2XL",
+          "color": "Charcoal",
+          "size": "2XL",
+          "stock": 14,
+          "priceCents": 7900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-019-CHARCOAL-3XL",
+          "color": "Charcoal",
+          "size": "3XL",
+          "stock": 8,
+          "priceCents": 7900,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-020",
+      "name": "Last Lap Hoodie",
+      "slug": "last-lap-hoodie",
+      "category": "hoodie",
+      "theme": "C",
+      "material": "Cotton blend fleece",
+      "fit": "Boxy",
+      "description": "A cropped checker panel crosses the upper arm. Dropped shoulders give the sleeves extra room.",
+      "colors": [
+        "Rust",
+        "Cream"
+      ],
+      "collections": [
+        "gifts",
+        "sale"
+      ],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-020-RUST-XS",
+          "color": "Rust",
+          "size": "XS",
+          "stock": 7,
+          "priceCents": 5900,
+          "compareAtCents": 7500
+        },
+        {
+          "sku": "T27-020-RUST-S",
+          "color": "Rust",
+          "size": "S",
+          "stock": 14,
+          "priceCents": 5900,
+          "compareAtCents": 7500
+        },
+        {
+          "sku": "T27-020-RUST-M",
+          "color": "Rust",
+          "size": "M",
+          "stock": 8,
+          "priceCents": 5900,
+          "compareAtCents": 7500
+        },
+        {
+          "sku": "T27-020-RUST-L",
+          "color": "Rust",
+          "size": "L",
+          "stock": 0,
+          "priceCents": 5900,
+          "compareAtCents": 7500
+        },
+        {
+          "sku": "T27-020-RUST-XL",
+          "color": "Rust",
+          "size": "XL",
+          "stock": 9,
+          "priceCents": 5900,
+          "compareAtCents": 7500
+        },
+        {
+          "sku": "T27-020-RUST-2XL",
+          "color": "Rust",
+          "size": "2XL",
+          "stock": 3,
+          "priceCents": 5900,
+          "compareAtCents": 7500
+        },
+        {
+          "sku": "T27-020-RUST-3XL",
+          "color": "Rust",
+          "size": "3XL",
+          "stock": 10,
+          "priceCents": 5900,
+          "compareAtCents": 7500
+        },
+        {
+          "sku": "T27-020-CREAM-XS",
+          "color": "Cream",
+          "size": "XS",
+          "stock": 10,
+          "priceCents": 5900,
+          "compareAtCents": 7500
+        },
+        {
+          "sku": "T27-020-CREAM-S",
+          "color": "Cream",
+          "size": "S",
+          "stock": 4,
+          "priceCents": 5900,
+          "compareAtCents": 7500
+        },
+        {
+          "sku": "T27-020-CREAM-M",
+          "color": "Cream",
+          "size": "M",
+          "stock": 11,
+          "priceCents": 5900,
+          "compareAtCents": 7500
+        },
+        {
+          "sku": "T27-020-CREAM-L",
+          "color": "Cream",
+          "size": "L",
+          "stock": 5,
+          "priceCents": 5900,
+          "compareAtCents": 7500
+        },
+        {
+          "sku": "T27-020-CREAM-XL",
+          "color": "Cream",
+          "size": "XL",
+          "stock": 12,
+          "priceCents": 5900,
+          "compareAtCents": 7500
+        },
+        {
+          "sku": "T27-020-CREAM-2XL",
+          "color": "Cream",
+          "size": "2XL",
+          "stock": 6,
+          "priceCents": 5900,
+          "compareAtCents": 7500
+        },
+        {
+          "sku": "T27-020-CREAM-3XL",
+          "color": "Cream",
+          "size": "3XL",
+          "stock": 0,
+          "priceCents": 5900,
+          "compareAtCents": 7500
+        }
+      ]
+    },
+    {
+      "id": "T27-021",
+      "name": "Blue Hour Hoodie",
+      "slug": "blue-hour-hoodie",
+      "category": "hoodie",
+      "theme": "E",
+      "material": "French terry",
+      "fit": "Regular",
+      "description": "The hood overlaps at the throat. A curved seam conceals the two front pockets.",
+      "colors": [
+        "Navy",
+        "Teal"
+      ],
+      "collections": [
+        "best-sellers"
+      ],
+      "personalizable": true,
+      "variants": [
+        {
+          "sku": "T27-021-NAVY-XS",
+          "color": "Navy",
+          "size": "XS",
+          "stock": 12,
+          "priceCents": 8500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-021-NAVY-S",
+          "color": "Navy",
+          "size": "S",
+          "stock": 6,
+          "priceCents": 8500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-021-NAVY-M",
+          "color": "Navy",
+          "size": "M",
+          "stock": 13,
+          "priceCents": 8500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-021-NAVY-L",
+          "color": "Navy",
+          "size": "L",
+          "stock": 7,
+          "priceCents": 8500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-021-NAVY-XL",
+          "color": "Navy",
+          "size": "XL",
+          "stock": 14,
+          "priceCents": 8500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-021-NAVY-2XL",
+          "color": "Navy",
+          "size": "2XL",
+          "stock": 8,
+          "priceCents": 8500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-021-NAVY-3XL",
+          "color": "Navy",
+          "size": "3XL",
+          "stock": 15,
+          "priceCents": 8500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-021-TEAL-XS",
+          "color": "Teal",
+          "size": "XS",
+          "stock": 15,
+          "priceCents": 8500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-021-TEAL-S",
+          "color": "Teal",
+          "size": "S",
+          "stock": 0,
+          "priceCents": 8500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-021-TEAL-M",
+          "color": "Teal",
+          "size": "M",
+          "stock": 3,
+          "priceCents": 8500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-021-TEAL-L",
+          "color": "Teal",
+          "size": "L",
+          "stock": 10,
+          "priceCents": 8500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-021-TEAL-XL",
+          "color": "Teal",
+          "size": "XL",
+          "stock": 4,
+          "priceCents": 8500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-021-TEAL-2XL",
+          "color": "Teal",
+          "size": "2XL",
+          "stock": 11,
+          "priceCents": 8500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-021-TEAL-3XL",
+          "color": "Teal",
+          "size": "3XL",
+          "stock": 5,
+          "priceCents": 8500,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-022",
+      "name": "North Arrow No. 8 Jersey",
+      "slug": "north-arrow-no-8-jersey",
+      "category": "jersey",
+      "theme": "B",
+      "material": "Polyester mesh",
+      "fit": "Relaxed",
+      "description": "Wide sleeve bands frame the elbow. A large printed 8 makes the back easy to spot in a crowd.",
+      "colors": [
+        "Ivory",
+        "Navy"
+      ],
+      "collections": [
+        "new-arrivals"
+      ],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-022-IVORY-XS",
+          "color": "Ivory",
+          "size": "XS",
+          "stock": 4,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-022-IVORY-S",
+          "color": "Ivory",
+          "size": "S",
+          "stock": 11,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-022-IVORY-M",
+          "color": "Ivory",
+          "size": "M",
+          "stock": 5,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-022-IVORY-L",
+          "color": "Ivory",
+          "size": "L",
+          "stock": 12,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-022-IVORY-XL",
+          "color": "Ivory",
+          "size": "XL",
+          "stock": 6,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-022-IVORY-2XL",
+          "color": "Ivory",
+          "size": "2XL",
+          "stock": 13,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-022-IVORY-3XL",
+          "color": "Ivory",
+          "size": "3XL",
+          "stock": 7,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-022-NAVY-XS",
+          "color": "Navy",
+          "size": "XS",
+          "stock": 7,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-022-NAVY-S",
+          "color": "Navy",
+          "size": "S",
+          "stock": 14,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-022-NAVY-M",
+          "color": "Navy",
+          "size": "M",
+          "stock": 8,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-022-NAVY-L",
+          "color": "Navy",
+          "size": "L",
+          "stock": 15,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-022-NAVY-XL",
+          "color": "Navy",
+          "size": "XL",
+          "stock": 9,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-022-NAVY-2XL",
+          "color": "Navy",
+          "size": "2XL",
+          "stock": 3,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-022-NAVY-3XL",
+          "color": "Navy",
+          "size": "3XL",
+          "stock": 10,
+          "priceCents": 5900,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-023",
+      "name": "Stage 16 Rally Jersey",
+      "slug": "stage-16-rally-jersey",
+      "category": "jersey",
+      "theme": "D",
+      "material": "Polyester knit",
+      "fit": "Regular",
+      "description": "Light mesh side panels break up the contour print. A shallow V-neck sits flat against the collarbone.",
+      "colors": [
+        "Green",
+        "White"
+      ],
+      "collections": [],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-023-GREEN-XS",
+          "color": "Green",
+          "size": "XS",
+          "stock": 9,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-023-GREEN-S",
+          "color": "Green",
+          "size": "S",
+          "stock": 3,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-023-GREEN-M",
+          "color": "Green",
+          "size": "M",
+          "stock": 10,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-023-GREEN-L",
+          "color": "Green",
+          "size": "L",
+          "stock": 4,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-023-GREEN-XL",
+          "color": "Green",
+          "size": "XL",
+          "stock": 11,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-023-GREEN-2XL",
+          "color": "Green",
+          "size": "2XL",
+          "stock": 5,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-023-GREEN-3XL",
+          "color": "Green",
+          "size": "3XL",
+          "stock": 12,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-023-WHITE-XS",
+          "color": "White",
+          "size": "XS",
+          "stock": 12,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-023-WHITE-S",
+          "color": "White",
+          "size": "S",
+          "stock": 6,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-023-WHITE-M",
+          "color": "White",
+          "size": "M",
+          "stock": 13,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-023-WHITE-L",
+          "color": "White",
+          "size": "L",
+          "stock": 7,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-023-WHITE-XL",
+          "color": "White",
+          "size": "XL",
+          "stock": 14,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-023-WHITE-2XL",
+          "color": "White",
+          "size": "2XL",
+          "stock": 8,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-023-WHITE-3XL",
+          "color": "White",
+          "size": "3XL",
+          "stock": 15,
+          "priceCents": 6500,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-024",
+      "name": "Relay 92 Long Sleeve Jersey",
+      "slug": "relay-92-long-sleeve-jersey",
+      "category": "jersey",
+      "theme": "F",
+      "material": "Polyester mesh",
+      "fit": "Relaxed",
+      "description": "Long sleeves carry offset stripes from shoulder to wrist. Narrow cuffs keep them clear of your hands.",
+      "colors": [
+        "Black",
+        "Plum"
+      ],
+      "collections": [
+        "limited-editions"
+      ],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-024-BLACK-XS",
+          "color": "Black",
+          "size": "XS",
+          "stock": 14,
+          "priceCents": 6900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-024-BLACK-S",
+          "color": "Black",
+          "size": "S",
+          "stock": 8,
+          "priceCents": 6900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-024-BLACK-M",
+          "color": "Black",
+          "size": "M",
+          "stock": 15,
+          "priceCents": 6900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-024-BLACK-L",
+          "color": "Black",
+          "size": "L",
+          "stock": 9,
+          "priceCents": 6900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-024-BLACK-XL",
+          "color": "Black",
+          "size": "XL",
+          "stock": 3,
+          "priceCents": 6900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-024-BLACK-2XL",
+          "color": "Black",
+          "size": "2XL",
+          "stock": 10,
+          "priceCents": 6900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-024-BLACK-3XL",
+          "color": "Black",
+          "size": "3XL",
+          "stock": 4,
+          "priceCents": 6900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-024-PLUM-XS",
+          "color": "Plum",
+          "size": "XS",
+          "stock": 4,
+          "priceCents": 6900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-024-PLUM-S",
+          "color": "Plum",
+          "size": "S",
+          "stock": 11,
+          "priceCents": 6900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-024-PLUM-M",
+          "color": "Plum",
+          "size": "M",
+          "stock": 5,
+          "priceCents": 6900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-024-PLUM-L",
+          "color": "Plum",
+          "size": "L",
+          "stock": 12,
+          "priceCents": 6900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-024-PLUM-XL",
+          "color": "Plum",
+          "size": "XL",
+          "stock": 6,
+          "priceCents": 6900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-024-PLUM-2XL",
+          "color": "Plum",
+          "size": "2XL",
+          "stock": 13,
+          "priceCents": 6900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-024-PLUM-3XL",
+          "color": "Plum",
+          "size": "3XL",
+          "stock": 7,
+          "priceCents": 6900,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-025",
+      "name": "Oval Club Graphic Tee",
+      "slug": "oval-club-graphic-tee",
+      "category": "tee",
+      "theme": "C",
+      "material": "Cotton jersey",
+      "fit": "Regular",
+      "description": "A small chest print pairs with a full-width checker design across the back.",
+      "colors": [
+        "Black",
+        "Rust"
+      ],
+      "collections": [
+        "gifts"
+      ],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-025-BLACK-XS",
+          "color": "Black",
+          "size": "XS",
+          "stock": 6,
+          "priceCents": 3900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-025-BLACK-S",
+          "color": "Black",
+          "size": "S",
+          "stock": 13,
+          "priceCents": 3900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-025-BLACK-M",
+          "color": "Black",
+          "size": "M",
+          "stock": 0,
+          "priceCents": 3900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-025-BLACK-L",
+          "color": "Black",
+          "size": "L",
+          "stock": 14,
+          "priceCents": 3900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-025-BLACK-XL",
+          "color": "Black",
+          "size": "XL",
+          "stock": 8,
+          "priceCents": 3900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-025-BLACK-2XL",
+          "color": "Black",
+          "size": "2XL",
+          "stock": 15,
+          "priceCents": 3900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-025-BLACK-3XL",
+          "color": "Black",
+          "size": "3XL",
+          "stock": 9,
+          "priceCents": 3900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-025-RUST-XS",
+          "color": "Rust",
+          "size": "XS",
+          "stock": 9,
+          "priceCents": 3900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-025-RUST-S",
+          "color": "Rust",
+          "size": "S",
+          "stock": 3,
+          "priceCents": 3900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-025-RUST-M",
+          "color": "Rust",
+          "size": "M",
+          "stock": 10,
+          "priceCents": 3900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-025-RUST-L",
+          "color": "Rust",
+          "size": "L",
+          "stock": 4,
+          "priceCents": 3900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-025-RUST-XL",
+          "color": "Rust",
+          "size": "XL",
+          "stock": 11,
+          "priceCents": 3900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-025-RUST-2XL",
+          "color": "Rust",
+          "size": "2XL",
+          "stock": 0,
+          "priceCents": 3900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-025-RUST-3XL",
+          "color": "Rust",
+          "size": "3XL",
+          "stock": 12,
+          "priceCents": 3900,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-026",
+      "name": "Coastline 63 Box Tee",
+      "slug": "coastline-63-box-tee",
+      "category": "tee",
+      "theme": "E",
+      "material": "Heavy cotton jersey",
+      "fit": "Boxy",
+      "description": "A wide ribbed neck and elbow-length sleeves give this tee a square shape.",
+      "colors": [
+        "Stone",
+        "Teal"
+      ],
+      "collections": [],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-026-STONE-XS",
+          "color": "Stone",
+          "size": "XS",
+          "stock": 11,
+          "priceCents": 4500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-026-STONE-S",
+          "color": "Stone",
+          "size": "S",
+          "stock": 5,
+          "priceCents": 4500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-026-STONE-M",
+          "color": "Stone",
+          "size": "M",
+          "stock": 12,
+          "priceCents": 4500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-026-STONE-L",
+          "color": "Stone",
+          "size": "L",
+          "stock": 6,
+          "priceCents": 4500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-026-STONE-XL",
+          "color": "Stone",
+          "size": "XL",
+          "stock": 13,
+          "priceCents": 4500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-026-STONE-2XL",
+          "color": "Stone",
+          "size": "2XL",
+          "stock": 7,
+          "priceCents": 4500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-026-STONE-3XL",
+          "color": "Stone",
+          "size": "3XL",
+          "stock": 14,
+          "priceCents": 4500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-026-TEAL-XS",
+          "color": "Teal",
+          "size": "XS",
+          "stock": 0,
+          "priceCents": 4500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-026-TEAL-S",
+          "color": "Teal",
+          "size": "S",
+          "stock": 8,
+          "priceCents": 4500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-026-TEAL-M",
+          "color": "Teal",
+          "size": "M",
+          "stock": 15,
+          "priceCents": 4500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-026-TEAL-L",
+          "color": "Teal",
+          "size": "L",
+          "stock": 9,
+          "priceCents": 4500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-026-TEAL-XL",
+          "color": "Teal",
+          "size": "XL",
+          "stock": 3,
+          "priceCents": 4500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-026-TEAL-2XL",
+          "color": "Teal",
+          "size": "2XL",
+          "stock": 10,
+          "priceCents": 4500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-026-TEAL-3XL",
+          "color": "Teal",
+          "size": "3XL",
+          "stock": 4,
+          "priceCents": 4500,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-027",
+      "name": "True North Pocket Tee",
+      "slug": "true-north-pocket-tee",
+      "category": "tee",
+      "theme": "B",
+      "material": "Cotton jersey",
+      "fit": "Relaxed",
+      "description": "The compass stripe peeks above a stitched chest pocket. A straight hem sits loose over jeans.",
+      "colors": [
+        "Navy",
+        "Ivory"
+      ],
+      "collections": [],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-027-NAVY-XS",
+          "color": "Navy",
+          "size": "XS",
+          "stock": 3,
+          "priceCents": 4200,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-027-NAVY-S",
+          "color": "Navy",
+          "size": "S",
+          "stock": 10,
+          "priceCents": 4200,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-027-NAVY-M",
+          "color": "Navy",
+          "size": "M",
+          "stock": 4,
+          "priceCents": 4200,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-027-NAVY-L",
+          "color": "Navy",
+          "size": "L",
+          "stock": 11,
+          "priceCents": 4200,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-027-NAVY-XL",
+          "color": "Navy",
+          "size": "XL",
+          "stock": 5,
+          "priceCents": 4200,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-027-NAVY-2XL",
+          "color": "Navy",
+          "size": "2XL",
+          "stock": 12,
+          "priceCents": 4200,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-027-NAVY-3XL",
+          "color": "Navy",
+          "size": "3XL",
+          "stock": 6,
+          "priceCents": 4200,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-027-IVORY-XS",
+          "color": "Ivory",
+          "size": "XS",
+          "stock": 6,
+          "priceCents": 4200,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-027-IVORY-S",
+          "color": "Ivory",
+          "size": "S",
+          "stock": 13,
+          "priceCents": 4200,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-027-IVORY-M",
+          "color": "Ivory",
+          "size": "M",
+          "stock": 7,
+          "priceCents": 4200,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-027-IVORY-L",
+          "color": "Ivory",
+          "size": "L",
+          "stock": 14,
+          "priceCents": 4200,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-027-IVORY-XL",
+          "color": "Ivory",
+          "size": "XL",
+          "stock": 8,
+          "priceCents": 4200,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-027-IVORY-2XL",
+          "color": "Ivory",
+          "size": "2XL",
+          "stock": 15,
+          "priceCents": 4200,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-027-IVORY-3XL",
+          "color": "Ivory",
+          "size": "3XL",
+          "stock": 9,
+          "priceCents": 4200,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-028",
+      "name": "Pinecrest Rally Polo",
+      "slug": "pinecrest-rally-polo",
+      "category": "polo",
+      "theme": "D",
+      "material": "Cotton piqué",
+      "fit": "Regular",
+      "description": "A ribbed collar matches the sleeve edges. The contour pattern sits inside the placket.",
+      "colors": [
+        "Olive",
+        "Cream"
+      ],
+      "collections": [],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-028-OLIVE-XS",
+          "color": "Olive",
+          "size": "XS",
+          "stock": 8,
+          "priceCents": 5500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-028-OLIVE-S",
+          "color": "Olive",
+          "size": "S",
+          "stock": 15,
+          "priceCents": 5500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-028-OLIVE-M",
+          "color": "Olive",
+          "size": "M",
+          "stock": 9,
+          "priceCents": 5500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-028-OLIVE-L",
+          "color": "Olive",
+          "size": "L",
+          "stock": 3,
+          "priceCents": 5500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-028-OLIVE-XL",
+          "color": "Olive",
+          "size": "XL",
+          "stock": 10,
+          "priceCents": 5500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-028-OLIVE-2XL",
+          "color": "Olive",
+          "size": "2XL",
+          "stock": 4,
+          "priceCents": 5500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-028-OLIVE-3XL",
+          "color": "Olive",
+          "size": "3XL",
+          "stock": 11,
+          "priceCents": 5500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-028-CREAM-XS",
+          "color": "Cream",
+          "size": "XS",
+          "stock": 11,
+          "priceCents": 5500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-028-CREAM-S",
+          "color": "Cream",
+          "size": "S",
+          "stock": 5,
+          "priceCents": 5500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-028-CREAM-M",
+          "color": "Cream",
+          "size": "M",
+          "stock": 12,
+          "priceCents": 5500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-028-CREAM-L",
+          "color": "Cream",
+          "size": "L",
+          "stock": 6,
+          "priceCents": 5500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-028-CREAM-XL",
+          "color": "Cream",
+          "size": "XL",
+          "stock": 13,
+          "priceCents": 5500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-028-CREAM-2XL",
+          "color": "Cream",
+          "size": "2XL",
+          "stock": 7,
+          "priceCents": 5500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-028-CREAM-3XL",
+          "color": "Cream",
+          "size": "3XL",
+          "stock": 14,
+          "priceCents": 5500,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-029",
+      "name": "GT9 Touring Polo",
+      "slug": "gt9-touring-polo",
+      "category": "polo",
+      "theme": "F",
+      "material": "Cotton blend piqué",
+      "fit": "Slim",
+      "description": "A narrow collar and shorter sleeves keep the profile neat. Side vents open at the hem.",
+      "colors": [
+        "Navy",
+        "Silver"
+      ],
+      "collections": [
+        "new-arrivals"
+      ],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-029-NAVY-XS",
+          "color": "Navy",
+          "size": "XS",
+          "stock": 13,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-029-NAVY-S",
+          "color": "Navy",
+          "size": "S",
+          "stock": 7,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-029-NAVY-M",
+          "color": "Navy",
+          "size": "M",
+          "stock": 14,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-029-NAVY-L",
+          "color": "Navy",
+          "size": "L",
+          "stock": 8,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-029-NAVY-XL",
+          "color": "Navy",
+          "size": "XL",
+          "stock": 15,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-029-NAVY-2XL",
+          "color": "Navy",
+          "size": "2XL",
+          "stock": 9,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-029-NAVY-3XL",
+          "color": "Navy",
+          "size": "3XL",
+          "stock": 0,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-029-SILVER-XS",
+          "color": "Silver",
+          "size": "XS",
+          "stock": 3,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-029-SILVER-S",
+          "color": "Silver",
+          "size": "S",
+          "stock": 10,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-029-SILVER-M",
+          "color": "Silver",
+          "size": "M",
+          "stock": 4,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-029-SILVER-L",
+          "color": "Silver",
+          "size": "L",
+          "stock": 11,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-029-SILVER-XL",
+          "color": "Silver",
+          "size": "XL",
+          "stock": 5,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-029-SILVER-2XL",
+          "color": "Silver",
+          "size": "2XL",
+          "stock": 12,
+          "priceCents": 6500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-029-SILVER-3XL",
+          "color": "Silver",
+          "size": "3XL",
+          "stock": 6,
+          "priceCents": 6500,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-030",
+      "name": "Ember Paddock Polo",
+      "slug": "ember-paddock-polo",
+      "category": "polo",
+      "theme": "A",
+      "material": "Cotton piqué",
+      "fit": "Regular",
+      "description": "A contrast undercollar adds a flash of color. A small stitched 27 sits opposite the chest motif.",
+      "colors": [
+        "White",
+        "Red"
+      ],
+      "collections": [],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-030-WHITE-XS",
+          "color": "White",
+          "size": "XS",
+          "stock": 5,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-030-WHITE-S",
+          "color": "White",
+          "size": "S",
+          "stock": 0,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-030-WHITE-M",
+          "color": "White",
+          "size": "M",
+          "stock": 6,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-030-WHITE-L",
+          "color": "White",
+          "size": "L",
+          "stock": 13,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-030-WHITE-XL",
+          "color": "White",
+          "size": "XL",
+          "stock": 7,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-030-WHITE-2XL",
+          "color": "White",
+          "size": "2XL",
+          "stock": 14,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-030-WHITE-3XL",
+          "color": "White",
+          "size": "3XL",
+          "stock": 8,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-030-RED-XS",
+          "color": "Red",
+          "size": "XS",
+          "stock": 8,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-030-RED-S",
+          "color": "Red",
+          "size": "S",
+          "stock": 15,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-030-RED-M",
+          "color": "Red",
+          "size": "M",
+          "stock": 9,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-030-RED-L",
+          "color": "Red",
+          "size": "L",
+          "stock": 3,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-030-RED-XL",
+          "color": "Red",
+          "size": "XL",
+          "stock": 0,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-030-RED-2XL",
+          "color": "Red",
+          "size": "2XL",
+          "stock": 4,
+          "priceCents": 5900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-030-RED-3XL",
+          "color": "Red",
+          "size": "3XL",
+          "stock": 11,
+          "priceCents": 5900,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-031",
+      "name": "Coastline Racing Cap",
+      "slug": "coastline-racing-cap",
+      "category": "cap",
+      "theme": "E",
+      "material": "Cotton twill",
+      "format": "Adjustable",
+      "description": "A curved brim shades the eyes. The wave embroidery wraps onto the left side panel.",
+      "colors": [
+        "Teal",
+        "Black"
+      ],
+      "collections": [
+        "best-sellers",
+        "gifts"
+      ],
+      "personalizable": true,
+      "variants": [
+        {
+          "sku": "T27-031-TEAL-ADJUSTABLE",
+          "color": "Teal",
+          "size": "Adjustable",
+          "stock": 10,
+          "priceCents": 3200,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-031-BLACK-ADJUSTABLE",
+          "color": "Black",
+          "size": "Adjustable",
+          "stock": 13,
+          "priceCents": 3200,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-032",
+      "name": "Night Relay Five Panel Cap",
+      "slug": "night-relay-five-panel-cap",
+      "category": "cap",
+      "theme": "F",
+      "material": "Cotton canvas",
+      "format": "Adjustable",
+      "description": "A flat front panel carries the twin stripes. A woven tab holds the spare strap.",
+      "colors": [
+        "Black",
+        "Plum"
+      ],
+      "collections": [
+        "limited-editions",
+        "gifts"
+      ],
+      "personalizable": true,
+      "variants": [
+        {
+          "sku": "T27-032-BLACK-ADJUSTABLE",
+          "color": "Black",
+          "size": "Adjustable",
+          "stock": 15,
+          "priceCents": 3400,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-032-PLUM-ADJUSTABLE",
+          "color": "Plum",
+          "size": "Adjustable",
+          "stock": 5,
+          "priceCents": 3400,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-033",
+      "name": "Switchback Rally Cap",
+      "slug": "switchback-rally-cap",
+      "category": "cap",
+      "theme": "D",
+      "material": "Cotton ripstop",
+      "format": "Adjustable",
+      "description": "An unstructured crown folds down for packing. The embroidered route line follows the brim.",
+      "colors": [
+        "Orange",
+        "Olive"
+      ],
+      "collections": [
+        "gifts"
+      ],
+      "personalizable": true,
+      "variants": [
+        {
+          "sku": "T27-033-ORANGE-ADJUSTABLE",
+          "color": "Orange",
+          "size": "Adjustable",
+          "stock": 7,
+          "priceCents": 2900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-033-OLIVE-ADJUSTABLE",
+          "color": "Olive",
+          "size": "Adjustable",
+          "stock": 10,
+          "priceCents": 2900,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-034",
+      "name": "Speedway Weekend Duffel",
+      "slug": "speedway-weekend-duffel",
+      "category": "bag",
+      "theme": "C",
+      "material": "Cotton canvas",
+      "format": "32 L",
+      "description": "A separate end compartment keeps shoes apart from clothing. Carry it by the handles or detachable strap.",
+      "colors": [
+        "Black",
+        "Rust"
+      ],
+      "collections": [
+        "best-sellers",
+        "gifts"
+      ],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-034-BLACK-ONE",
+          "color": "Black",
+          "size": "One",
+          "stock": 12,
+          "priceCents": 8900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-034-RUST-ONE",
+          "color": "Rust",
+          "size": "One",
+          "stock": 15,
+          "priceCents": 8900,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-035",
+      "name": "Ember Grid Crossbody",
+      "slug": "ember-grid-crossbody",
+      "category": "bag",
+      "theme": "A",
+      "material": "Nylon",
+      "format": "3 L",
+      "description": "The slim profile lies close to the body. A rear pocket keeps tickets within reach.",
+      "colors": [
+        "Red",
+        "Black"
+      ],
+      "collections": [
+        "gifts"
+      ],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-035-RED-ONE",
+          "color": "Red",
+          "size": "One",
+          "stock": 4,
+          "priceCents": 4900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-035-BLACK-ONE",
+          "color": "Black",
+          "size": "One",
+          "stock": 7,
+          "priceCents": 4900,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-036",
+      "name": "North Arrow Daypack",
+      "slug": "north-arrow-daypack",
+      "category": "bag",
+      "theme": "B",
+      "material": "Polyester canvas",
+      "format": "18 L",
+      "description": "A padded interior sleeve separates a small laptop from the main compartment. A side pocket takes a bottle.",
+      "colors": [
+        "Navy",
+        "Ivory"
+      ],
+      "collections": [
+        "gifts"
+      ],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-036-NAVY-ONE",
+          "color": "Navy",
+          "size": "One",
+          "stock": 9,
+          "priceCents": 7900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-036-IVORY-ONE",
+          "color": "Ivory",
+          "size": "One",
+          "stock": 12,
+          "priceCents": 7900,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-037",
+      "name": "GT9 Stripe Keyring",
+      "slug": "gt9-stripe-keyring",
+      "category": "keyring",
+      "theme": "F",
+      "material": "Woven polyester",
+      "format": "12 cm",
+      "description": "A folded webbing loop carries two stripes on both sides. The metal ring sits clear of the artwork.",
+      "colors": [
+        "Black",
+        "Plum"
+      ],
+      "collections": [
+        "gifts"
+      ],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-037-BLACK-ONE",
+          "color": "Black",
+          "size": "One",
+          "stock": 14,
+          "priceCents": 1800,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-037-PLUM-ONE",
+          "color": "Plum",
+          "size": "One",
+          "stock": 4,
+          "priceCents": 1800,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-038",
+      "name": "Arrow Eight Keyring",
+      "slug": "arrow-eight-keyring",
+      "category": "keyring",
+      "theme": "B",
+      "material": "Enamel and zinc alloy",
+      "format": "4 cm",
+      "description": "A raised rim surrounds the enamel number. The reverse has a brushed finish.",
+      "colors": [
+        "Navy",
+        "White"
+      ],
+      "collections": [
+        "gifts"
+      ],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-038-NAVY-ONE",
+          "color": "Navy",
+          "size": "One",
+          "stock": 6,
+          "priceCents": 1500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-038-WHITE-ONE",
+          "color": "White",
+          "size": "One",
+          "stock": 9,
+          "priceCents": 1500,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-039",
+      "name": "Checkered Loop Keyring",
+      "slug": "checkered-loop-keyring",
+      "category": "keyring",
+      "theme": "C",
+      "material": "Cotton webbing",
+      "format": "10 cm",
+      "description": "A short woven loop makes a set of keys easier to find at the bottom of a bag.",
+      "colors": [
+        "Rust",
+        "Black"
+      ],
+      "collections": [
+        "gifts"
+      ],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-039-RUST-ONE",
+          "color": "Rust",
+          "size": "One",
+          "stock": 11,
+          "priceCents": 1600,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-039-BLACK-ONE",
+          "color": "Black",
+          "size": "One",
+          "stock": 14,
+          "priceCents": 1600,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-040",
+      "name": "Coastline Travel Tumbler",
+      "slug": "coastline-travel-tumbler",
+      "category": "tumbler",
+      "theme": "E",
+      "material": "Stainless steel",
+      "format": "450 ml",
+      "description": "A tapered base and a narrow grip suit a smaller hand. The wave graphic circles the lower half.",
+      "colors": [
+        "Teal",
+        "Stone"
+      ],
+      "collections": [
+        "gifts"
+      ],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-040-TEAL-ONE",
+          "color": "Teal",
+          "size": "One",
+          "stock": 3,
+          "priceCents": 3500,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-040-STONE-ONE",
+          "color": "Stone",
+          "size": "One",
+          "stock": 6,
+          "priceCents": 3500,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-041",
+      "name": "Forest Stage Tumbler",
+      "slug": "forest-stage-tumbler",
+      "category": "tumbler",
+      "theme": "D",
+      "material": "Stainless steel",
+      "format": "600 ml",
+      "description": "A textured outer wall frames the relief map design. The removable lid opens for cleaning.",
+      "colors": [
+        "Olive",
+        "Orange"
+      ],
+      "collections": [
+        "gifts"
+      ],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-041-OLIVE-ONE",
+          "color": "Olive",
+          "size": "One",
+          "stock": 8,
+          "priceCents": 3900,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-041-ORANGE-ONE",
+          "color": "Orange",
+          "size": "One",
+          "stock": 11,
+          "priceCents": 3900,
+          "compareAtCents": null
+        }
+      ]
+    },
+    {
+      "id": "T27-042",
+      "name": "Ember 27 Tumbler",
+      "slug": "ember-27-tumbler",
+      "category": "tumbler",
+      "theme": "A",
+      "material": "Stainless steel",
+      "format": "500 ml",
+      "description": "A vertical 27 runs down the side opposite the split chevron. A clear lid shows the drink level.",
+      "colors": [
+        "Red",
+        "Charcoal"
+      ],
+      "collections": [
+        "gifts"
+      ],
+      "personalizable": false,
+      "variants": [
+        {
+          "sku": "T27-042-RED-ONE",
+          "color": "Red",
+          "size": "One",
+          "stock": 13,
+          "priceCents": 3700,
+          "compareAtCents": null
+        },
+        {
+          "sku": "T27-042-CHARCOAL-ONE",
+          "color": "Charcoal",
+          "size": "One",
+          "stock": 3,
+          "priceCents": 3700,
+          "compareAtCents": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+/* Keep the category labels as direct links, with separate disclosure controls. */
+.mainhead .turnNav {
+  gap: clamp(13px, 1.55vw, 28px);
+  margin-left: 3.5%;
+}
+.turnNav > .turnItem {
+  gap: 0;
+  white-space: nowrap;
+}
+.turnNav .turnItem > a,
+.turnNav .turnItem > button {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+.turnNav .turnItem > a {
+  border-bottom: 3px solid transparent;
+  padding-top: 3px;
+}
+.turnItem > a:has(+ button[aria-expanded="true"]) {
+  color: var(--red);
+  border-bottom-color: currentColor;
+}
+.turnNav .turnItem > button {
+  justify-content: center;
+  width: 26px;
+}
+.turnItem > button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.mainhead .turnPanel {
+  white-space: normal;
+  font:
+    400 15px/1.35 Arial,
+    sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+  max-height: calc(100dvh - 118px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.mainhead .turnPanel > .wrap {
+  grid-template-columns: minmax(0, 2.5fr) repeat(2, minmax(0, 1fr));
+  gap: clamp(22px, 3vw, 50px);
+  padding-block: 24px 30px;
+  max-width: 1280px;
+}
+.turnPanel .turnLinks > .turnBrowse {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 0 0 13px;
+  border-bottom: 1px solid var(--line);
+  font-size: 17px;
+  font-weight: 700;
+}
+.turnPanel .turnBrowse svg,
+.turnMobile .turnBrowse svg {
+  color: var(--red);
+}
+.turnCategories {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: 1fr 1fr;
+}
+.turnCategories:has(.turnColumns) {
+  grid-template-columns: 1.6fr 1fr;
+}
+.turnGroup .turnColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+}
+.turnPanel .turnGroup b,
+.turnMobile .turnGroup b {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 11px;
+  color: #65645f;
+  margin-bottom: 7px;
+}
+.turnPanel .turnGroup a {
+  display: block;
+  padding-block: 7px;
+  width: fit-content;
+}
+.turnPanel .turnPick {
+  padding-block: 0;
+  font-weight: 700;
+  align-self: start;
+}
+.turnPanel .turnPick img {
+  padding: 16px;
+  width: 100%;
+  height: clamp(166px, 15vw, 210px);
+  max-height: none;
+  object-fit: contain;
+  margin-bottom: 13px;
+  transition: transform 0.2s;
+}
+.mainhead .turnPanel .turnPick:hover img {
+  transform: scale(1.025);
+}
+.mobileNav.turnMobile button[data-menu] {
+  gap: 14px;
+  padding-block: 10px;
+  text-align: left;
+  min-height: 55px;
+}
+.turnMobile button[data-menu] img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  background: var(--fog);
+  padding: 3px;
+}
+.turnMobile button[data-menu] svg {
+  margin-left: auto;
+}
+.turnMobile.mobileNav .turnBack {
+  justify-content: flex-start;
+  font-size: 14px;
+  gap: 6px;
+  padding-top: 0;
+}
+.turnMobile.mobileNav .turnGroup {
+  display: block;
+  padding-block: 23px 10px;
+}
+.turnMobile .turnGroup a {
+  font-weight: 500;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 961px) and (max-width: 1200px) {
+  .mainhead .turnNav {
+    gap: 11px;
+    margin-left: 2.5%;
+  }
+  .mainhead .turnNav > .turnItem {
+    letter-spacing: 0;
+    font-size: 12px;
+  }
+}
+@media (min-width: 961px) and (max-width: 1040px) {
+  .mainhead .turnNav {
+    display: none;
+  }
+  .mainhead .mobileMenu {
+    display: flex;
+    align-items: center;
+  }
+  .mainhead .logo {
+    margin-left: 12px;
+    margin-right: auto;
+  }
+  .mainhead > .wrap {
+    height: 65px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mainhead .turnPanel .turnPick img {
+    transition: none;
+  }
+  .mainhead .turnPanel .turnPick:hover img {
+    transform: none;
+  }
+}

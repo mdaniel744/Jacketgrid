@@ -1,0 +1,395 @@
+.letterPhoto,
+.photoSurface {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  width: 100%;
+  overflow: hidden;
+}
+.photoSurface img,
+.zoombtn .photoSurface img,
+.bagItem .photoSurface img,
+.threadProof .photoSurface img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0;
+  mix-blend-mode: multiply;
+}
+.photoSurface {
+  transform-origin: center;
+}
+.zoombtn .letterPhoto {
+  width: 94%;
+  margin: auto;
+}
+.enlarge .letterPhoto {
+  max-width: min(100%, 78vh);
+  margin: auto;
+  background: var(--fog);
+}
+.enlarge .photoSurface img:hover {
+  transform: none;
+}
+.enlarge .photoSurface {
+  transition: scale 0.2s;
+}
+.zoombtn .letterPhoto,
+.example .letterPhoto,
+.threadProof .photoSurface {
+  mix-blend-mode: multiply;
+}
+.motorPhoto .quick button {
+  width: 25%;
+  height: 48px;
+}
+.motorPhoto .quick button small {
+  color: inherit;
+  font-size: 11px;
+  line-height: 1.1;
+}
+.card:has(.motorPhoto .quick) .plus {
+  bottom: 112px;
+}
+.designChoices button {
+  transition: none;
+}
+.threadField input,
+.thread .check {
+  scroll-margin-block: 100px;
+}
+.enlarge {
+  width: min(100%, 70vh);
+  margin: auto;
+}
+.zoomTools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.zoomTools button {
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+}
+.zoomTools button[aria-pressed="true"] {
+  color: white;
+  background: var(--ink);
+}
+.enlarge .letterPhoto {
+  user-select: none;
+}
+.enlarge[data-zoom="true"] .letterPhoto,
+.enlarge[data-zoom="true"] img {
+  cursor: move;
+  touch-action: none;
+}
+.enlarge[data-zoom="true"] .photoSurface {
+  scale: var(--magnification);
+  transform-origin: var(--focus);
+}
+.enlarge .photoSurface {
+  transition: none;
+}
+.enlarge img {
+  pointer-events: none;
+}
+.thread .check input {
+  width: 19px;
+  height: 19px;
+}
+@media (max-width: 420px) {
+  .motorPhoto .quick button small {
+    font-size: 10px;
+  }
+  .card:has(.motorPhoto .quick) .plus {
+    bottom: 110px;
+  }
+}
+.photoSurface .stitched,
+.zoombtn .photoSurface .stitched {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 0.7px 0.5px #221b1788);
+}
+.stitched text {
+  text-transform: none;
+  letter-spacing: normal;
+}
+.orderPreview {
+  display: block;
+  width: 70px;
+  flex: 0 0 70px;
+}
+.offerPrice {
+  font-size: 22px;
+  font-weight: 600;
+}
+.buy .buyIntro {
+  margin: 10px 0 20px;
+  line-height: 1.5;
+  max-width: 58ch;
+  color: #4b4a47;
+}
+.motorEdit {
+  margin: 30px 0 50px;
+}
+.makes {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0 0 28px;
+}
+.makes a {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+}
+.makes a:hover,
+.makes [aria-current="page"] {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.motorPhoto img[src*="cadillac-pink"],
+.thumbs img[src*="cadillac-pink"] {
+  scale: 1.28;
+}
+.cardPhoto {
+  isolation: isolate;
+}
+.motorPhoto a {
+  overflow: hidden;
+}
+.motorPhoto img {
+  padding: 10% 6%;
+}
+.allPersonal {
+  display: block;
+  margin-top: 16px;
+  width: fit-content;
+}
+.thread {
+  padding: 18px;
+  border: 1px solid #dbd9d4;
+  background: #f8f7f3;
+  min-width: 0;
+}
+.threadField > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.threadField input {
+  background: white;
+  font-size: 18px;
+}
+.threadField input[aria-invalid="true"] {
+  border-color: var(--red);
+}
+.thread fieldset {
+  min-width: 0;
+  margin: 16px 0;
+}
+.thread legend,
+.threadField > span {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+.thread small {
+  margin: 5px 0 12px;
+  line-height: 1.35;
+  font-size: 12px;
+}
+.threadField span small {
+  margin: 0;
+}
+.designChoices {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.designChoices button {
+  flex: 1 1 65px;
+  padding: 9px 5px;
+  min-height: 42px;
+  font-size: 14px;
+  background: white;
+  border: 1px solid #d5d3ce;
+  line-height: 1.18;
+}
+.designChoices button:hover {
+  border-color: #555;
+}
+.designChoices button[aria-pressed="true"] {
+  background: #1b1b19;
+  color: white;
+  border-color: #1b1b19;
+}
+.designChoices .fontBlock,
+.designChoices .fontItalic {
+  font-weight: 900;
+  font-size: 16px;
+}
+.designChoices .fontItalic {
+  font-style: italic;
+}
+.designChoices .fontSerif {
+  font:
+    700 17px Georgia,
+    serif;
+}
+.spools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.spools button {
+  width: 37px;
+  height: 37px;
+  border: 1.5px solid transparent;
+  padding: 4px;
+  border-radius: 50%;
+}
+.spools span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid #0002;
+  background-image: repeating-linear-gradient(
+    130deg,
+    #ffffff20 0 1px,
+    #0001 1px 2px
+  );
+}
+.spools button[aria-pressed="true"] {
+  border-color: var(--ink);
+}
+.threadProof {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  background: #fff;
+  border: 1px solid #e4e2dd;
+}
+.threadProof > .letterPhoto {
+  background: #eeede9;
+}
+.threadProof > .letterPhoto + .letterPhoto:after {
+  content: "Close-up";
+  position: absolute;
+  bottom: 5px;
+  left: 5px;
+  padding: 3px 6px;
+  background: #ffffffed;
+  font: 600 10px Arial;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.thread .check {
+  font-size: 14px;
+  line-height: 1.35;
+  align-items: center;
+  padding: 7px 0;
+  margin: 0;
+}
+.thread .check input {
+  flex-shrink: 0;
+}
+.thread .check:has(input:disabled) {
+  color: #66635d;
+}
+.bagItem .thread {
+  padding: 12px;
+}
+.bagItem .thread .check {
+  display: flex;
+}
+.bagItem .span {
+  min-width: 0;
+}
+.thread p {
+  line-height: 1.45;
+}
+.mega .wrap > div:first-child {
+  min-width: 0;
+}
+.mega a {
+  overflow-wrap: anywhere;
+}
+.buy .sizes:has(button:nth-child(8)) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.page-motorsport .chips {
+  margin-top: 16px;
+}
+.card .row .price {
+  white-space: nowrap;
+}
+.facets .check {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 660px) {
+  .thread {
+    padding: 12px;
+  }
+  .thread .spools {
+    gap: 2px;
+  }
+  .spools button {
+    width: 34px;
+    height: 36px;
+    padding: 4px;
+  }
+  .makes {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+  }
+  .makes a {
+    flex-shrink: 0;
+  }
+  .buy .buyIntro {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .threadProof {
+    scroll-margin-bottom: 100px;
+  }
+  .gallery > small {
+    font-size: 11px;
+  }
+  .card .row .price {
+    font-size: 15px;
+  }
+  .facets details > div {
+    gap: 9px;
+  }
+  .enlarge .letterPhoto {
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+  .thread .designChoices button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 420px) {
+  .spools button {
+    width: 32px;
+    height: 32px;
+    padding: 3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .enlarge .photoSurface {
+    transition: none;
+  }
+}

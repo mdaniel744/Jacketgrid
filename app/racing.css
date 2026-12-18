@@ -1,0 +1,307 @@
+.raceHero,
+.originalBanner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #121318;
+  color: white;
+  display: flex;
+  align-items: center;
+}
+.raceHero {
+  height: clamp(428px, 39.9vw, 730px);
+}
+.raceHero > img,
+.originalBanner > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: 69% 48%;
+}
+.raceHero::before,
+.originalBanner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(2, 4, 7, 0.34), transparent 64%);
+}
+.raceHero h1 {
+  margin: clamp(20px, 1.8vw, 32px) 0 clamp(30px, 2.65vw, 52px);
+  font-size: clamp(88px, 8.8vw, 162px);
+  line-height: 0.91;
+  letter-spacing: -0.012em;
+  transform: skew(-9deg);
+  transform-origin: left bottom;
+}
+.raceHero h1 em {
+  color: var(--red);
+  font-style: normal;
+}
+.raceActions {
+  gap: clamp(16px, 2.2vw, 38px);
+}
+.raceLink,
+.raceShortcuts a,
+.selectedMake {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.raceLink {
+  padding-bottom: 4px;
+  border-bottom: 1px solid #ffffffab;
+  color: white;
+}
+.raceLink:hover {
+  border-color: var(--red);
+  color: white;
+}
+.makeTabs,
+.raceShortcuts {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(18px, 2.15vw, 38px);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d3d3d3 transparent;
+  margin: -12px 0 24px;
+  white-space: nowrap;
+}
+.makeTabs {
+  box-shadow: inset 0 -1px #e1e2e3;
+}
+.makeTabs button {
+  flex: none;
+  color: #55575c;
+  position: relative;
+  font-weight: 600;
+  font-size: clamp(14px, 1.01vw, 17px);
+  padding: 12px 0 15px;
+}
+.makeTabs button[aria-pressed="true"],
+.makeTabs button:hover {
+  color: var(--ink);
+}
+.makeTabs button[aria-pressed="true"]:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: 3px;
+  left: 0;
+  right: 0;
+  background: var(--red);
+}
+.makeTabs button:focus-visible,
+.raceShortcuts a:focus-visible {
+  outline-offset: -2px;
+}
+.selectedMake {
+  margin-top: 20px;
+}
+.raceSeries {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.6vw;
+}
+.raceSeries a {
+  aspect-ratio: 1.42;
+  display: flex;
+  align-items: end;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #38383a;
+  color: white;
+}
+.raceSeries a:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    0deg,
+    #08090bf5,
+    rgba(8, 9, 11, 0.52) 37%,
+    transparent 80%
+  );
+}
+.raceSeries img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 33%;
+  z-index: -2;
+  transform: scale(1.44);
+  filter: brightness(0.88);
+  transition: transform 0.4s;
+}
+.raceSeries a:hover img {
+  transform: scale(1.56);
+}
+.raceSeries span {
+  font: 900 clamp(20px, 1.84vw, 34px)/1 var(--font);
+  text-transform: uppercase;
+  transform: skew(-6deg);
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(15px, 1.6vw, 28px);
+  gap: 8px;
+}
+.raceSeries svg {
+  flex: none;
+}
+.raceShortcuts a {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.originalBanner {
+  min-height: clamp(320px, 29vw, 510px);
+  padding: 5%;
+}
+.originalBanner h2 {
+  font-size: clamp(42px, 5vw, 100px);
+  transform: skew(-7deg);
+  margin: 20px 0 8px;
+}
+.originalBanner p {
+  color: #f5f5f5;
+  margin: 0 0 24px;
+  max-width: 90%;
+}
+.originalBanner::before {
+  background: linear-gradient(90deg, #07090be8, #07090b80 47%, transparent 80%);
+}
+@media (max-width: 1000px) {
+  .raceHero > img {
+    object-position: 62% center;
+  }
+  .raceHero::before {
+    background: linear-gradient(90deg, #07090ba6, transparent 73%);
+  }
+  .raceSeries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .raceSeries a {
+    aspect-ratio: 1.84;
+  }
+  .raceSeries span {
+    font-size: clamp(20px, 3.1vw, 32px);
+  }
+  .makeTabs {
+    scrollbar-width: none;
+    margin-right: -3.5vw;
+    padding-right: 3.5vw;
+  }
+}
+@media (max-width: 700px) {
+  .raceHero {
+    height: clamp(470px, 113vw, 545px);
+    align-items: flex-end;
+    padding-bottom: 30px;
+  }
+  .raceHero > img {
+    object-position: 69.5% 48%;
+  }
+  .raceHero::before {
+    background:
+      linear-gradient(0deg, #08090cf2 2%, #08090c80 37%, transparent 68%),
+      linear-gradient(90deg, #07090b52, transparent 80%);
+  }
+  .raceHero h1 {
+    font-size: clamp(62px, 13.9vw, 86px);
+    margin: 14px 0 22px;
+  }
+  .raceHero .eyebrow,
+  .originalBanner .eyebrow {
+    font-size: 10px;
+  }
+  .raceActions .btn {
+    font-size: 11px;
+    min-height: 46px;
+    gap: 10px;
+    padding: 12px 15px;
+  }
+  .raceActions {
+    gap: 18px;
+  }
+  .raceLink {
+    font-size: 12px;
+    gap: 2px;
+  }
+  .raceLink svg {
+    width: 14px;
+  }
+  .makeTabs {
+    gap: 22px;
+    margin-block: -13px 18px;
+  }
+  .makeTabs button {
+    font-size: 13px;
+    padding-bottom: 12px;
+  }
+  .raceSeries {
+    gap: 10px;
+  }
+  .raceSeries a {
+    aspect-ratio: 1.15;
+  }
+  .raceSeries span {
+    padding: 13px 10px;
+    font-size: clamp(16px, 4.2vw, 24px);
+    gap: 2px;
+  }
+  .raceSeries svg {
+    width: 15px;
+  }
+  .raceShortcuts {
+    margin-block: -12px 17px;
+  }
+  .raceShortcuts a {
+    font-size: 13px;
+  }
+  .originalBanner {
+    padding: 22px;
+    align-items: flex-end;
+    min-height: 385px;
+  }
+  .originalBanner > img {
+    object-position: 73% center;
+  }
+  .originalBanner::before {
+    background: linear-gradient(
+      0deg,
+      #07090bfa,
+      #07090b99 48%,
+      transparent 85%
+    );
+  }
+  .originalBanner p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 366px) {
+  .raceActions {
+    gap: 10px;
+  }
+  .raceActions .btn {
+    padding: 10px;
+    font-size: 10px;
+  }
+  .raceLink {
+    font-size: 11px;
+  }
+  .raceSeries span {
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,289 @@
+/* Keep the checkout button in reach while the list and embroidery proof scroll. */
+dialog.bagDrawer {
+  --bag-pad: clamp(16px, 5vw, 26px);
+  width: min(490px, 100%);
+}
+.bagDrawer > section {
+  display: grid;
+  height: 100%;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+}
+.bagDrawer .modal-title {
+  padding: 15px var(--bag-pad);
+  margin: 0;
+}
+.bagDrawer .modal-title button {
+  display: grid;
+  place-items: center;
+}
+.bagDrawer .storeBag {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.bagDrawer .bagEmpty,
+.bagDrawer .bagItems {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 14px var(--bag-pad);
+  scroll-padding-block: 14px;
+}
+.bagDrawer .bagItems {
+  flex: 1;
+}
+.bagDrawer .bagCheckout {
+  flex-shrink: 0;
+  background: var(--paper);
+  padding: 14px var(--bag-pad) max(10px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+.bagDrawer .bagCheckout .error {
+  margin: 0 0 8px;
+  max-height: 18dvh;
+  overflow: auto;
+}
+.bagEmpty {
+  overflow-wrap: anywhere;
+}
+.bagEmpty > svg {
+  margin: 40px auto 20px;
+}
+.bagEmpty .under {
+  display: inline-block;
+  margin-top: 18px;
+}
+.bagAdded,
+.bagRemoved {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 11px 14px;
+  font-size: 13px;
+  background: var(--fog);
+}
+.bagAdded {
+  color: #1f573f;
+  background: #ebf3ed;
+}
+.bagAdded strong {
+  display: block;
+  margin-bottom: 3px;
+}
+.bagRemoved {
+  justify-content: space-between;
+  text-align: left;
+}
+.bagRemoved .bagUndo {
+  margin: 0;
+  min-height: 32px;
+}
+.bagFreight {
+  font-size: 13px;
+  padding: 4px 0;
+}
+.bagFreight .row {
+  gap: 10px;
+}
+.bagFreight .row > span {
+  white-space: nowrap;
+  color: #5d5b57;
+}
+.bagProgress {
+  height: 4px;
+  width: 100%;
+  margin-top: 10px;
+  background: var(--line);
+  overflow: hidden;
+}
+.bagProgress span {
+  height: 100%;
+  display: block;
+  background: var(--red);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bagProgress span {
+    transition: width 0.2s;
+  }
+}
+.storeBag .bagItem {
+  grid-template-columns: minmax(0, min(24%, 128px)) minmax(0, 1fr);
+  gap: 12px 16px;
+  padding: 20px 0 17px;
+}
+.bagDetail,
+.bagSummary,
+.bagItems {
+  min-width: 0;
+}
+.bagPhoto {
+  align-self: start;
+  background: var(--fog);
+}
+.bagName {
+  display: flex;
+  font-weight: 700;
+  gap: 8px;
+  line-height: 1.25;
+  justify-content: space-between;
+  align-items: baseline;
+  overflow-wrap: anywhere;
+}
+.bagName strong {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.bagDetail select.bagVariant {
+  font-size: 13px;
+  padding: 5px 6px;
+  width: auto;
+  min-height: 35px;
+  max-width: 100%;
+  margin: 9px 0 6px;
+  border-color: var(--line);
+  background-color: transparent;
+  text-overflow: ellipsis;
+}
+.bagDetail small {
+  font-size: 13px;
+}
+.bagDetail .bagStitch {
+  color: #474540;
+  overflow-wrap: anywhere;
+}
+.storeBag .error {
+  font-size: 13px;
+  line-height: 1.35;
+}
+.bagTools {
+  flex-wrap: wrap;
+  gap: 0 6px;
+}
+.bagTools .qty {
+  margin: 5px 0;
+}
+.bagTools .qty span {
+  font-weight: 600;
+  text-align: center;
+  min-width: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.bagTools button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 37px;
+}
+.bagTools button:hover:not(:disabled),
+.bagTools button[aria-pressed="true"],
+.bagNext button:hover,
+.bagPersonalize:hover:not(:disabled),
+.bagUndo:hover {
+  color: var(--red);
+}
+.bagPersonalize.under,
+.bagNext .under {
+  font-size: 13px;
+  min-height: 33px;
+  display: inline-flex;
+  align-items: center;
+}
+.bagBreakdown h2 {
+  font-size: 25px;
+}
+.bagCoupon input {
+  min-width: 0;
+}
+.bagCoupon input:disabled {
+  color: #333;
+  font-weight: 600;
+  background: transparent;
+}
+.bagCoupon .inlineForm button {
+  min-width: 84px;
+}
+.bagCoupon small {
+  font-size: 12px;
+}
+.totals .row {
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.totals .row strong {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.totals .bagSavings {
+  color: #236041;
+  font-weight: 600;
+}
+.totals .bagDelivery {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 12px 0 0;
+}
+.bagDrawer .totals {
+  margin: 15px 0 3px;
+}
+.bagDrawer .totals .row {
+  margin: 7px 0;
+}
+.bagCheckout > small {
+  margin-bottom: 8px;
+}
+.bagNext {
+  gap: 0 14px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+.bagCheckout .btn {
+  gap: 12px;
+  font-size: 14px;
+}
+@media (min-width: 761px) and (min-height: 700px) {
+  .page-cart .bagSummary {
+    position: sticky;
+    top: 24px;
+  }
+}
+@media (max-width: 460px) {
+  .storeBag .bagItem {
+    gap: 10px;
+    font-size: 14px;
+  }
+  .bagDetail select.bagVariant {
+    min-height: 39px;
+    font-size: 16px;
+  }
+  .bagTools .qty {
+    gap: 2px;
+  }
+  .bagTools button {
+    width: 36px;
+    height: 38px;
+  }
+  .bagName {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  .bagName > a {
+    flex: 1 1 128px;
+  }
+}
+@media (max-height: 490px) {
+  .bagDrawer > section {
+    display: block;
+    height: auto;
+  }
+  .bagDrawer .bagItems {
+    overflow: visible;
+  }
+  .bagDrawer .modal-title {
+    padding-block: 6px;
+  }
+}

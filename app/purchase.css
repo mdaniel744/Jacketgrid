@@ -1,0 +1,85 @@
+.buy .purchase {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+.buy .purchase .btn {
+  flex: 1;
+  gap: 10px;
+  padding-inline: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.purchaseQty {
+  display: grid;
+  grid-template-columns: 42px 26px 42px;
+  align-items: stretch;
+  border: 1px solid #c9c8c5;
+}
+.purchaseQty button,
+.purchaseQty output {
+  display: grid;
+  place-items: center;
+}
+.purchaseQty output {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.purchaseQty button:not(:disabled):hover {
+  background: var(--fog);
+}
+.purchaseQty button:disabled {
+  opacity: 0.32;
+}
+.buy .cartSelection {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 8px 0;
+  padding: 12px;
+  background: var(--fog);
+  font-size: 13px;
+}
+.cartSelection span {
+  margin-right: auto;
+}
+.cartSelection a {
+  font-weight: 600;
+  padding-block: 4px;
+}
+.buy .stock {
+  overflow-wrap: anywhere;
+}
+.buy .sizes .sold {
+  text-decoration: line-through;
+}
+.buy .delivery {
+  margin: 15px 0;
+}
+.buy .delivery small {
+  margin-top: 2px;
+}
+@media (max-width: 760px) {
+  .buy .purchase {
+    border-top: 1px solid var(--line);
+  }
+  .buy .thread input,
+  .buy .cartSelection {
+    scroll-margin-bottom: 100px;
+  }
+}
+@media (max-width: 420px) {
+  .buy .purchase .btn {
+    font-size: 13px;
+    padding-inline: 6px;
+    gap: 7px;
+  }
+  .purchaseQty {
+    grid-template-columns: 38px 22px 38px;
+  }
+}
+@media (max-width: 360px) {
+  .buy .purchase .btn svg {
+    display: none;
+  }
+}

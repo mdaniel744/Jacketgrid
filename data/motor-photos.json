@@ -1,0 +1,62 @@
+{
+  "cadillac-pink": [
+    "https://racecarjackets.shop/prod_images_blowup/Cadillac_Racing_Jacket_Pink_and_Black_front.jpg",
+    "https://racecarjackets.shop/prod_images_blowup/Cadillac_Racing_Jacket_Pink_and_Black_back.jpg"
+  ],
+  "cadillac-blue": [
+    "https://racecarjackets.shop/prod_images_blowup/CadillacRoyalblueandblackjacketFront.jpg",
+    "https://racecarjackets.shop/prod_images_blowup/CadillacRoyalBlueandBlackJacketBack.jpg"
+  ],
+  "ferrari-black": [
+    "https://racecarjackets.shop/prod_images_blowup/Ferrari_Vodafone_Red_with_White_Trim_Jacket_front_1.jpg",
+    "https://racecarjackets.shop/prod_images_blowup/Ferrari_Vodafone_Red_with_White_Trim_Jacket_back_1.jpg"
+  ],
+  "ferrari-white": [
+    "https://racecarjackets.shop/prod_images_blowup/Ferrari_Vodafone_Red_with_Black_Trim_Jacket_front_1.jpg",
+    "https://racecarjackets.shop/prod_images_blowup/Ferrari_Vodafone_Red_with_Black_Trim_Jacket_back_1.jpg"
+  ],
+  "west": [
+    "https://racecarjackets.shop/prod_images_blowup/Mercedes_Benz_West_F1_Black_Jacket_front.jpg",
+    "https://racecarjackets.shop/prod_images_blowup/Mercedes_Benz_West_F1_Black_Jacket_back.jpg"
+  ],
+  "bmw": [
+    "https://racecarjackets.shop/prod_images_blowup/BlackwithPinkJacketblackfrontwhitepiping.jpg",
+    "https://racecarjackets.shop/prod_images_blowup/BlackwithPinkJacketbackwhitepiping.jpg"
+  ],
+  "alfa": [
+    "https://racecarjackets.shop/prod_images_blowup/Alfa_Romeo_Racing_Jacket_Black_front.jpg",
+    "https://racecarjackets.shop/prod_images_blowup/Alfa_Romeo_Racing_Jacket_Black_back.jpg"
+  ],
+  "amg": [
+    "https://racecarjackets.shop/prod_images_blowup/MercedesBenzAMGLiquiMolyJacketBlack.jpg",
+    "https://racecarjackets.shop/prod_images_blowup/MercedesBenzAMGJacketBlackBack.jpg"
+  ],
+  "mx5": [
+    "https://racecarjackets.shop/prod_images_blowup/Mazda_Miata_MX-5_Racing_Jacket_front_Black_front.jpg",
+    "https://racecarjackets.shop/prod_images_blowup/Mazda_Miata_MX-5_Racing_Jacket_front_Black_back.jpg"
+  ],
+  "vw": [
+    "https://racecarjackets.shop/prod_images_blowup/VolkswagenTNTRacinglineBlackfront.jpg",
+    "https://racecarjackets.shop/prod_images_blowup/VolkswagenTNTRacinglineBlackback.jpg"
+  ],
+  "subaru": [
+    "https://racecarjackets.shop/prod_images_blowup/SubarujacketDarkblueandWhiteFront.jpg",
+    "https://racecarjackets.shop/prod_images_blowup/SubaruJacketDarkblueandWhiteBack.jpg"
+  ],
+  "c1": [
+    "https://racecarjackets.shop/prod_images_blowup/Covette_C1_Racing_Jacket_Black_and_Red_front1.jpg",
+    "https://racecarjackets.shop/prod_images_blowup/Covette_C1_Racing_Jacket_Black_and_Red_back1.jpg"
+  ],
+  "rx8": [
+    "https://racecarjackets.shop/prod_images_blowup/MazdaRX-8RacingJacketYellowandBlackfront11.jpg",
+    "https://racecarjackets.shop/prod_images_blowup/MazdaRX-8RacingJacketYellowandBlackback11.jpg"
+  ],
+  "santander": [
+    "https://racecarjackets.shop/prod_images_blowup/FerrariSantanderF1JacketBlackfront.jpg",
+    "https://racecarjackets.shop/prod_images_blowup/FerrariSantanderF1JacketBlackback.jpg"
+  ],
+  "gtr": [
+    "https://racecarjackets.shop/prod_images_blowup/NissanGTRJacketBlackfront.jpg",
+    "https://racecarjackets.shop/prod_images_blowup/NissanGTRJacketBlackback.jpg"
+  ]
+}

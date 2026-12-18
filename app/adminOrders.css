@@ -1,0 +1,143 @@
+.orderMetrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+.orderMetrics > div:last-child > div {
+  font-size: clamp(19px, 1.7vw, 28px);
+}
+.orderMetrics small {
+  margin-top: 5px;
+}
+.orderTools,
+.orderDetails,
+.adminOrder > summary {
+  display: grid;
+  gap: 20px;
+}
+.orderTools {
+  grid-template-columns: 2fr 1fr;
+}
+.adminOrder {
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.adminOrder > summary {
+  grid-template-columns:
+    minmax(0, 1.7fr) minmax(0, 1.2fr) minmax(130px, 1fr)
+    minmax(0, 1fr) auto;
+  min-height: 82px;
+  padding-block: 14px;
+}
+.adminOrder > summary small {
+  margin-top: 6px;
+  font-weight: 400;
+}
+.adminOrder > summary strong {
+  text-align: right;
+}
+.orderState {
+  background: var(--fog);
+  padding: 7px 11px;
+  font-size: 13px;
+  justify-self: start;
+}
+.orderState[data-state="Awaiting payment"] {
+  background: #fff1cf;
+  color: #754100;
+}
+.orderState:is(
+  [data-state="Processing"],
+  [data-state="Delivered"],
+  [data-state="Shipped"]
+) {
+  background: #e5f3ec;
+  color: #155230;
+}
+.orderDetails {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(22px, 4vw, 64px);
+  padding-bottom: 18px;
+}
+.orderDetails > div:last-child {
+  padding: 22px;
+  background: var(--fog);
+}
+.orderDetails > div > h3:first-child {
+  margin-top: 0;
+}
+.orderDetails address {
+  font-style: normal;
+}
+.orderDetails dl {
+  display: grid;
+  grid-template-columns: minmax(92px, 36%) 1fr;
+  margin-bottom: 16px;
+  gap: 9px 12px;
+}
+.orderDetails dt {
+  color: #5d5a54;
+}
+.orderDetails dd {
+  font-weight: 600;
+}
+.admin .orderDetails form {
+  border-top: 1px solid #d4d1cc;
+}
+.orderDetails .cancelUnpaid {
+  color: #982316;
+  margin-right: 24px;
+}
+.orderDetails .under {
+  display: inline-block;
+  padding-block: 9px;
+}
+.orderDetails .check {
+  margin-top: 16px;
+}
+@media (max-width: 1050px) {
+  .orderMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 850px) {
+  .orderDetails {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+  .adminOrder > summary {
+    grid-template-columns: 1.4fr 1fr auto;
+    gap: 8px;
+  }
+  .adminOrder > summary::after {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+  .adminOrder > summary > span:nth-child(2) {
+    text-align: right;
+  }
+}
+@media (max-width: 600px) {
+  .orderMetrics {
+    gap: 9px;
+  }
+  .orderTools {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .orderDetails > div:last-child {
+    padding: 16px;
+  }
+  .orderDetails .pair h3 {
+    margin-top: 15px;
+  }
+  .orderDetails .suggest {
+    gap: 8px;
+  }
+  .orderDetails .suggest .orderPreview {
+    width: 52px;
+    flex-basis: 52px;
+  }
+}

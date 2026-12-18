@@ -1,0 +1,27 @@
+{
+  "ALFACAP": [
+    "https://racecarjackets.shop/prod_images_blowup/alfaromeo.jpg"
+  ],
+  "CAMCAP": [
+    "https://racecarjackets.shop/prod_images_blowup/Camaro_Cap_1.jpg",
+    "https://racecarjackets.shop/prod_images_blowup/Camaro_Cap_2.jpg",
+    "https://racecarjackets.shop/prod_images_blowup/Camaro_Cap_3.jpg"
+  ],
+  "CAMVEST": [
+    "https://racecarjackets.shop/prod_images_blowup/CamaroVestBlackandRedfront1.jpg",
+    "https://racecarjackets.shop/prod_images_blowup/CamaroVestBlackandRedback1.jpg"
+  ],
+  "C1VEST": [
+    "https://racecarjackets.shop/prod_images_blowup/CorvetteC1VestBlackandYellowfront.jpg",
+    "https://racecarjackets.shop/prod_images_blowup/CorvetteC1VestBlackandYellowback.jpg"
+  ],
+  "ALFASHIRT": [
+    "https://racecarjackets.shop/prod_images_blowup/Alfa_Romeo_Red_Crew_Shirt_front_1.jpg",
+    "https://racecarjackets.shop/prod_images_blowup/Alfa_Romeo_Red_Crew_Shirt_back_2.jpg"
+  ],
+  "BMWSHIRT": [
+    "https://racecarjackets.shop/prod_images_blowup/BMWPetronasWhitePocketCrewShirt1.jpg",
+    "https://racecarjackets.shop/prod_images_blowup/BMW_Petronas_Black_Logo.JPG",
+    "https://racecarjackets.shop/prod_images_blowup/BMW_Petronas_White_Pocket_Crew_Shirt_right_2.jpg"
+  ]
+}

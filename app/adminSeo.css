@@ -1,0 +1,99 @@
+.admin .catalogSeo textarea {
+  min-height: 0;
+  resize: vertical;
+  font:
+    400 15px/1.55 Arial,
+    sans-serif;
+}
+.catalogSeo label + small {
+  margin: -10px 0 20px;
+}
+.catalogSeo .formgrid {
+  align-items: start;
+}
+.catalogSeo .chips button,
+.searchExample {
+  overflow-wrap: anywhere;
+}
+.searchExample {
+  padding: 20px;
+  border: 1px solid var(--line);
+  margin-bottom: 22px;
+  background: white;
+}
+.searchExample h4 {
+  font-size: 13px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.searchExample span {
+  font-size: 13px;
+  color: #555450;
+}
+.searchExample strong {
+  display: block;
+  margin-top: 7px;
+  font:
+    400 20px/1.25 Arial,
+    sans-serif;
+  color: #20268d;
+}
+.searchExample p {
+  margin: 6px 0 0;
+  line-height: 1.45;
+  font-size: 14px;
+}
+.photoEditor {
+  border-top: 1px solid var(--line);
+  margin-block: 20px;
+  min-width: 0;
+}
+.photoEditor legend {
+  font-size: 15px;
+  font-weight: 700;
+  padding-right: 14px;
+}
+.photoFields,
+.photoHeading {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(125px, 180px) minmax(0, 1fr);
+}
+.photoFields {
+  margin-top: 18px;
+}
+.photoSample {
+  aspect-ratio: 1;
+  background: var(--fog);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.photoActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 24px;
+}
+.photoActions button {
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 40px;
+}
+.photoActions button:last-child {
+  color: #ad2418;
+}
+@media (max-width: 720px) {
+  .photoFields,
+  .photoHeading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .photoFields > div:first-child {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .photoSample {
+    flex: 0 0 100px;
+  }
+}
