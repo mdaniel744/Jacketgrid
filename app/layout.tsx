@@ -25,6 +25,13 @@ export default async function Layout({
       lang="en"
       style={{ "--red": c.settings.accent } as React.CSSProperties}
     >
+      <head>
+        {/* Keep this in the initial HTML even when page metadata is streamed. */}
+        <meta
+          name="google-site-verification"
+          content="21UYVrInuwIMqZBtVzLdkcgTGWYsNRzLCvx4pgzAzcs"
+        />
+      </head>
       <body>
         <Frame c={c} initial={shopper(s, c)} contact={contact}>
           {children}

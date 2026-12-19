@@ -149,6 +149,17 @@ verify() {
   for path in / /shop /products/ferrari-racing-leather-look-jacket-in-red /cart /checkout /contact /shipping /returns /hero.webp /robots.txt; do
     code=$(curl -fsS --max-time 25 -w '%{http_code}' "https://$site$path" -o "$work/body")
     [[ "$code" == 200 ]]
+    if [[ "$path" == / ]]; then
+      node - "$work/body" <<'NODE'
+const html = require("node:fs").readFileSync(process.argv[2], "utf8");
+const head = html.split(/<body\b/i, 1)[0].match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1];
+const tag = '<meta name="google-site-verification" content="21UYVrInuwIMqZBtVzLdkcgTGWYsNRzLCvx4pgzAzcs"';
+if (!head?.includes(tag) || html.split(tag).length !== 2) {
+  throw Error("Expected a single Google verification tag in the initial homepage head");
+}
+console.log("Verified Google ownership tag in the public homepage head.");
+NODE
+    fi
     if [[ "$path" == /contact ]] && grep -qE 'jacketgrid\.example|100 Example Avenue|555-0148' "$work/body"; then
       echo "Sample contact details found."; exit 1
     fi
