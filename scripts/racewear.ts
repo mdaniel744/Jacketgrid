@@ -223,7 +223,7 @@ export function seedRacewear(seoInstalled = false) {
           alt: [row.name, row.color, view, info].join(" · "),
         })),
       },
-      demo: true,
+      unverified: true,
       status: "published",
     };
     saveWithSeo(
@@ -270,11 +270,5 @@ export function seedRacewear(seoInstalled = false) {
     s.nav = ["jackets", "accessories", "originals", "personalize", "sale"];
   if (s.domain === "http://127.0.0.1:4528") s.domain = "http://127.0.0.1:4529";
   put("config", "store", s);
-  const policies = doc<Record<string, string>>("config", "policies", {});
-  if (policies.about?.startsWith("A number on a sleeve")) {
-    policies.about =
-      "Turn 27 is a racing jacket store for fans who follow a favorite car, from the Corvette C1 to the Subaru rally team. We also carry embroidered caps, pit crew shirts and vests. Turn 27 Originals brings our six fictional teams together in one collection.";
-    put("config", "policies", policies);
-  }
   put("migrations", "racing-store-v1", true, true);
 }

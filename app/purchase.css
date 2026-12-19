@@ -59,6 +59,37 @@
 .buy .delivery small {
   margin-top: 2px;
 }
+.dropGallery .thumbs {
+  position: relative;
+  scrollbar-width: thin;
+}
+.dropGallery .thumbs span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dropGallery .photobox img,
+.dropGallery .zoombtn .letterPhoto,
+.dropGallery .thumbs img {
+  filter: none;
+  mix-blend-mode: normal;
+}
+.dropGallery > small {
+  display: block;
+  margin-top: 6px;
+}
+.garmentGuide caption {
+  text-align: left;
+  padding: 16px 0 10px;
+  font-weight: 600;
+}
+.garmentGuide tbody tr[aria-current="true"] > * {
+  background: var(--ink);
+  color: white;
+}
+.garmentGuide td {
+  font-variant-numeric: tabular-nums;
+}
 @media (max-width: 760px) {
   .buy .purchase {
     border-top: 1px solid var(--line);

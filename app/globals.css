@@ -258,6 +258,25 @@ label.check {
   padding-left: 2px;
   -webkit-text-stroke: 1px currentColor;
 }
+.logo.jacketMark {
+  width: clamp(168px, 14.5vw, 218px);
+  flex: none;
+  padding: 0;
+  transform: none;
+}
+.jacketMark img {
+  width: 100%;
+  height: auto;
+}
+.footGrid .jacketMark {
+  width: min(202px, 100%);
+  filter: brightness(0) invert(1);
+}
+@media (max-width: 600px) {
+  .mainhead .jacketMark {
+    width: clamp(116px, 38vw, 168px);
+  }
+}
 .logo em {
   color: var(--red);
   font-style: normal;

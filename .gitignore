@@ -12,6 +12,10 @@ next-env.d.ts
 
 .next-seo/
 .next-store/
+.next-grid/
+.next-cart/
+.next-motion/
+.next-jacketgrid/
 .store/
 *.sqlite
 *.sqlite-*

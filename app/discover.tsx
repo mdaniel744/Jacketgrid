@@ -1,13 +1,16 @@
 "use client";
 import { useState, useEffect } from "react";
+import { ArrivalRail } from "./arrivalRail";
+import { CampaignHero, JacketPromos, OfferBanner } from "./campaigns";
 import { ArrowRight, ArrowUpRight, SlidersHorizontal, X } from "lucide-react";
 import {
+  type Product,
   timeline,
   link,
   resolve,
   categoryUrl,
   money,
-  colors,
+  swatch,
   slug,
 } from "../lib/model";
 import { LetterPhoto, stitchView } from "./stitch";
@@ -26,21 +29,83 @@ import {
 } from "../lib/model";
 import { match, routes, pageSize } from "../lib/shop";
 import { useShop, Grid, Title, Modal, Card, track } from "./client";
+
+const arrivalsPath = "/collections/racing-arrivals";
+const shirtsPath = "/collections/team-shirts";
+const leatherLooksPath = "/collections/leather-look";
+const quickMakes = [
+  "BMW",
+  "Ferrari",
+  "McLaren",
+  "Mercedes-Benz",
+  "Red Bull",
+  "Porsche",
+  "Subaru",
+  "Ford",
+];
+const jacketLinks = [
+  ["/motorsport/formula-1", "Formula 1"],
+  ["/motorsport/nascar", "NASCAR"],
+  ["/motorsport/rally", "Rally"],
+  ["/motorsport/motorcycle", "Motorcycle"],
+  [leatherLooksPath, "Leather look"],
+  ["/motorsport/auto-racing", "Auto racing"],
+  ["/motorsport/racing-fashion", "Racing fashion"],
+];
+function RacingLinks({ path }: { path?: string }) {
+  const { c } = useShop(),
+    r = routes(c);
+  const links = [
+    ...(path ? [[arrivalsPath, "New arrivals"]] : []),
+    [shirtsPath, "Team polos & tees"],
+    ...jacketLinks,
+  ].filter(([url]) => r[url]);
+  return links.length ? (
+    <nav
+      aria-label="Racing collections"
+      className="raceShortcuts raceDestinations"
+    >
+      {links.map(([url, label]) => (
+        <a
+          key={url}
+          href={url}
+          aria-current={url === path ? "page" : undefined}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+  ) : null;
+}
+
+function jacketEdit(products: Product[], priority: string[], limit = 4) {
+  const jackets = products.filter(isMotor);
+  const picks = priority.flatMap((id) => jackets.filter((p) => p.id === id));
+  return [...new Set([...picks, ...jackets])].slice(0, limit);
+}
+
 export function Home() {
   const { c } = useShop(),
     [make, selectMake] = useState(""),
     s = c.settings,
     r = routes(c),
-    hero = c.products.find((p) => p.id === s.heroLink),
-    words = s.hero.trim().replace(/\.$/, "").split(" "),
     jackets = r[motorPath]?.products || [],
-    themes = c.themes.filter((t) => jackets.some((p) => p.theme === t.key)),
-    makes = Array.from(new Set(themes.map((t) => t.make))).sort(),
+    arrivals = jacketEdit(
+      r[arrivalsPath]?.products || [],
+      ["RCJ-D-S002", "RCJ-D-V004", "RCJ-D-S014", "RCJ-D-V023"],
+      12,
+    ),
+    themes = new Map(c.themes.map((t) => [t.key, t])),
+    makes = Array.from(
+      new Set(jackets.map((p) => themes.get(p.theme)!.make)),
+    ).sort(),
+    shortcuts =
+      makes.length > quickMakes.length
+        ? quickMakes.filter((name) => makes.includes(name))
+        : makes,
     edit = s.edit.flatMap((id) => jackets.filter((p) => p.id === id)),
     selected = make
-      ? jackets.filter((p) =>
-          themes.some((t) => t.key === p.theme && t.make === make),
-        )
+      ? jackets.filter((p) => themes.get(p.theme)?.make === make).slice(0, 4)
       : edit.length
         ? edit
         : jackets.slice(0, 4),
@@ -48,54 +113,38 @@ export function Home() {
     highlights = ["ALFACAP", "CAMCAP", "C1VEST", "ALFASHIRT"].flatMap((id) =>
       gear.filter((p) => p.id === "RCA-" + id),
     ),
-    series = Array.from(new Set(themes.map((t) => t.series))).flatMap(
-      (name) => {
-        const p = jackets.find((p) =>
-          themes.some((t) => t.series === name && p.theme === t.key),
-        );
-        if (!p) return [];
-        const shots = p.media[p.colors[0]];
-        return [{ name, shot: shots[1] || shots[0] }];
-      },
-    );
+    bySeries = new Map<string, Product>();
+  for (const p of jackets) {
+    const name = themes.get(p.theme)!.series;
+    if (!bySeries.has(name)) bySeries.set(name, p);
+  }
+  const series = Array.from(bySeries, ([name, p]) => {
+    const shots = p.media[p.colors[0]];
+    return {
+      name,
+      shot: shots[1] || shots[0],
+      url: resolve(themes.get(p.theme)!).series,
+    };
+  }).slice(0, 8);
   return (
     <>
-      {hero && (
-        <section className="raceHero">
-          <img
-            fetchPriority="high"
-            src={s.heroImage}
-            title={hero.name}
-            alt={hero.name + " at the racetrack"}
-          />
-          <div className="wrap">
-            <div className="eyebrow">
-              <i className="stripes" /> Motorsport collection
-            </div>
-            <h1>
-              {words.length > 1 && (
-                <>
-                  {words.slice(0, -1).join(" ")}
-                  <br />
-                </>
-              )}
-              {words.at(-1)}
-              <em>.</em>
-            </h1>
-            <div className="row raceActions">
-              <a className="btn" href={motorPath}>
-                Shop racing jackets <ArrowRight size={19} />
-              </a>
-              <a href={link(hero)} className="raceLink">
-                Shop this jacket <ArrowUpRight size={17} />
-              </a>
-            </div>
-          </div>
-        </section>
-      )}
+      <CampaignHero />
+      <OfferBanner />
       <div className="wrap home">
-        {!hero && <h1>{s.brand}</h1>}
+        {arrivals.length > 0 && (
+          <section className="section raceArrivals">
+            <Title name="New arrivals" href={arrivalsPath} />
+            <RacingLinks />
+            <ArrivalRail products={arrivals} />
+          </section>
+        )}
+        <JacketPromos jackets={jackets} />
         {s.home.map((k) => {
+          if (
+            arrivals.length &&
+            (k === "racing-arrivals" || k === "new-arrivals")
+          )
+            return null;
           if (k === "edit" && jackets.length)
             return (
               <section className="section byMake" key={k}>
@@ -104,20 +153,34 @@ export function Home() {
                   href={motorPath}
                   text="All jackets"
                 />
-                <div
-                  className="makeTabs"
-                  role="group"
-                  aria-label="Filter jackets by make"
-                >
-                  {["", ...makes].map((name) => (
-                    <button
-                      key={name}
-                      onClick={() => selectMake(name)}
-                      aria-pressed={name === make}
+                <div className="makePicker">
+                  <div
+                    className="makeTabs"
+                    role="group"
+                    aria-label="Filter jackets by make"
+                  >
+                    {["", ...shortcuts].map((name) => (
+                      <button
+                        key={name}
+                        onClick={() => selectMake(name)}
+                        aria-pressed={name === make}
+                      >
+                        {name || "Featured"}
+                      </button>
+                    ))}
+                  </div>
+                  {makes.length > shortcuts.length && (
+                    <select
+                      aria-label="Browse all makes"
+                      value={make}
+                      onChange={(e) => selectMake(e.target.value)}
                     >
-                      {name || "Featured"}
-                    </button>
-                  ))}
+                      <option value="">All makes</option>
+                      {makes.map((name) => (
+                        <option key={name}>{name}</option>
+                      ))}
+                    </select>
+                  )}
                 </div>
                 <div aria-live="polite">
                   <Grid products={selected} />
@@ -135,13 +198,10 @@ export function Home() {
           if (k === "styles" && series.length)
             return (
               <section className="section" key={k}>
-                <Title name="Racing collections" />
+                <Title name="Racing collections" href="/motorsport" />
                 <div className="raceSeries">
-                  {series.map(({ name, shot }) => (
-                    <a
-                      key={name}
-                      href={motorPath + "?series=" + encodeURIComponent(name)}
-                    >
+                  {series.map(({ name, shot, url }) => (
+                    <a key={name} href={url}>
                       <img
                         src={shot.src}
                         title={shot.title}
@@ -166,6 +226,11 @@ export function Home() {
                   text="View all"
                 />
                 <div className="raceShortcuts">
+                  {r[shirtsPath] && (
+                    <a href={shirtsPath}>
+                      Team polos & tees <ArrowUpRight size={16} />
+                    </a>
+                  )}
                   <a href={racingCapsPath}>
                     Racing caps <ArrowUpRight size={16} />
                   </a>
@@ -183,15 +248,17 @@ export function Home() {
               <section className="section originalBanner" key={k}>
                 <img
                   src="/hero.webp"
-                  title="Turn 27 Originals · No. 27 varsity jacket"
+                  title={
+                    c.settings.brand + " Originals · No. 27 varsity jacket"
+                  }
                   loading="lazy"
-                  alt="Turn 27 number 27 varsity jacket at the track"
+                  alt="Black and cream No. 27 varsity jacket at the racetrack"
                 />
                 <div>
                   <div className="eyebrow">
-                    <i className="stripes" /> The original collection
+                    <i className="stripes" /> Varsity, bombers & more
                   </div>
-                  <h2>Turn 27 Originals</h2>
+                  <h2>{c.settings.brand} Originals</h2>
                   <p>Six teams. Numbered jackets, apparel and accessories.</p>
                   <a className="btn" href={originalsPath}>
                     Shop originals <ArrowRight size={17} />
@@ -287,9 +354,13 @@ export function Vehicles() {
   const { c } = useShop(),
     [make, set] = useState(""),
     [model, pick] = useState(""),
-    teams = c.themes.filter(
-      (t) =>
-        !t.key.startsWith("RCA-") && c.products.some((p) => p.theme === t.key),
+    active = new Set(c.products.map((p) => p.theme)),
+    teams = Array.from(
+      new Map(
+        c.themes
+          .filter((t) => !t.key.startsWith("RCA-") && active.has(t.key))
+          .map((t) => [resolve(t).vehicle, t]),
+      ).values(),
     );
   return (
     <div className="finder">
@@ -308,9 +379,11 @@ export function Vehicles() {
         }}
       >
         <option value="">Choose make</option>
-        {Array.from(new Set(teams.map((t) => t.make))).map((m) => (
-          <option key={m}>{m}</option>
-        ))}
+        {Array.from(new Set(teams.map((t) => t.make)))
+          .sort()
+          .map((m) => (
+            <option key={m}>{m}</option>
+          ))}
       </select>
       <select
         aria-label="Model"
@@ -322,7 +395,7 @@ export function Vehicles() {
           .filter((t) => !make || t.make === make)
           .map((t) => (
             <option value={resolve(t).vehicle} key={t.key}>
-              {t.model}
+              {make ? t.model : t.make + " " + t.model}
             </option>
           ))}
       </select>
@@ -344,15 +417,28 @@ export function Vehicles() {
 }
 export function CarJackets() {
   const { c } = useShop(),
-    items = c.products.filter(isMotor);
+    items = jacketEdit(c.products, [
+      "RCJ-D-S002",
+      "RCJ-D-S010",
+      "RCJ-SUB",
+      "RCJ-D-V023",
+    ]);
   return items.length ? (
     <section className="motorEdit">
-      <Title
-        name="Car racing jackets"
-        href={motorPath}
-        text="View all designs"
-      />
-      <Grid products={items.slice(0, 4)} />
+      <Title name="Racing jackets" href={motorPath} text="View all" />
+      <Grid products={items} />
+      <div className="motorLinks">
+        {[arrivalsPath, shirtsPath, leatherLooksPath].map((url) => {
+          const route = routes(c)[url];
+          return (
+            route && (
+              <a key={url} href={url} className="under">
+                {route.name}
+              </a>
+            )
+          );
+        })}
+      </div>
     </section>
   ) : null;
 }
@@ -440,6 +526,35 @@ const headings: Record<string, string> = {
   custom: "Embroidery",
   arrival: "Delivery after payment",
 };
+const sizeOrder = ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"];
+
+function JacketMakes({ path }: { path: string }) {
+  const { c } = useShop();
+  const routesByMake = new Map<string, string>();
+  const active = new Set(c.products.filter(isMotor).map((p) => p.theme));
+  for (const t of c.themes) {
+    if (active.has(t.key)) routesByMake.set(t.make, makePath(t));
+  }
+  const all = [...routesByMake].sort(([a], [b]) => a.localeCompare(b, "en"));
+  const current = all.find(([, url]) => url === path)?.[0];
+  return (
+    <details className="jacketMakes">
+      <summary>{current ? "Make · " + current : "Browse by make"}</summary>
+      <nav className="makes" aria-label="Jacket make">
+        {[["All makes", motorPath], ...all].map(([make, url]) => (
+          <a
+            key={url}
+            href={url}
+            aria-current={path === url ? "page" : undefined}
+          >
+            {make}
+          </a>
+        ))}
+      </nav>
+    </details>
+  );
+}
+
 export function Listing({ path, query }: { path: string; query: string }) {
   const { c } = useShop(),
     [qs, set] = useState(query),
@@ -473,25 +588,38 @@ export function Listing({ path, query }: { path: string; query: string }) {
     else next.delete(k);
     apply(next);
   }
-  const themes = c.themes.filter((t) =>
-      products.some((p) => p.theme === t.key),
-    ),
+  const themeKeys = new Set(products.map((p) => p.theme)),
+    themes = c.themes.filter((t) => themeKeys.has(t.key)),
+    hasStock = products.some((p) => p.variants.some((v) => v.stock > 0)),
+    hasNew = products.some((p) => p.drop),
     fields: Record<string, string[]> = {
       category: products.map((p) => p.category),
       series: themes.map((t) => t.series),
       make: themes.filter(isSourceTheme).map((t) => t.make),
       team: themes.filter((t) => !isSourceTheme(t)).map((t) => t.team),
-      driver: themes.map((t) => t.competitor.name),
+      driver: themes
+        .filter((t) => !isSourceTheme(t))
+        .map((t) => t.competitor.name),
       vehicle: themes
         .filter((t) => !t.key.startsWith("RCA-"))
         .map((t) => t.make + " " + t.model),
-      color: products.flatMap((p) => p.colors),
-      material: products.map((p) => p.material),
+      color: products.flatMap((p) =>
+        p.colors.flatMap((v) =>
+          v === "As shown"
+            ? []
+            : v
+                .split(" & ")
+                .map((shade) => (shade === "Royal Blue" ? "Blue" : shade)),
+        ),
+      ),
+      material: products
+        .map((p) => p.material)
+        .filter((m) => m !== "Not specified"),
       fit: products.map((p) => p.fit || ""),
       size: products.flatMap((p) => p.variants.map((v) => v.size)),
-      stock: ["in", "out"],
+      stock: hasStock ? ["in", "out"] : [],
       custom: products.some((p) => p.personalizable) ? ["Yes"] : [],
-      arrival: ["4", "7"],
+      arrival: hasStock ? ["4", "7"] : [],
     };
   const label = (k: string, v: string) =>
     k === "category"
@@ -524,13 +652,23 @@ export function Listing({ path, query }: { path: string; query: string }) {
         if (
           !opts.length ||
           (opts.length === 1 && k !== "custom") ||
-          (k === "size" && products.every((p) => !p.fit))
+          (k === "size" && products.every((p) => !p.fit && !p.drop))
         )
           return null;
+        if (k === "size") {
+          const rank = (value: string) => {
+            const index = sizeOrder.indexOf(value);
+            return index < 0 ? sizeOrder.length : index;
+          };
+          opts.sort((a, b) => rank(a) - rank(b));
+        } else if (
+          ["series", "make", "color", "vehicle", "material"].includes(k)
+        )
+          opts.sort((a, b) => a.localeCompare(b, "en"));
         return (
           <details key={k} open={["size", "color"].includes(k) || q.has(k)}>
             <summary>{headings[k]}</summary>
-            <div>
+            <div className={opts.length > 12 ? "facetScroll" : undefined}>
               {opts.map((v) => (
                 <label className="check" key={v}>
                   <input
@@ -546,7 +684,7 @@ export function Listing({ path, query }: { path: string; query: string }) {
                       )
                     }
                   />
-                  {k === "color" && <i style={{ background: colors[v] }} />}
+                  {k === "color" && <i style={{ background: swatch(v) }} />}
                   {label(k, v)}
                 </label>
               ))}
@@ -599,18 +737,33 @@ export function Listing({ path, query }: { path: string; query: string }) {
           </a>
         )}
       </div>
-      {[
-        "/accessories",
-        "/accessories/caps",
-        racingAccessoriesPath,
-        racingCapsPath,
-        pitCrewPath,
-        "/apparel/pit-crew-shirts",
-        "/apparel/racing-vests",
-      ].includes(path) && (
+      {(path.startsWith(motorPath) ||
+        path === arrivalsPath ||
+        path === leatherLooksPath ||
+        path === "/jackets" ||
+        (path.startsWith("/jackets/") && hasNew) ||
+        jacketLinks.some(([url]) => url === path)) && (
+        <RacingLinks path={path} />
+      )}
+      {((hasNew && path.startsWith("/apparel/")) ||
+        [
+          shirtsPath,
+          "/motorsport/team-apparel",
+          "/apparel",
+          "/accessories",
+          "/accessories/caps",
+          racingAccessoriesPath,
+          racingCapsPath,
+          pitCrewPath,
+          "/apparel/pit-crew-shirts",
+          "/apparel/racing-vests",
+        ].includes(path)) && (
         <nav className="makes" aria-label="Shop racing accessories">
           {[
             [racingAccessoriesPath, "All racewear"],
+            [shirtsPath, "Team polos & tees"],
+            ["/apparel/racing-polos", "Racing polos"],
+            ["/apparel/team-t-shirts", "Team T-shirts"],
             [racingCapsPath, "Racing caps"],
             [pitCrewPath, "Pit crew apparel"],
             ["/apparel/racing-vests", "Vests"],
@@ -631,7 +784,10 @@ export function Listing({ path, query }: { path: string; query: string }) {
         </nav>
       )}
       {path === originalsPath && (
-        <nav className="makes" aria-label="Shop Turn 27 Originals">
+        <nav
+          className="makes"
+          aria-label={"Shop " + c.settings.brand + " Originals"}
+        >
           <a
             href={originalsPath}
             aria-current={!q.has("category") ? "page" : undefined}
@@ -672,37 +828,7 @@ export function Listing({ path, query }: { path: string; query: string }) {
           </a>
         </nav>
       )}
-      {path.startsWith(motorPath) && (
-        <nav className="makes" aria-label="Jacket make">
-          <a
-            href={motorPath}
-            aria-current={path === motorPath ? "page" : undefined}
-          >
-            All makes
-          </a>
-          {Array.from(
-            new Map(
-              c.themes
-                .filter(
-                  (t) =>
-                    t.key.startsWith("RCJ-") &&
-                    c.products.some((p) => p.theme === t.key),
-                )
-                .map((t) => [t.make, makePath(t)]),
-            ),
-          )
-            .sort(([a], [b]) => a.localeCompare(b))
-            .map(([make, url]) => (
-              <a
-                key={make}
-                href={url}
-                aria-current={path === url ? "page" : undefined}
-              >
-                {make}
-              </a>
-            ))}
-        </nav>
-      )}
+      {path.startsWith(motorPath) && <JacketMakes path={path} />}
       <div className="listingbar row between">
         <button onClick={() => toggle(!show)}>
           <SlidersHorizontal size={17} /> Filters
@@ -786,17 +912,30 @@ export function Listing({ path, query }: { path: string; query: string }) {
         </>
       )}
       {pages > 1 && (
-        <nav className="pages" aria-label="Pages">
+        <nav className="pages catalogPages" aria-label="Pages">
           {Array.from({ length: pages }, (_, i) => {
+            const n = i + 1;
+            if (pages > 6 && n > 1 && n < pages && Math.abs(n - page) > 1) {
+              return n === page - 2 || n === page + 2 ? (
+                <span key={n} aria-hidden="true">
+                  …
+                </span>
+              ) : null;
+            }
             const params = new URLSearchParams(q);
-            params.set("page", String(i + 1));
+            if (n === 1) params.delete("page");
+            else params.set("page", String(n));
             return (
               <a
-                key={i}
-                href={path + "?" + params}
-                aria-current={page === i + 1 ? "page" : undefined}
+                key={n}
+                href={path + (params.size ? "?" + params : "")}
+                aria-label={"Page " + n}
+                aria-current={page === n ? "page" : undefined}
+                rel={
+                  n === page - 1 ? "prev" : n === page + 1 ? "next" : undefined
+                }
               >
-                {i + 1}
+                {n}
               </a>
             );
           })}

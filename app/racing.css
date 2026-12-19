@@ -76,6 +76,27 @@
 .makeTabs {
   box-shadow: inset 0 -1px #e1e2e3;
 }
+.makePicker {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 36px);
+  margin: -10px 0 24px;
+}
+.makePicker .makeTabs {
+  margin: 0;
+  min-width: 0;
+  flex: 1;
+}
+.makePicker select {
+  flex: none;
+  width: clamp(158px, 18vw, 230px);
+  background-color: transparent;
+  border-color: var(--line);
+  padding: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
 .makeTabs button {
   flex: none;
   color: #55575c;
@@ -164,6 +185,77 @@
   padding: 8px 0;
   border-bottom: 1px solid var(--line);
 }
+.raceDestinations {
+  gap: clamp(20px, 2.3vw, 40px);
+  border-bottom: 1px solid var(--line);
+}
+.raceDestinations a {
+  padding: 10px 0 12px;
+  border: 0;
+}
+.raceDestinations [aria-current] {
+  box-shadow: inset 0 -3px var(--red);
+}
+.raceArrivals .raceDestinations a:first-child::after {
+  content: "";
+  height: 15px;
+  width: 1px;
+  background: var(--line);
+  margin-left: clamp(14px, 1.4vw, 25px);
+}
+.motorLinks {
+  display: flex;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  margin-top: 24px;
+}
+.jacketMakes {
+  border: 0;
+  padding: 0;
+}
+.jacketMakes summary {
+  min-height: 42px;
+  width: fit-content;
+}
+.jacketMakes .makes {
+  gap: 6px;
+  margin: 10px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  max-height: min(336px, 48vh);
+  overflow: auto;
+  padding: 3px;
+}
+.jacketMakes .makes a {
+  display: flex;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.jacketMakes + .listingbar {
+  margin-top: 12px;
+}
+.facets .facetScroll {
+  max-height: min(40vh, 282px);
+  overflow-y: auto;
+  padding: 5px;
+  scrollbar-width: thin;
+}
+.facets .check i {
+  flex: none;
+}
+.catalogPages {
+  align-items: center;
+}
+.catalogPages span {
+  color: #686764;
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  .home .products:has(> .card:nth-child(4):last-child),
+  .motorEdit .products {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 .originalBanner {
   min-height: clamp(320px, 29vw, 510px);
   padding: 5%;
@@ -245,6 +337,37 @@
   .makeTabs {
     gap: 22px;
     margin-block: -13px 18px;
+  }
+  .makePicker {
+    margin-block: -8px 17px;
+  }
+  .makePicker select {
+    width: 36%;
+    padding: 7px;
+    min-height: 42px;
+    font-size: 13px;
+  }
+  .raceDestinations {
+    margin-right: -3.5vw;
+    padding-right: 3.5vw;
+    scrollbar-width: none;
+  }
+  .catalogPages {
+    gap: 6px;
+  }
+  .catalogPages a {
+    min-width: 38px;
+    padding-inline: 8px;
+  }
+  .facets details > .facetScroll {
+    grid-template-columns: 1fr;
+  }
+  .jacketMakes .makes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jacketMakes .makes a {
+    padding: 10px;
+    font-size: 13px;
   }
   .makeTabs button {
     font-size: 13px;

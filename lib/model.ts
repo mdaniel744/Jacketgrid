@@ -33,7 +33,20 @@ export type Shot = {
   description?: string;
   view?: string;
 };
+export type Drop = {
+  seller: string;
+  refs: string[];
+  kind: string;
+  measurements: {
+    size: string;
+    chest: number;
+    length: number;
+    shoulder?: number;
+    sleeve: number;
+  }[];
+};
 export type Product = {
+  drop?: Drop;
   id: string;
   slug: string;
   name: string;
@@ -54,7 +67,8 @@ export type Product = {
   seo: string;
   meta: string;
   intro: string;
-  demo: boolean;
+  // Verification controls external listings, independently of sellable stock.
+  unverified: boolean;
   status: string;
   chart: number[][];
   pockets: string;
@@ -115,7 +129,7 @@ export const isSourceTheme = (t: Theme) =>
   t.key.startsWith("RCJ-") || t.key.startsWith("RCA-");
 export const guidePath = "/guides/choosing-a-racing-jacket";
 export const motorPath = "/motorsport/car-jackets";
-export const originalsPath = "/collections/turn-27-originals";
+export const originalsPath = "/collections/jacketgrid-originals";
 export const racingCapsPath = "/collections/racing-caps";
 export const pitCrewPath = "/collections/pit-crew";
 export const racingAccessoriesPath = "/motorsport/racing-accessories";
@@ -312,6 +326,15 @@ export const colors: Record<string, string> = {
   White: "#fff",
   Gold: "#f5c045",
   Pink: "#e982a9",
+  Grey: "#888b90",
+  "Navy Blue": "#172c52",
+  "Dark Pink": "#b42b68",
+  Purple: "#663b87",
+  Mint: "#7ac9af",
+  "Mint Green": "#8fc6ae",
+  Brown: "#67412d",
+  Multicolor: "linear-gradient(135deg,#c92721,#eef1ec,#315397)",
+  "As shown": "linear-gradient(135deg,#15161d 50%,#cad0da 50%)",
   "Royal blue": "#224fbb",
   "Pink & Black": "linear-gradient(135deg,#f195b7 50%,#171415 50%)",
   "Royal Blue & Black": "linear-gradient(135deg,#285abb 50%,#131315 50%)",
@@ -325,6 +348,26 @@ export const colors: Record<string, string> = {
   "Black & Blue": "linear-gradient(135deg,#181818 50%,#30569c 50%)",
   "Navy & White": "linear-gradient(135deg,#23334d 50%,white 50%)",
 };
+export function swatch(name: string) {
+  if (colors[name]) return colors[name];
+  const parts = name.split(" & ");
+  if (parts.length < 2) return "#b4b9c1";
+  return (
+    "linear-gradient(135deg," +
+    parts
+      .map(
+        (part, i) =>
+          (colors[part] || "#b4b9c1") +
+          " " +
+          (i * 100) / parts.length +
+          "% " +
+          ((i + 1) * 100) / parts.length +
+          "%",
+      )
+      .join(",") +
+    ")"
+  );
+}
 export const link = (p: Product, color?: string, size?: string) =>
   "/products/" +
   p.slug +

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 275 40" role="img" aria-label="JacketGrid">
+  <g fill="#dc261b">
+    <path d="M19 1h-6l-1 5L4 10 0 32l6 1 4-17-1 22h10V12l-5-5 5 2zM21 1h6l1 5 8 4 4 22-6 1-4-17 1 22H21V12l5-5-5 2z"/>
+    <path fill="#fff" d="M10 17h3v3h-3zm6 0h3v3h-3zm-3 3h3v3h-3zM21 17h3v3h-3zm6 0h3v3h-3zm-3 3h3v3h-3z"/>
+  </g>
+  <g transform="translate(52 5) skewX(-10)" fill="#171717" fill-rule="evenodd">
+    <path d="M1 0h19v23l-6 7H0v-7h10l2-2V7H1z"/>
+    <path transform="translate(21)" d="M0 30 7 0h13l4 30h-8l-.5-5H9l-1 5zM10 19h5L14 7h-1z"/>
+    <path transform="translate(47)" d="M6 0h15v7H10L8 9v12l2 2h11v7H6l-6-6V6z"/>
+    <path transform="translate(70)" d="M0 0h8v12l7-12h9l-9 14 8 16h-9L8 17v13H0z"/>
+    <path transform="translate(95)" d="M0 0h20v7H8v5h10v6H8v5h12v7H0z"/>
+    <path transform="translate(117)" d="M0 0h22v7h-7v23H7V7H0z"/>
+    <g fill="#dc261b">
+      <path transform="translate(142)" d="M6 0h16v7H10L8 9v12l2 2h5v-5h-4v-6h11v18H6l-6-6V6z"/>
+      <path transform="translate(167)" d="M0 0h17l5 5v10l-5 5 6 10h-9L8 19v11H0zM8 7v7h5l1-1V8l-1-1z"/>
+      <path transform="translate(192)" d="M0 0h8v30H0z"/>
+      <path transform="translate(203)" d="M0 0h15l6 6v18l-6 6H0zM8 7v16h3l2-2V9l-2-2z"/>
+    </g>
+  </g>
+</svg>

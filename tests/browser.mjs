@@ -11,7 +11,12 @@ import { DatabaseSync } from "node:sqlite";
 const port = Number(process.env.TEST_PORT || 4531),
   base = "http://127.0.0.1:" + port;
 const temp = fs.mkdtempSync(path.join(tmpdir(), "turn-browser-")),
-  env = { ...process.env, TURN_DATA: temp, NEXT_TELEMETRY_DISABLED: "1" };
+  env = {
+    ...process.env,
+    TURN_CATALOG_OFFLINE: "1",
+    TURN_DATA: temp,
+    NEXT_TELEMETRY_DISABLED: "1",
+  };
 execFileSync(
   process.execPath,
   ["node_modules/tsx/dist/cli.mjs", "scripts/seed.ts"],
@@ -92,7 +97,14 @@ try {
     executablePath,
     headless: true,
     userDataDir: path.join(temp, "browser"),
-    args: ["--disable-gpu", "--disable-crash-reporter"],
+    args: [
+      "--disable-gpu",
+      "--disable-crash-reporter",
+      // A Windows compatibility relaunch detaches the running browser from Puppeteer.
+      ...(/msedge\.exe$/i.test(executablePath ?? "")
+        ? ["--edge-skip-compat-layer-relaunch"]
+        : []),
+    ],
   });
   page = await browser.newPage();
   page.setDefaultTimeout(12000);
@@ -131,6 +143,112 @@ try {
     );
     await capture(name + width, true);
   };
+  await page.setViewport({ width: 1280, height: 880 });
+  await goto("/");
+  await page.waitForSelector('button[aria-label="Pause slideshow"]');
+  assert.match(await page.title(), /^JacketGrid /);
+  assert.equal(
+    await page.$eval('meta[property="og:site_name"]', (el) => el.content),
+    "JacketGrid",
+  );
+  assert.equal(
+    await page.$$eval(
+      'a.logo[aria-label="JacketGrid"] img',
+      (imgs) => imgs.filter((i) => i.naturalWidth > 0).length,
+    ),
+    2,
+  );
+  assert.doesNotMatch(await text("body"), /Turn 27/i);
+  assert.equal(
+    await page.$$eval(".campaignSegment", (items) => items.length),
+    3,
+  );
+  assert.equal(await page.$$eval(".teamCampaign", (items) => items.length), 2);
+  await page.waitForSelector(
+    '.campaignSegment[aria-current][aria-label="Show McLaren Racing"]',
+  );
+  await click('button[aria-label="Pause slideshow"]');
+  assert.match(await text(".raceHero h1"), /mclaren/i);
+  assert.match(
+    await page.$eval(".raceHero .raceLink", (a) => a.pathname),
+    /mclaren/,
+  );
+  await click('button[aria-label="Next slide"]');
+  assert.equal(
+    await page.$eval(".raceHero .btn", (a) => a.pathname),
+    "/motorsport/motorcycle",
+  );
+  await click('button[aria-label="Previous slide"]');
+  await click('button[aria-label="Show Racing jackets"]');
+  assert.match(await text(".raceHero h1"), /racing\s+jackets/i);
+  await click(".raceOffer button");
+  await page.waitForFunction(() =>
+    document
+      .querySelector(".raceOffer button")
+      ?.textContent.includes("Code applied"),
+  );
+  assert.equal((await post({ action: "init" }))[1].cart.code, "GRID10");
+  await page.$eval(".arrivalViewport", (el) =>
+    el.scrollIntoView({ block: "center" }),
+  );
+  await page.mouse.move(1, 1);
+  const railOffset = () =>
+    page.$eval(".arrivalViewport", (el) => el.scrollLeft);
+  const firstLeft = await railOffset();
+  await page.waitForFunction(
+    (start) =>
+      Math.abs(document.querySelector(".arrivalViewport").scrollLeft - start) >
+      12,
+    {},
+    firstLeft,
+  );
+  await click('[aria-label="Pause carousel"]');
+  const stopped = await railOffset();
+  await pause(250);
+  assert.equal(await railOffset(), stopped);
+  await click('[aria-label="Next product"]');
+  await page.waitForFunction(
+    (start) =>
+      Math.abs(document.querySelector(".arrivalViewport").scrollLeft - start) >
+      100,
+    {},
+    stopped,
+  );
+  await pause(450);
+  await page.$eval(".arrivalViewport", (el) => {
+    const rect = el.getBoundingClientRect();
+    [...el.querySelectorAll(".plus")]
+      .find(
+        (b) =>
+          b.getBoundingClientRect().left > rect.left &&
+          b.getBoundingClientRect().right < rect.right,
+      )
+      .click();
+  });
+  await click(".arrivalViewport .quick button:enabled");
+  await page.waitForSelector("dialog .totals");
+  const discounted = (await post({ action: "init" }))[1];
+  assert.equal(
+    discounted.quote.discount,
+    Math.round(discounted.quote.subtotal / 10),
+  );
+  await click("dialog button[title='Remove from bag']");
+  await page.waitForSelector("dialog .totals", { hidden: true });
+  assert.equal((await post({ action: "coupon", code: "" }))[0], 200);
+  await page.emulateMediaFeatures([
+    { name: "prefers-reduced-motion", value: "reduce" },
+  ]);
+  await goto("/");
+  await page.waitForSelector('[aria-label="Play slideshow"]');
+  await page.waitForSelector('[aria-label="Play carousel"]');
+  await click('[aria-label="Next slide"]');
+  assert.match(await text(".raceHero h1"), /mclaren/i);
+  await page.emulateMediaFeatures([
+    { name: "prefers-reduced-motion", value: "no-preference" },
+  ]);
+  console.log(
+    "Hero rotation and controls, product rail, applied coupon, quick add and reduced motion OK",
+  );
   const jacket = "/products/cadillac-style-racing-jacket?size=M";
   for (const width of [390, 1440]) {
     await page.setViewport({ width, height: 844 });
@@ -169,16 +287,18 @@ try {
         (a) => a.pathname,
       ),
     );
-    assert.deepEqual(
-      selectedModels.map((path) => productIds.get(path)),
-      ["RCJ-BMW"],
+    assert.equal(selectedModels.length, 4);
+    assert(selectedModels.every((path) => path.startsWith("/products/bmw-")));
+    assert(selectedModels.some((path) => productIds.get(path) === "RCJ-BMW"));
+    assert(
+      selectedModels.some((path) => productIds.get(path) === "RCJ-D-V004"),
     );
     assert.equal(
       await page.evaluate(() => document.documentElement.scrollWidth),
       width,
     );
     await goto("/motorsport/car-jackets");
-    assert.equal(await page.$$eval(".card", (a) => a.length), 13);
+    assert.equal(await page.$$eval(".card", (a) => a.length), 16);
     assert.equal(
       await page.evaluate(() => document.documentElement.scrollWidth),
       width,
@@ -270,7 +390,14 @@ try {
     assert(paths.length && paths.every((path) => productIds.has(path)), url);
     return paths.map((path) => productIds.get(path));
   };
-  const originals = await listing("/collections/turn-27-originals", 42);
+  const legacyUrl = "/collections/turn-27-originals?category=varsity";
+  const redirect = await fetch(base + legacyUrl, { redirect: "manual" });
+  assert.equal(redirect.status, 308);
+  assert.equal(
+    new URL(redirect.headers.get("location"), base).href,
+    base + "/collections/jacketgrid-originals?category=varsity",
+  );
+  const originals = await listing("/collections/jacketgrid-originals", 42);
   assert(originals.every((id) => id.startsWith("T27-")));
   assert.deepEqual(
     (await listing("/jackets/hooded-varsity-jackets", 3)).sort(),
@@ -279,10 +406,13 @@ try {
   const caps = ["RCA-ALFACAP", "RCA-CAMCAP"];
   const crew = ["RCA-ALFASHIRT", "RCA-BMWSHIRT", "RCA-C1VEST", "RCA-CAMVEST"];
   assert.deepEqual(
-    (await listing("/motorsport/racing-accessories", 6)).sort(),
+    (await listing("/motorsport/racing-accessories", 35)).slice(0, 6).sort(),
     [...caps, ...crew].sort(),
   );
-  assert.deepEqual((await listing("/collections/pit-crew", 4)).sort(), crew);
+  assert.deepEqual(
+    (await listing("/collections/pit-crew", 33)).slice(0, 4).sort(),
+    crew,
+  );
   assert.deepEqual(
     (await listing("/accessories", 14)).slice(0, 2).sort(),
     caps,
@@ -309,6 +439,50 @@ try {
   assert.match(await page.$eval(".zoombtn img", (img) => img.alt), /detail/i);
   console.log(
     "Originals, legacy jackets, caps, crew apparel and one-size quick add OK",
+  );
+  const incoming = await listing("/collections/racing-arrivals", 144);
+  assert(incoming.includes("RCJ-D-S002"));
+  assert.equal(
+    await page.$$eval("main .card .plus:enabled", (buttons) => buttons.length),
+    incoming.length,
+    "Every new arrival card offers quick add",
+  );
+  assert(
+    (await listing("/collections/team-shirts", 29)).every((id) =>
+      id.startsWith("RCA-D-T"),
+    ),
+  );
+  assert.equal((await listing("/collections/leather-look", 42)).length, 12);
+  const newPdp =
+    "/products/" + cat.products.find((p) => p.id === "RCJ-D-S002").slug;
+  const shirtPdp =
+    "/products/" + cat.products.find((p) => p.id === "RCA-D-T008").slug;
+  const jacketSku = "RCJ-D-S002-BLACK-ORANGE-M";
+  const shirtSku = "RCA-D-T008-WHITE-L";
+  for (const width of [390, 1440]) {
+    await page.setViewport({ width, height: 880 });
+    await goto(newPdp);
+    assert.match(await text(".buy"), /McLaren.*F1/i);
+    assert.equal((await text(".offerPrice")).trim(), "$72.78");
+    assert.equal(await page.$(".customToggle"), null);
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      width,
+    );
+    await click('.buy .sizes button[aria-label="M"]');
+    await page.waitForSelector(".purchase .btn:enabled");
+    assert.match(await text(".purchase .btn"), /add to cart.*\$72\.78/i);
+    assert((await text(".stock")).includes(jacketSku));
+    await click(".buy .under");
+    await page.waitForSelector(".garmentGuide");
+    assert.match(await text(".garmentGuide"), /120/);
+    await click(".garmentGuide button");
+    assert.match(await text(".garmentGuide"), /47\.2/);
+    await page.keyboard.press("Escape");
+    await pause(130);
+  }
+  console.log(
+    "Racing arrivals, quick add, shirt collections and size conversion OK",
   );
   const pages = [
     "/about",
@@ -359,8 +533,28 @@ try {
           assert((await text("main")).includes(value), value);
       }
       const main = await text("main");
-      if (url === "/returns")
+      for (const part of ["main .businessBlock", "footer .businessBlock"]) {
+        const details = await text(part);
+        assert.match(details, /Local preview only/i);
+        assert.match(details, /100 Example Avenue/);
+        assert.match(details, /support@jacketgrid\.example/);
+        assert.match(details, /555-0148/);
+        assert.match(details, /Eastern time/);
+      }
+      assert.equal(
+        await page.$(
+          '.businessBlock a[href^="mailto:"], .businessBlock a[href^="tel:"]',
+        ),
+        null,
+      );
+      if (url === "/returns") {
         assert.match(main, /Request a return or exchange/i);
+        assert.match(main, /30 calendar days/);
+        assert.match(main, /14 calendar days/);
+        assert.match(main, /within 5 business days/);
+        assert.match(main, /no restocking fee/);
+        assert.match(main, /covers return postage/);
+      }
       if (url === "/payments")
         for (const label of [
           /Awaiting payment/i,
@@ -379,6 +573,16 @@ try {
         });
     }
   }
+  await goto("/returns");
+  await Promise.all([
+    page.waitForNavigation({ waitUntil: "domcontentloaded" }),
+    click('main a[href^="/contact?topic=Return"]'),
+  ]);
+  await page.waitForSelector('#message select[name="topic"]');
+  assert.equal(
+    await page.$eval('#message select[name="topic"]', (e) => e.value),
+    "Return or exchange",
+  );
   await goto("/contact-us");
   assert(page.url().endsWith("/contact"));
   await fill("email", "test@example.test");
@@ -465,8 +669,8 @@ try {
   assert.match(await text("dialog .totals"), /144/);
   console.log("Bag, quantity controls and embroidery OK");
   const sku = "T27-007-BLACK-M";
-  const stock = () =>
-    db.prepare("SELECT stock FROM variants WHERE sku=?").get(sku).stock;
+  const stock = (key = sku) =>
+    db.prepare("SELECT stock FROM variants WHERE sku=?").get(key).stock;
   const inspectOrder = (id) =>
     db
       .prepare("SELECT status,snapshot,restocked FROM orders WHERE id=?")
@@ -486,10 +690,23 @@ try {
       {},
       "$" + amount,
     );
-  const checkout = async ({ width, guest, method, label, amount }) => {
+  const checkout = async ({
+    width,
+    guest,
+    method,
+    label,
+    amount,
+    skus = [sku],
+  }) => {
     await page.setViewport({ width, height: 844 });
-    const available = stock();
+    const available = skus.map(stock);
     await goto("/cart");
+    assert.deepEqual(
+      await page.$$eval("main .bagVariant", (options) =>
+        options.map((o) => o.value).sort(),
+      ),
+      [...skus].sort(),
+    );
     if (guest) assert.match(await text("main"), /NIA/);
     await checkStoreView("bag", width);
     await Promise.all([
@@ -497,6 +714,14 @@ try {
       click('main a[href="/checkout"]'),
     ]);
     await page.waitForSelector("#checkout input[name=email]");
+    assert.deepEqual(
+      await page.$$eval(".checkoutPolicies a", (links) =>
+        links.map((a) => a.getAttribute("href")),
+      ),
+      ["/shipping", "/returns", "/payments", "/terms", "/privacy", "/contact"],
+    );
+    assert.match(await text(".checkoutReturns"), /30 days/);
+    assert(await page.$(".checkoutSupport .business-checkout"));
     const email = guest ? "fan@example.test" : "sam@example.test";
     if (guest) await fill("email", email);
     else
@@ -541,13 +766,17 @@ try {
     assert.match(await text("#reviewDetails"), label);
     await expectTotal(amount);
     await checkStoreView("review", width);
-    assert.equal(stock(), available, "Review must not reserve stock");
+    assert.deepEqual(
+      skus.map(stock),
+      available,
+      "Review must not reserve stock",
+    );
     await Promise.all([
       page.waitForNavigation({ waitUntil: "load" }),
       click(submit),
     ]);
     const url = new URL(page.url());
-    assert.match(url.pathname, /^\/order\/T27-/);
+    assert.match(url.pathname, /^\/order\/JG-/);
     assert(url.searchParams.get("key"));
     const id = url.pathname.split("/").at(-1);
     await page.waitForSelector(".cancelReservation");
@@ -566,18 +795,20 @@ try {
       snapshot.billing.street,
       guest ? "30 Sample St" : "27 Sample St",
     );
-    assert.equal(snapshot.quote.total, amount * 100);
+    assert.equal(snapshot.quote.total, Math.round(amount * 100));
     assert.equal(snapshot.quote.shipping, guest ? 0 : 1900);
-    assert.equal(snapshot.quote.lines.length, 1);
-    assert.equal(snapshot.quote.lines[0].sku, sku);
+    assert.deepEqual(
+      snapshot.quote.lines.map((line) => line.sku).sort(),
+      [...skus].sort(),
+    );
     if (guest) assert.equal(snapshot.quote.lines[0].custom.text, "NIA");
-    assert.equal(
-      stock(),
-      available - 1,
+    assert.deepEqual(
+      skus.map(stock),
+      available.map((value) => value - 1),
       "An unpaid order reserves its stock once",
     );
     assert.deepEqual((await post({ action: "init" }))[1].cart.items, []);
-    return { url, id, available };
+    return { url, id, available, quote: snapshot.quote };
   };
   const { url: order, id: guestId } = await checkout({
     width: 1440,
@@ -796,14 +1027,54 @@ try {
   assert.equal(await page.$(".cancelReservation"), null);
   assert.equal(inspectOrder(accountOrder.id).status, "Cancelled");
   assert.equal(inspectOrder(accountOrder.id).restocked, 1);
-  assert.equal(stock(), accountOrder.available);
+  assert.equal(stock(), accountOrder.available[0]);
   await goto("/account");
   assert.match(await text("main"), /cancelled/i);
   await page.setViewport({ width: 1440, height: 844 });
   console.log(
     "Mobile account checkout, express delivery, order history and cancellation OK",
   );
-  await goto("/search?q=red%20leather%202XL");
+  await goto(newPdp);
+  await click('.buy .sizes button[aria-label="M"]');
+  await click(".purchase .btn:enabled");
+  await page.waitForSelector("dialog .bagVariant");
+  assert.equal(
+    await page.$eval("dialog .bagVariant", (el) => el.value),
+    jacketSku,
+  );
+  await page.setViewport({ width: 390, height: 844 });
+  await goto(shirtPdp);
+  await click('.buy .swatches button[aria-label="White"]');
+  await click('.buy .sizes button[aria-label="L"]');
+  assert((await text(".stock")).includes(shirtSku));
+  assert.match(await text(".purchase .btn"), /add to cart.*\$50\.29/i);
+  await click(".purchase .btn:enabled");
+  await page.waitForSelector("dialog .totals");
+  assert.match(await text("dialog .totals"), /\$123\.07/);
+  const imported = [jacketSku, shirtSku];
+  const racingOrder = await checkout({
+    width: 390,
+    guest: false,
+    method: "bank_transfer",
+    label: /bank transfer/i,
+    amount: 142.07,
+    skus: imported,
+  });
+  assert.equal(racingOrder.quote.subtotal, 12307);
+  assert.match(await text(".checkoutLines"), /Black & Orange \/ M/i);
+  assert.match(await text(".checkoutLines"), /White \/ L/i);
+  page.once("dialog", (d) => d.accept());
+  await Promise.all([
+    page.waitForNavigation({ waitUntil: "load" }),
+    click(".cancelReservation"),
+  ]);
+  assert.equal(inspectOrder(racingOrder.id).status, "Cancelled");
+  assert.deepEqual(imported.map(stock), racingOrder.available);
+  console.log(
+    "New racing jacket and white team polo checkout, total and restock OK",
+  );
+  await page.setViewport({ width: 1440, height: 844 });
+  await goto("/search?q=rosso%20red%20leather%202XL&stock=in");
   assert.equal(
     await page.evaluate(() => document.querySelectorAll(".card").length),
     1,
@@ -910,6 +1181,14 @@ try {
     assert.equal(r.status, 200, v);
     const html = await r.text();
     if (v.startsWith("/products/")) {
+      if (/^RC[JA]-D-/.test(productIds.get(v))) {
+        assert.match(
+          html,
+          /class="purchase"><button\b[^>]*>.*?Choose size/i,
+          v,
+        );
+        assert.doesNotMatch(html, /Ask about availability/i, v);
+      }
       const single = ["RCA-ALFACAP", "RCA-CAMCAP"].includes(productIds.get(v));
       assert(
         html.includes(single ? '"@type":"Product"' : '"@type":"ProductGroup"'),

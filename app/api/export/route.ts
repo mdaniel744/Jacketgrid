@@ -82,7 +82,7 @@ export async function GET(req: Request) {
     {
       headers: {
         "Content-Type": "text/csv",
-        "Content-Disposition": 'attachment; filename="turn27.csv"',
+        "Content-Disposition": 'attachment; filename="jacketgrid.csv"',
         "Cache-Control": "no-store",
       },
     },

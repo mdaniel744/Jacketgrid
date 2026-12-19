@@ -67,6 +67,9 @@
 .turnCategories:has(.turnColumns) {
   grid-template-columns: 1.6fr 1fr;
 }
+.turnCategories:has(.turnGroup:nth-child(2) .turnColumns) {
+  grid-template-columns: 1fr 1fr;
+}
 .turnGroup .turnColumns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -138,7 +141,7 @@
   min-height: 44px;
   overflow-wrap: anywhere;
 }
-@media (min-width: 961px) and (max-width: 1200px) {
+@media (min-width: 961px) and (max-width: 1330px) {
   .mainhead .turnNav {
     gap: 11px;
     margin-left: 2.5%;
@@ -148,7 +151,7 @@
     font-size: 12px;
   }
 }
-@media (min-width: 961px) and (max-width: 1040px) {
+@media (min-width: 961px) and (max-width: 1140px) {
   .mainhead .turnNav {
     display: none;
   }

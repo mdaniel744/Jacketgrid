@@ -6,6 +6,7 @@ import {
   isMotor,
   link,
 } from "./model";
+import { identity } from "./identity";
 import { confirmed, pages } from "./policies";
 import { routes, pageSize, type Route } from "./shop";
 export const absolute = (c: Catalog, p: string) =>
@@ -14,7 +15,7 @@ export const indexable = (c: Catalog) =>
   process.env.ALLOW_INDEXING === "true" &&
   confirmed(c.settings) &&
   c.settings.domain.startsWith("https://") &&
-  !c.products.some((p) => p.demo);
+  !c.products.some((p) => p.unverified);
 export function publicPaths(c: Catalog) {
   return [
     "/",
@@ -36,6 +37,9 @@ export function businessSchema(c: Catalog) {
     "@id": absolute(c, "/#store"),
     url: absolute(c, "/"),
     name: s.brand,
+    ...(s.brand === identity.brand && s.logo === identity.logo
+      ? { logo: absolute(c, "/jacketgrid.svg") }
+      : {}),
     legalName: s.legal,
     address: s.address,
     telephone: s.phone,
@@ -52,6 +56,19 @@ export function businessSchema(c: Catalog) {
       "@type": "MerchantReturnPolicy",
       applicableCountry: "US",
       merchantReturnLink: absolute(c, "/returns"),
+      returnPolicyCategory:
+        "https://schema.org/MerchantReturnFiniteReturnWindow",
+      merchantReturnDays: s.returnDays,
+      returnMethod: "https://schema.org/ReturnByMail",
+      returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
+      customerRemorseReturnFees:
+        "https://schema.org/ReturnFeesCustomerResponsibility",
+      itemDefectReturnFees: "https://schema.org/FreeReturn",
+      refundType: [
+        "https://schema.org/FullRefund",
+        "https://schema.org/ExchangeRefund",
+      ],
+      itemCondition: "https://schema.org/NewCondition",
     },
   };
 }
@@ -75,6 +92,10 @@ function picture(c: Catalog, shot: Shot) {
   };
 }
 function groupName(c: Catalog, p: Product) {
+  if (p.drop)
+    return (
+      c.categories.find((cat) => cat.key === p.category)?.name || p.drop.kind
+    );
   if (isMotor(p)) return "Car racing jackets";
   return c.categories.find((cat) => cat.key === p.category)?.name;
 }
@@ -121,7 +142,7 @@ export function schema(c: Catalog, p: Product) {
         image: productShots(p, v.color).map((shot) => absolute(c, shot.src)),
         description: p.description,
         offers:
-          p.demo || p.status !== "published"
+          p.unverified || p.status !== "published"
             ? undefined
             : {
                 "@type": "Offer",
@@ -226,7 +247,7 @@ export function feed(c: Catalog, enabled = false, approved: string[] = []) {
       const reasons: string[] = [],
         src = p.media[v.color]?.[0]?.src;
       if (!confirmed(s)) reasons.push("Business profile unverified");
-      if (p.demo) reasons.push("Catalog verification pending");
+      if (p.unverified) reasons.push("Catalog verification pending");
       if (!enabled) reasons.push("Export disabled");
       if (p.status !== "published") reasons.push(p.status);
       if (!approved.includes(p.id)) reasons.push("Missing authorization");

@@ -26,8 +26,8 @@
     "lib/**/*.ts",
     "scripts/**/*.ts",
     "tests/**/*.ts",
-    ".next-store/types/**/*.ts",
-    ".next-store/dev/types/**/*.ts"
+    ".next-jacketgrid/types/**/*.ts",
+    ".next-jacketgrid/dev/types/**/*.ts"
   ],
   "exclude": ["node_modules", ".next", ".next-racing", ".next-seo", "work"]
 }

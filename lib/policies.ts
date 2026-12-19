@@ -1,3 +1,4 @@
+import { identity } from "./identity";
 import type { Settings } from "./model";
 export const pages = {
   about: "About us",
@@ -35,11 +36,11 @@ export const descriptions: Record<InfoKey, string> = {
   about:
     "Explore the motorsport-inspired details behind our racing jackets, team apparel and accessories, from number patches to custom embroidery.",
   contact:
-    "Contact Turn 27 about an order, jacket fit, embroidery, delivery or a return. Send a message without signing in.",
+    "Contact our team about an order, jacket fit, embroidery, delivery or a return. Send a message without signing in.",
   shipping:
     "Compare standard and express US shipping, free delivery thresholds and handling times. See how custom embroidery affects your estimated arrival.",
   returns:
-    "Find the return options on your order, request a size exchange, report damaged embroidery or ask Turn 27 about a refund.",
+    "Find out which jackets can be returned, who pays postage, how to exchange a size and when to expect a refund. Get help with embroidery errors.",
   payments:
     "See what happens after you choose a payment method, where to check your order status and how to request a change or cancellation.",
   sizing:
@@ -49,13 +50,13 @@ export const descriptions: Record<InfoKey, string> = {
   privacy:
     "Learn what information the store saves, how the session cookie works, and how to request access, correction or deletion.",
   terms:
-    "Check how Turn 27 handles guest checkout, product personalization, order totals and reviews.",
+    "Read the store terms for guest checkout, jacket personalization, order totals and reviews.",
 };
 export const sampleProfile = {
-  legal: "Turn 27 Motorsport Apparel LLC",
-  contact: "support@turn27.example",
-  phone: "+1 (704) 555-0127",
-  address: "27 Example Speedway, Suite 27, Charlotte, NC 28202, United States",
+  legal: "Business name pending",
+  contact: "support@jacketgrid.example",
+  phone: "+1 (704) 555-0148",
+  address: "100 Example Avenue, Suite 200, Charlotte, NC 28202, United States",
   supportHours: "Monday–Friday, 9 am–5 pm Eastern time",
 };
 export const policyDefaults = {
@@ -67,8 +68,24 @@ export const policyDefaults = {
 export function storeSettings(raw: Partial<Settings>): Settings {
   const old = { ...raw };
   if (old.legal === "Turn 27 • Demo storefront") delete old.legal;
-  if (old.contact === "hello@turn27.example") delete old.contact;
-  return { ...policyDefaults, ...old } as Settings;
+  if (!old.profileConfirmed && old.legal === "Turn 27 Motorsport Apparel LLC")
+    delete old.legal;
+  if (
+    old.contact === "hello@turn27.example" ||
+    old.contact === "support@turn27.example"
+  )
+    delete old.contact;
+  if (!old.profileConfirmed) {
+    if (old.phone === "+1 (704) 555-0127") delete old.phone;
+    if (
+      old.address ===
+      "27 Example Speedway, Suite 27, Charlotte, NC 28202, United States"
+    )
+      delete old.address;
+  }
+  if (old.brand === "Turn 27") old.brand = identity.brand;
+  if (old.logo === "TURN 27") old.logo = identity.logo;
+  return { ...identity, ...policyDefaults, ...old } as Settings;
 }
 export function hasSampleDetails(s: typeof sampleProfile) {
   return (
@@ -98,6 +115,25 @@ export function publicSettings(s: Settings): Settings {
     profileConfirmed: false,
   };
 }
+// Only loopback previews can show the fictional contact card. Never use a
+// partially edited merchant record as a fallback for public contact details.
+export function contactProfile(s: Settings, host: string | null) {
+  if (confirmed(s)) {
+    const { legal, address, contact, phone, supportHours } = s;
+    return { legal, address, contact, phone, supportHours, sample: false };
+  }
+  const local = /^(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/i;
+  if (
+    !host ||
+    !local.test(host) ||
+    !/^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?\/?$/i.test(
+      s.domain,
+    )
+  )
+    return null;
+  return { ...sampleProfile, legal: s.brand, sample: true };
+}
+export type ContactProfile = ReturnType<typeof contactProfile>;
 export const topics = [
   "Order or delivery",
   "Return or exchange",
@@ -108,6 +144,8 @@ export const topics = [
   "Privacy request",
   "Other",
 ] as const;
+export const helpPath = (topic: (typeof topics)[number]) =>
+  "/contact?topic=" + encodeURIComponent(topic) + "#message";
 export const paymentsIntro =
   "Choose bank transfer, credit card or cryptocurrency at checkout. Placing your order saves your payment preference and leaves the balance unpaid.";
 
@@ -129,7 +167,7 @@ const priorCopy: Record<string, string> = {
 };
 const storeCopy: Record<string, string> = {
   about:
-    "Turn 27 brings racing colors, embroidered crests and car numbers to everyday jackets, caps and pit crew apparel.",
+    "At JacketGrid, you can start with the racing team you follow or the jacket you wear most. Explore embroidered racing jackets, contrast-sleeve varsity styles, cropped bombers and lightweight windbreakers.",
   shipping:
     "Choose standard or express shipping for the whole bag. The delivery estimate starts when payment is confirmed.",
   returns:
@@ -149,5 +187,12 @@ export function storePolicies(raw: Record<string, string> = {}) {
   for (const [key, previous] of Object.entries(priorCopy)) {
     if (raw[key]?.trim() === previous) policies[key] = storeCopy[key];
   }
+  if (
+    [
+      "Turn 27 brings racing colors, embroidered crests and car numbers to everyday jackets, caps and pit crew apparel.",
+      "Turn 27 is a racing jacket store for fans who follow a favorite car, from the Corvette C1 to the Subaru rally team. We also carry embroidered caps, pit crew shirts and vests. Turn 27 Originals brings our six fictional teams together in one collection.",
+    ].includes(raw.about?.trim())
+  )
+    policies.about = storeCopy.about;
   return policies;
 }

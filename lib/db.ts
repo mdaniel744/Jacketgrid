@@ -101,6 +101,14 @@ export const log = (
     ref,
     json(data),
   );
+// Older catalogs called the listing verification flag "demo". Never infer
+// approval from a missing flag, including on records written by an older build.
+export function readProduct(data: string): Product {
+  const p: Product & { demo?: boolean } = JSON.parse(data);
+  p.unverified ??= p.demo ?? true;
+  delete p.demo;
+  return p;
+}
 export function save(p: Product, source?: string) {
   const { variants, ...rest } = p;
   run(
@@ -136,22 +144,26 @@ export function catalog(admin = false): Catalog {
   const vs = all<Variant & { product: string }>(
     "select sku,product,color,size,stock,price priceCents,compare compareAtCents,starts,ends from variants",
   );
+  const byDesign = new Map<string, typeof vs>();
+  for (const variant of vs) {
+    const list = byDesign.get(variant.product);
+    if (list) list.push(variant);
+    else byDesign.set(variant.product, [variant]);
+  }
   const today = new Date().toISOString().slice(0, 10);
   const products = all<{ data: string }>(
     "select data from products" +
       (admin ? "" : " where status='published'") +
       " order by rowid",
   ).map((r) => {
-    const p: Product = JSON.parse(r.data);
-    p.variants = vs
-      .filter((v) => v.product === p.id)
-      .map((v) =>
-        !admin &&
-        v.compareAtCents &&
-        ((v.starts && v.starts > today) || (v.ends && v.ends < today))
-          ? { ...v, priceCents: v.compareAtCents, compareAtCents: null }
-          : v,
-      );
+    const p = readProduct(r.data);
+    p.variants = (byDesign.get(p.id) || []).map((v) =>
+      !admin &&
+      v.compareAtCents &&
+      ((v.starts && v.starts > today) || (v.ends && v.ends < today))
+        ? { ...v, priceCents: v.compareAtCents, compareAtCents: null }
+        : v,
+    );
     return p;
   });
   const settings = storeSettings(doc<Partial<Settings>>("config", "store", {}));

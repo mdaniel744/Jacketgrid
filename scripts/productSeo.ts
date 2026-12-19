@@ -1,4 +1,4 @@
-import { get, run, save, json } from "../lib/db";
+import { get, run, save, json, readProduct } from "../lib/db";
 import type { Product } from "../lib/model";
 import racing from "../data/seo-racing.json";
 import jackets from "../data/seo-original-jackets.json";
@@ -110,9 +110,9 @@ export function saveWithSeo(p: Product, source: string, previous?: Product) {
     save(next, source);
     return;
   }
-  const record: Product = JSON.parse(old.data);
+  const record = readProduct(old.data);
   if (
-    !record.demo ||
+    !record.unverified ||
     record.name !== p.name ||
     record.theme !== p.theme ||
     record.category !== p.category

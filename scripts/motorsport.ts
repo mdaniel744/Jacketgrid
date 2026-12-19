@@ -306,7 +306,7 @@ export function seedMotorsport(seoInstalled = false) {
       seo: row.title + " | " + row.series,
       meta: row.intro,
       status: "published",
-      demo: true,
+      unverified: true,
       variants: row.variants.flatMap(([color]) =>
         sizes.map((size, i) => ({
           sku: id + "-" + slug(color).toUpperCase() + "-" + size,

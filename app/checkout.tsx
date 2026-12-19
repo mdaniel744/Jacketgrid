@@ -1,4 +1,5 @@
 "use client";
+import { orderPrefix } from "../lib/identity";
 import { LetterPhoto } from "./stitch";
 import { topics } from "../lib/policies";
 import {
@@ -16,6 +17,7 @@ import {
   Clock3,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   type Address,
   type CustomerOrder as Order,
@@ -26,9 +28,12 @@ import {
   embroiderySummary,
   paymentLabels,
   reviewedOrder,
+  slug,
+  link,
 } from "../lib/model";
 import {
   api,
+  BusinessContact,
   track,
   Coupon,
   Totals,
@@ -245,7 +250,7 @@ function ReceiptAddresses({ details }: { details: ContactDetails }) {
   );
 }
 export function Checkout({ a }: { a?: Address }) {
-  const { s, c, busy, update } = useShop(),
+  const { s, c, busy, update, contact } = useShop(),
     q = s.quote,
     r = c.settings;
   const [same, setSame] = useState(true),
@@ -606,33 +611,42 @@ export function Checkout({ a }: { a?: Address }) {
           <Lines q={q} />
           {step !== 2 && <Coupon express={q.express} />}
           <Totals q={q} showDelivery={step !== 2} />
+          <p className="checkoutReturns">
+            Request a return within {r.returnDays} days of delivery for standard
+            items. You pay return postage for a change of mind or fit.{" "}
+            {q.slow && (
+              <strong>
+                Personalized items qualify only for defects or order errors.
+              </strong>
+            )}
+          </p>
           {step === 2 && controls}
           <nav className="checkoutPolicies" aria-label="Order help">
-            <a
-              className="under"
-              href="/shipping"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Shipping
-            </a>
-            <a
-              className="under"
-              href="/payments"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Payment help
-            </a>
-            <a
-              className="under"
-              href="/contact"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Contact us
-            </a>
+            {[
+              ["/shipping", "Shipping"],
+              ["/returns", "Returns & refunds"],
+              ["/payments", "Payment & cancellation"],
+              ["/terms", "Terms & conditions"],
+              ["/privacy", "Privacy policy"],
+              ["/contact", "Contact us"],
+            ].map(([href, label]) => (
+              <a
+                key={href}
+                className="under"
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {label}
+              </a>
+            ))}
           </nav>
+          {contact && (
+            <details className="checkoutSupport">
+              <summary>Business contact details</summary>
+              <BusinessContact placement="checkout" />
+            </details>
+          )}
         </aside>
       </div>
     </div>
@@ -760,6 +774,34 @@ export function Contact() {
   const [ok, set] = useState(false),
     [posting, busy] = useState(false),
     [error, warn] = useState("");
+  const { c } = useShop();
+  const params = useSearchParams();
+  const requestedTopic = topics.find((t) => t === params.get("topic"));
+  // Resolve links against the current catalog. Never put arbitrary URL text
+  // into a message the shopper might send to customer care.
+  const product = c.products.find((p) => p.slug === params.get("product"));
+  const variant = product?.variants.find(
+    (v) => v.sku === params.get("variant"),
+  );
+  const color =
+    variant?.color ??
+    product?.colors.find((v) => slug(v) === params.get("color"));
+  const selection = [
+    product?.name,
+    color &&
+    color !== "As shown" &&
+    !slug(product?.name ?? "").includes(slug(color))
+      ? color
+      : "",
+    variant ? "size " + variant.size : "",
+  ]
+    .filter(Boolean)
+    .join(", ");
+  const message = !product
+    ? ""
+    : params.get("ask") === "fit"
+      ? "Could you help me check the fit and measurements of " + selection + "?"
+      : "Could you confirm the price and availability of " + selection + "?";
   return ok ? (
     <div className="contactSuccess" role="status">
       <CheckCircle2 size={36} />
@@ -772,6 +814,7 @@ export function Contact() {
   ) : (
     <form
       className="contactForm"
+      id="message"
       onSubmit={async (e) => {
         e.preventDefault();
         if (posting) return;
@@ -789,7 +832,19 @@ export function Contact() {
       }}
     >
       <h2>Leave a message</h2>
-      <p>Include your order number if your question is about a purchase.</p>
+      {product ? (
+        <p>
+          Inquiry about{" "}
+          <a className="under" href={link(product, color, variant?.size)}>
+            {selection}
+          </a>
+        </p>
+      ) : (
+        <p>
+          We save your message in our customer care inbox. Please leave out
+          payment details.
+        </p>
+      )}
       <label>
         Email address
         <input
@@ -804,7 +859,12 @@ export function Contact() {
       <div className="twoInputs">
         <label>
           Topic
-          <select name="topic">
+          <select
+            name="topic"
+            defaultValue={
+              product ? "Sizing and products" : (requestedTopic ?? topics[0])
+            }
+          >
             {topics.map((x) => (
               <option key={x}>{x}</option>
             ))}
@@ -816,7 +876,7 @@ export function Contact() {
             type="text"
             name="orderRef"
             maxLength={70}
-            placeholder="T27-…"
+            placeholder={orderPrefix + "…"}
           />
         </label>
       </div>
@@ -828,6 +888,7 @@ export function Contact() {
           maxLength={2000}
           rows={5}
           name="message"
+          defaultValue={message}
           placeholder="Include the item name, size or issue. Leave out payment details and private links."
         />
       </label>

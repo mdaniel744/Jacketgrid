@@ -1,0 +1,84 @@
+.arrivalRail {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.arrivalViewport {
+  --spacing-x: clamp(12px, 1.45vw, 24px);
+  --cards: 4.28;
+  display: flex;
+  gap: var(--spacing-x);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  overflow-anchor: none;
+  scrollbar-width: none;
+  padding-block: 5px;
+  margin-block: -5px;
+}
+.arrivalViewport::-webkit-scrollbar {
+  display: none;
+}
+.arrivalSlide {
+  min-width: 0;
+  flex: 0 0 calc((100% + var(--spacing-x)) / var(--cards) - var(--spacing-x));
+  overflow-wrap: anywhere;
+}
+.arrivalSlide .cardName:focus-visible {
+  outline-offset: 0;
+}
+.arrivalControls {
+  display: flex;
+  align-items: center;
+  order: 1;
+  margin-top: clamp(13px, 1.4vw, 23px);
+  gap: 5px;
+}
+.arrivalCounter {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #686764;
+  word-spacing: 3px;
+}
+.arrivalCounter b {
+  color: var(--ink);
+}
+.arrivalMeter {
+  flex: 1;
+  height: 2px;
+  background: var(--line);
+  margin-inline: clamp(9px, 1.25vw, 20px);
+  overflow: hidden;
+}
+.arrivalMeter span {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  transition: transform 250ms ease-out;
+}
+.arrivalControls button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+}
+.arrivalControls button:hover {
+  color: white;
+  background: var(--ink);
+}
+@media (max-width: 1030px) {
+  .arrivalViewport {
+    --cards: 3.23;
+  }
+}
+@media (max-width: 775px) {
+  .arrivalViewport {
+    --cards: 2.36;
+  }
+}
+@media (max-width: 520px) {
+  .arrivalViewport {
+    --cards: 1.62;
+  }
+}

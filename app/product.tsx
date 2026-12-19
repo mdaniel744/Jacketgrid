@@ -48,7 +48,27 @@ import {
   api,
   track,
 } from "./client";
-function Guide({ p, color }: { p: Product; color: string }) {
+
+function fitInquiryUrl(p: Product, color: string, size: string) {
+  const variant = p.variants.find((v) => v.color === color && v.size === size);
+  const query = new URLSearchParams({ product: p.slug, color: slug(color) });
+  if (variant) query.set("variant", variant.sku);
+  query.set("ask", "fit");
+  return "/contact?" + query + "#message";
+}
+
+const sizeKey = (size: string) =>
+  size.replace(/^X{2,}L$/, (label) => label.length - 1 + "XL");
+
+function Guide({
+  p,
+  color,
+  size,
+}: {
+  p: Product;
+  color: string;
+  size: string;
+}) {
   const { c } = useShop(),
     unverifiedSleeve =
       garmentDetails(
@@ -60,6 +80,64 @@ function Guide({ p, color }: { p: Product; color: string }) {
     [chest, change] = useState(""),
     sizes = [...new Set(p.variants.map((x) => x.size))],
     row = p.chart.findIndex((x) => x[0] >= +chest * (inch ? 2.54 : 1));
+  if (p.drop) {
+    const rows = p.drop.measurements.filter((r) =>
+      p.variants.some(
+        (v) => v.color === color && sizeKey(v.size) === sizeKey(r.size),
+      ),
+    );
+    const shoulder = rows.some((r) => r.shoulder != null);
+    const fmt = (cm?: number) =>
+      cm == null ? "—" : inch ? (cm / 2.54).toFixed(1) : cm;
+    return (
+      <div className="guide garmentGuide">
+        <p>{p.name}</p>
+        <button className="under" onClick={() => set(!inch)}>
+          {inch ? "Show centimeters" : "Show inches"}
+        </button>
+        <div className="scroller">
+          <table>
+            <caption>
+              Garment measurements in {inch ? "inches" : "centimeters"}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Size</th>
+                <th scope="col">Chest</th>
+                <th scope="col">Length</th>
+                {shoulder && <th scope="col">Shoulder</th>}
+                <th scope="col">Sleeve</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr
+                  key={r.size}
+                  aria-current={sizeKey(r.size) === sizeKey(size)}
+                >
+                  <th scope="row">{r.size}</th>
+                  <td>{fmt(r.chest)}</td>
+                  <td>{fmt(r.length)}</td>
+                  {shoulder && <td>{fmt(r.shoulder)}</td>}
+                  <td>{fmt(r.sleeve)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Lay a similar garment flat and measure across the chest just below the
+          armholes. Double that width to compare with the chest column.
+        </p>
+        <small>
+          Measurements from {p.drop.seller}.{" "}
+          <a className="under" href={fitInquiryUrl(p, color, size)}>
+            Ask about fit
+          </a>
+        </small>
+      </div>
+    );
+  }
   if (isMotor(p)) {
     const fmt = (cm: number) =>
       String(Number((cm / (inch ? 2.54 : 1)).toFixed(1)));
@@ -289,6 +367,7 @@ export function ProductPage({
     [modal, show] = useState(""),
     [hint, warn] = useState(""),
     start = useRef(0),
+    thumbStrip = useRef<HTMLDivElement>(null),
     sizeRef = useRef<HTMLDivElement>(null);
   const vs = p.variants.filter((v) => v.color === color),
     selected = vs.find((v) => v.size === size),
@@ -313,13 +392,30 @@ export function ProductPage({
     accessory = isRacingAccessory(p),
     sourced = motor || accessory,
     cap = accessory && p.category === "cap",
-    collection = cap ? racingCapsPath : pitCrewPath,
+    teamShirt = accessory && !!p.drop,
+    collection = cap
+      ? racingCapsPath
+      : teamShirt
+        ? "/collections/team-shirts"
+        : pitCrewPath,
+    collectionLabel = cap
+      ? "Racing caps"
+      : teamShirt
+        ? "Team shirts"
+        : "Pit crew apparel",
+    hasGuide = p.drop
+      ? p.drop.measurements.some((r) =>
+          vs.some((variant) => sizeKey(variant.size) === sizeKey(r.size)),
+        )
+      : !!p.chart.length,
     names = shots.map(
       (item, i) =>
         item.view ||
-        (accessory
-          ? item.alt.split(" · ")[2]?.trim() || "View " + (i + 1)
-          : ["Front", "Back", "Detail", "Fit"][i] || "View " + (i + 1)),
+        (p.drop
+          ? "Photo " + (i + 1)
+          : accessory
+            ? item.alt.split(" · ")[2]?.trim() || "View " + (i + 1)
+            : ["Front", "Back", "Detail", "Fit"][i] || "View " + (i + 1)),
     ),
     detailIndex = shots.findIndex(
       (photo, i) => i > 0 && photo.src === shots[0].src,
@@ -327,11 +423,13 @@ export function ProductPage({
     credit = [
       shot.src.startsWith("/media/")
         ? ""
-        : sourced
-          ? "Image from Race Car Jackets"
-          : p.demo && p.id.startsWith("T27-")
-            ? "Generated product illustration"
-            : "",
+        : p.drop
+          ? "Image from " + p.drop.seller
+          : sourced
+            ? "Image from Race Car Jackets"
+            : p.unverified && p.id.startsWith("T27-")
+              ? "Generated product illustration"
+              : "",
       index === detailIndex ? "Detail view enlarged" : "",
     ]
       .filter(Boolean)
@@ -348,7 +446,9 @@ export function ProductPage({
               x.id !== p.id &&
               (motor
                 ? isMotor(x)
-                : isRacingAccessory(x) && (x.category === "cap") === cap),
+                : isRacingAccessory(x) &&
+                  (x.category === "cap") === cap &&
+                  (!teamShirt || !!x.drop)),
           )
           .sort((a, b) => {
             const rank = (x: Product) => {
@@ -378,6 +478,18 @@ export function ProductPage({
           })
           .slice(0, 4)
       : [];
+  useEffect(() => {
+    const strip = thumbStrip.current;
+    if (!strip || !p.drop) return;
+    const active = strip.children[index] as HTMLElement | undefined;
+    if (!active) return;
+    // Keep the selected shot visible when swiping through longer galleries.
+    const left = active.offsetLeft,
+      right = left + active.offsetWidth;
+    if (left < strip.scrollLeft) strip.scrollLeft = left;
+    else if (right > strip.scrollLeft + strip.clientWidth)
+      strip.scrollLeft = right - strip.clientWidth;
+  }, [color, index, p.drop]);
   useEffect(() => {
     track("product");
     if (location.hash === "#embroidery") {
@@ -418,7 +530,7 @@ export function ProductPage({
     url.searchParams.set("color", slug(col));
     url.searchParams.set(
       "view",
-      accessory ? String(j) : names[j]?.toLowerCase() || String(j),
+      accessory || p.drop ? String(j) : names[j]?.toLowerCase() || String(j),
     );
     if (sz) url.searchParams.set("size", sz);
     else url.searchParams.delete("size");
@@ -433,6 +545,7 @@ export function ProductPage({
     warn("");
   }
   function move(delta: number) {
+    if (shots.length < 2) return;
     change(color, size, (index + delta + shots.length) % shots.length);
   }
   async function add() {
@@ -502,7 +615,7 @@ export function ProductPage({
   return (
     <>
       <div className="pdp">
-        <div className="gallery">
+        <div className={p.drop ? "gallery dropGallery" : "gallery"}>
           <div
             className="photobox"
             onTouchStart={(e) => (start.current = e.touches[0].clientX)}
@@ -519,34 +632,41 @@ export function ProductPage({
               {img}
               <ZoomIn />
             </button>
-            <button aria-label="Previous image" onClick={() => move(-1)}>
-              <ChevronLeft />
-            </button>
-            <button aria-label="Next image" onClick={() => move(1)}>
-              <ChevronRight />
-            </button>
-            <small>
-              {index + 1} / {shots.length}
-            </small>
+            {shots.length > 1 && (
+              <>
+                <button aria-label="Previous image" onClick={() => move(-1)}>
+                  <ChevronLeft />
+                </button>
+                <button aria-label="Next image" onClick={() => move(1)}>
+                  <ChevronRight />
+                </button>
+                <small>
+                  {index + 1} / {shots.length}
+                </small>
+              </>
+            )}
           </div>
-          <div className="thumbs">
-            {shots.map((x, i) => (
-              <button
-                key={i}
-                aria-pressed={i === index}
-                aria-label={x.title || names[i]}
-                onClick={() => change(color, size, i)}
-              >
-                <img
-                  className={i === detailIndex ? "detail" : ""}
-                  src={x.src}
-                  title={x.title}
-                  alt=""
-                />
-                <span>{names[i] || "View " + (i + 1)}</span>
-              </button>
-            ))}
-          </div>
+          {shots.length > 1 && (
+            <div className="thumbs" ref={thumbStrip}>
+              {shots.map((x, i) => (
+                <button
+                  key={i}
+                  aria-pressed={i === index}
+                  aria-label={x.title || names[i]}
+                  onClick={() => change(color, size, i)}
+                >
+                  <img
+                    className={i === detailIndex ? "detail" : ""}
+                    loading={p.drop ? "lazy" : undefined}
+                    src={x.src}
+                    title={x.title}
+                    alt=""
+                  />
+                  <span>{names[i] || "View " + (i + 1)}</span>
+                </button>
+              ))}
+            </div>
+          )}
           {shot.description && (
             <p className="viewCaption" aria-live="polite">
               <strong>{names[index]}</strong> {shot.description}
@@ -569,8 +689,7 @@ export function ProductPage({
               {motor
                 ? theme.make + " / " + theme.series
                 : accessory
-                  ? theme.make +
-                    (cap ? " / Racing caps" : " / Pit crew apparel")
+                  ? theme.make + " / " + collectionLabel
                   : theme.team + " / No. " + theme.competitor.number}
             </a>
             <Favorite p={p} />
@@ -583,20 +702,25 @@ export function ProductPage({
             <Price v={v} />
           </div>
           <p className="buyIntro">{p.intro}</p>
-          <div className="choice row between">
-            <b>Color · {color}</b>
-            <Swatches p={p} color={color} pick={(x) => change(x, size, 0)} />
-          </div>
+          {(!p.drop || color !== "As shown" || p.colors.length > 1) && (
+            <div className="choice row between">
+              <b>Color · {color}</b>
+              <Swatches p={p} color={color} pick={(x) => change(x, size, 0)} />
+            </div>
+          )}
           <p>
-            {[p.fit ? p.fit + " fit" : format, p.material]
+            {[
+              p.fit ? p.fit + " fit" : format || p.drop?.kind,
+              p.drop && p.material === "Not specified" ? "" : p.material,
+            ]
               .filter(Boolean)
               .join(" · ")}
           </p>
           {vs.length > 1 && (
             <div ref={sizeRef}>
               <div className="row between mb-2">
-                <b>Size {size}</b>
-                {p.chart.length > 0 && (
+                <b>Size {selected?.size}</b>
+                {hasGuide && (
                   <button
                     className="under row gap-2"
                     onClick={() => {
@@ -631,7 +755,7 @@ export function ProductPage({
           <div className="stock" aria-live="polite">
             {size ? (
               selected && stock ? (
-                (p.demo ? "Subject to availability · " : "In stock · ") +
+                (p.unverified ? "Available to order · " : "In stock · ") +
                 selected.sku
               ) : (
                 <span className="error">
@@ -792,6 +916,16 @@ export function ProductPage({
                   Estimated delivery in{" "}
                   {shippingWindow(false, custom ? c.rules.days : 0)}.
                 </small>
+                <small>
+                  <a href="/returns" className="under">
+                    {custom
+                      ? "Personalized item return policy"
+                      : s.returnDays + "-day returns"}
+                  </a>{" "}
+                  {custom
+                    ? "for defects or order errors only."
+                    : "on standard items. Buyer pays return postage for fit or preference."}
+                </small>
               </span>
             </p>
           </div>
@@ -810,18 +944,19 @@ export function ProductPage({
             )}
           </details>
           <details>
-            <summary>
-              {p.chart.length ? "Care & measurements" : "Care & fit"}
-            </summary>
+            <summary>{hasGuide ? "Care & measurements" : "Care & fit"}</summary>
             <p>{p.care}</p>
-            {p.chart.length ? (
+            {hasGuide ? (
               <button className="under" onClick={() => show("size")}>
                 View measurements
               </button>
             ) : vs.length > 1 ? (
               <p>
                 Need measurements for your size?{" "}
-                <a className="under" href="/contact">
+                <a
+                  className="under"
+                  href={p.drop ? fitInquiryUrl(p, color, size) : "/contact"}
+                >
                   Ask about fit
                 </a>
               </p>
@@ -841,8 +976,8 @@ export function ProductPage({
               payment.
               {choices.length > 0 &&
                 " Embroidery adds " + c.rules.days + " business days."}{" "}
-              Standard US shipping takes {timeline.standard.join("–")} business
-              days{" "}
+              After dispatch, standard US shipping takes{" "}
+              {timeline.standard.join("–")} business days{" "}
               {s.standard && s.threshold
                 ? "and costs " +
                   m(s.standard) +
@@ -857,10 +992,36 @@ export function ProductPage({
               <a className="under" href="/shipping">
                 Shipping details
               </a>
+              <a className="under" href="/payments">
+                Payment & cancellation
+              </a>
               <a className="under" href="/contact">
                 Ask about your order
               </a>
             </div>
+          </details>
+          <details>
+            <summary>Returns & exchanges</summary>
+            <p>
+              Request a return or size exchange within {s.returnDays} days of
+              delivery. Keep the item unworn and unwashed with tags and
+              packaging. You cover return shipping for a change of mind or fit.
+              There is no restocking fee.
+            </p>
+            {choices.length > 0 && (
+              <p>
+                Adding custom lettering makes this item ineligible for returns
+                or exchanges for fit or preference. Factory embroidery is part
+                of the standard design.
+              </p>
+            )}
+            <p>
+              We cover return shipping if your item is faulty, damaged or
+              incorrect, including errors in our embroidery.
+            </p>
+            <a className="under" href="/returns">
+              How to return an item
+            </a>
           </details>
           <details>
             <summary>Reviews ({reviews.length})</summary>
@@ -882,7 +1043,7 @@ export function ProductPage({
           close={() => show("")}
         >
           {modal === "size" ? (
-            <Guide p={p} color={color} />
+            <Guide p={p} color={color} size={size} />
           ) : (
             <Magnifier>{img}</Magnifier>
           )}
@@ -894,11 +1055,15 @@ export function ProductPage({
             <Title
               name={
                 motor
-                  ? "More car racing jackets"
+                  ? p.drop
+                    ? "More racing jackets"
+                    : "More car racing jackets"
                   : accessory
                     ? cap
                       ? "More racing caps"
-                      : "More pit crew apparel"
+                      : teamShirt
+                        ? "More team shirts"
+                        : "More pit crew apparel"
                     : "More from " + theme.team
               }
               href={
@@ -921,10 +1086,10 @@ export function ProductPage({
           {motor ? (
             <a href={makePath(theme)}>{theme.make}</a>
           ) : accessory ? (
-            <a href={collection}>{cap ? "Racing caps" : "Pit crew apparel"}</a>
+            <a href={collection}>{collectionLabel}</a>
           ) : (
             <>
-              <a href={originalsPath}>Turn 27 Originals</a>
+              <a href={originalsPath}>{c.settings.brand} Originals</a>
               <a href={resolve(theme).driver}>{theme.competitor.name}</a>
             </>
           )}

@@ -1,3 +1,4 @@
+import { orderPrefix } from "./identity";
 import {
   validText,
   lettering,
@@ -343,7 +344,7 @@ export function checkout(sess: Session, data: z.infer<typeof checkoutSchema>) {
       throw Error(
         "Your bag or prices changed. Refresh and review your order before continuing.",
       );
-    const id = "T27-" + randomBytes(8).toString("hex").toUpperCase(),
+    const id = orderPrefix + randomBytes(8).toString("hex").toUpperCase(),
       snap: Snapshot = {
         quote,
         address,

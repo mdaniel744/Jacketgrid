@@ -1,10 +1,6 @@
 import {
   ArrowRight,
   ArrowUpRight,
-  Clock3,
-  Mail,
-  MapPin,
-  Phone,
   Truck,
   RotateCcw,
   Ruler,
@@ -12,8 +8,9 @@ import {
   Check,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import { type Catalog, type Settings, money, timeline } from "../lib/model";
-import { confirmed, type InfoKey, pages } from "../lib/policies";
+import { type Catalog, money, originalsPath, timeline } from "../lib/model";
+import { BusinessContact } from "./client";
+import { helpPath, type InfoKey, pages } from "../lib/policies";
 import { Contact } from "./checkout";
 
 function Marker({ children }: { children: ReactNode }) {
@@ -22,39 +19,6 @@ function Marker({ children }: { children: ReactNode }) {
       <i className="stripes" />
       {children}
     </div>
-  );
-}
-function Profile({ s }: { s: Settings }) {
-  if (!confirmed(s)) return null;
-  return (
-    <section className="businessBlock">
-      <h2>Business details</h2>
-      <address>
-        <div>
-          <MapPin />
-          <span>
-            <strong>{s.legal}</strong>
-            {s.address}
-          </span>
-        </div>
-        <div>
-          <Mail />
-          <a className="under" href={"mailto:" + s.contact}>
-            {s.contact}
-          </a>
-        </div>
-        <div>
-          <Phone />
-          <a className="under" href={"tel:" + s.phone.replace(/[^+0-9]/g, "")}>
-            {s.phone}
-          </a>
-        </div>
-        <div>
-          <Clock3 />
-          {s.supportHours}
-        </div>
-      </address>
-    </section>
   );
 }
 function QuickHelp() {
@@ -83,7 +47,7 @@ function QuickHelp() {
     </nav>
   );
 }
-function ContactPage({ s }: { s: Settings }) {
+function ContactPage() {
   return (
     <div className="messageGrid">
       <div>
@@ -93,8 +57,8 @@ function ContactPage({ s }: { s: Settings }) {
           Need help with sizing, embroidery or an order? Choose a topic and
           include your order number if you have one.
         </p>
+        <BusinessContact />
         <QuickHelp />
-        <Profile s={s} />
       </div>
       <div className="messagePanel">
         <Contact />
@@ -112,12 +76,12 @@ function About({ c }: { c: Catalog }) {
           <h1>About us</h1>
           <p className="lead">{c.policies.about}</p>
           <p>
-            Choose a jacket by car make or racing series, compare front and back
-            views and check the fit. You can also browse{" "}
-            <a href="/collections/racing-caps">racing caps</a> and{" "}
+            Start with a favorite <a href="/motorsport/car-jackets">car make</a>
+            or browse <a href="/jackets">all jacket styles</a> by cut. You can
+            also find <a href="/collections/racing-caps">racing caps</a> and{" "}
             <a href="/collections/pit-crew">pit crew gear</a> to go with it.
           </p>
-          <a href="/motorsport/car-jackets" className="btn">
+          <a href="/jackets" className="btn">
             Explore jackets <ArrowRight size={18} />
           </a>
         </div>
@@ -147,18 +111,19 @@ function About({ c }: { c: Catalog }) {
           <h2>Behind the collection</h2>
           <p>
             The six fictional teams in{" "}
-            <a href="/collections/turn-27-originals">Turn 27 Originals</a> have
-            their own numbers and color schemes. Our campaign and Originals
-            imagery includes generated illustrations.
+            <a href={originalsPath}>{s.brand} Originals</a> have their own
+            numbers and color schemes. Our campaign and Originals imagery
+            includes generated illustrations.
           </p>
           <p>
             The <a href="/motorsport/car-jackets">car jackets</a> and{" "}
             <a href="/motorsport/racing-accessories">racewear</a> feature
-            independent designs and photos from Race Car Jackets. Car and team
-            names describe the designs. These are fashion pieces for fans and
-            carry no claim of official endorsement or protective performance.
+            designs and photos from Race Car Jackets, Shaba Speed and
+            Paywithvisa. Car and team names describe the designs. These are
+            fashion pieces for fans and carry no claim of official endorsement
+            or protective performance.
           </p>
-          <Profile s={s} />
+          <BusinessContact />
           <a className="under" href="/contact">
             Contact us
           </a>
@@ -226,11 +191,26 @@ function Shipping({ c }: { c: Catalog }) {
         {timeline.express.join("–")} for express. Dates are estimates. Holidays,
         weather or carrier delays may affect delivery.
       </p>
+
+      <h2>Delivery with embroidery</h2>
       <p>
-        <strong>Adding embroidery?</strong> Allow {c.rules.days} extra business
-        days for the entire order, even if you personalize more than one piece.
-        Express shortens transit only. Checkout shows the revised arrival range
-        and one shipping fee for your bag.
+        Embroidery adds {c.rules.days} business days to the whole order, even
+        for several pieces. Express shortens transit only. Allow{" "}
+        <strong>
+          {timeline.standard
+            .map((d) => d + timeline.handling + c.rules.days)
+            .join("-")}{" "}
+          business days
+        </strong>{" "}
+        for standard delivery or{" "}
+        <strong>
+          {timeline.express
+            .map((d) => d + timeline.handling + c.rules.days)
+            .join("-")}{" "}
+          business days
+        </strong>{" "}
+        for express, counted from payment confirmation. The embroidery fee is{" "}
+        {m(s.embroidery)} per customized piece.
       </p>
       <h2>Tracking and address changes</h2>
       <p>
@@ -239,61 +219,106 @@ function Shipping({ c }: { c: Catalog }) {
         <a href="/account">order history</a> if you signed in. If an address
         needs correcting, <a href="/contact">contact us</a> with the order
         number immediately. We cannot guarantee changes once packing or
-        embroidery begins.
+        embroidery begins. Your order page shows the carrier tracking number
+        once the shipment is recorded.
       </p>
       <h2>Delays, loss or damage</h2>
       <p>
         Check your order status and the carrier's tracking details. If your
         parcel is late or missing,{" "}
-        <a href="/contact">send us your order number</a>. For an incorrect or
-        damaged item, keep the packaging and take photos so you can describe the
-        issue in your <a href="/returns">support request</a>.
+        <a href={helpPath("Order or delivery")}>send us your order number</a>.
+        If tracking shows delivery, check the delivery address and any safe
+        drop-off location first. We will check the shipment with the carrier.
+        For an incorrect or damaged item, keep the packaging and take photos so
+        you can describe the issue in your{" "}
+        <a href="/returns">support request</a>.
       </p>
     </>
   );
 }
 function Returns({ c }: { c: Catalog }) {
+  const { returnDays, mailDays, refundDays, brand } = c.settings;
   return (
     <>
       <div className="summaryStrip">
-        <RotateCcw />
+        <RotateCcw aria-hidden="true" />
         <span>
           <strong>Request a return or exchange</strong>
-          Use the private link saved at checkout or open your{" "}
-          <a href="/account">order history</a> if you signed in.
+          You have {returnDays} calendar days after delivery to request a return
+          or size exchange on a standard US order. We accept returns by mail.
         </span>
       </div>
       <p>{c.policies.returns}</p>
-      <h2>How to start a request</h2>
+      <h2>What can I return?</h2>
+      <p>
+        Regular and sale items qualify for a change of mind or a different fit.
+        You may try a jacket on indoors. Keep the tags attached and send it back
+        unworn, unwashed and unaltered, with its original packaging and
+        accessories. We charge no restocking fee.
+      </p>
+      <p>
+        <strong>Personalized pieces.</strong> Jackets and caps embroidered with
+        your chosen text cannot be returned or exchanged for fit, a change of
+        mind or a spelling you approved. A jacket with factory embroidery is a
+        standard item unless you add custom lettering.
+      </p>
+      <h2>How to send an item back</h2>
       <ol>
         <li>
-          <a href="/track">Open your order</a> and select the item you need help
-          with. After delivery, the order page shows the deadline for standard
-          requests.
+          <a href="/track">Open your order</a> with your private confirmation
+          link or visit <a href="/account">your account</a>. Select the
+          delivered item and choose a return or size exchange. The order page
+          shows your deadline.
         </li>
         <li>
-          Choose the request type and describe the issue. Include the quantity
-          and, for an exchange, the size you would like.
+          Tell us the quantity, reason and preferred size for an exchange. If
+          you cannot open the order, use the{" "}
+          <a href={helpPath("Return or exchange")}>return request form</a> with
+          your order number and checkout email. You can request help without an
+          account.
         </li>
         <li>
-          Keep your order number handy. If you have lost your order link, use
-          the <a href="/contact">contact form</a> with the email address from
-          checkout.
+          After approval, mail the item to the return address we provide within{" "}
+          {mailDays} calendar days. Keep the carrier receipt and tracking
+          number.
         </li>
       </ol>
-      <h2>Damage, incorrect items and embroidery</h2>
+      <h2>Who pays for postage?</h2>
       <p>
-        Use defect support for a damaged item, the wrong size in your shipment
-        or an error in your embroidery. This option is also available on
-        personalized pieces, which have no standard return or exchange option.
+        For a change of mind or fit, you buy the return label and pay the
+        carrier directly. The cost depends on the parcel and service you choose.
+        For an exchange, we confirm stock in the requested size first. If it is
+        unavailable, you can choose a refund instead.
       </p>
-      <h2>Payment and refunds</h2>
+      <h2>Damaged, incorrect or faulty items</h2>
+      <p>
+        If we sent a different size, the jacket arrived damaged or our
+        embroidery differs from your approved design, choose{" "}
+        <strong>Defect support</strong> on the order or{" "}
+        <a href={helpPath("Damaged or incorrect item")}>report the issue</a>.
+        Keep the item, packaging and photos of the problem for review. This
+        includes personalized items, even after the standard return window.{" "}
+        {brand} covers return postage for confirmed faults or shipping errors
+        and arranges a replacement or refund. Ask for instructions before paying
+        for postage.
+      </p>
+      <h2>When will I receive a refund?</h2>
+      <p>
+        We inspect the return and issue approved refunds within {refundDays}{" "}
+        business days of receipt. If we waive the return, the same period starts
+        at approval. Refunds go to the original payment method. Your payment
+        provider may take additional time to post the credit.
+      </p>
+      <p>
+        We refund the amount paid after discounts, including the applicable tax.
+        A full order return includes the original delivery charge. For a partial
+        return we refund the returned items only. Your own return postage for a
+        fit or preference change is excluded.
+      </p>
       <p>
         An order marked <strong>Awaiting payment</strong> has no recorded
-        payment to refund. For a change or cancellation, see{" "}
-        <a href="/payments">payment and cancellation</a>. For a refund question,{" "}
-        <a href="/contact">contact us</a> with your order number. Leave out card
-        numbers, bank credentials and wallet details.
+        payment to refund. See <a href="/payments">order cancellations</a> or{" "}
+        <a href={helpPath("Return or exchange")}>ask about a refund</a>.
       </p>
     </>
   );
@@ -319,15 +344,24 @@ function OtherPolicies({ c, page }: { c: Catalog; page: InfoKey }) {
         </p>
         <h2>When am I charged?</h2>
         <p>
-          Checkout records your <a href="/payments">preferred payment method</a>
-          . Online payments are currently unavailable. Your order remains unpaid
-          until payment is confirmed.
+          Checkout saves your <a href="/payments">payment preference</a>. Online
+          payments are currently unavailable. Your order remains unpaid until
+          payment is confirmed.
         </p>
         <h2>Can I change embroidered text?</h2>
         <p>
           Edit the text in <a href="/cart">your bag</a> before checkout. For
-          changes after you place an order, <a href="/contact">contact us</a>
-          with your order number.
+          changes after you place an order,{" "}
+          <a href={helpPath("Change or cancel an order")}>contact us</a> with
+          your order number.
+        </p>
+        <h2>What if my jacket does not fit?</h2>
+        <p>
+          Request a return or size exchange within {s.returnDays} calendar days
+          after delivery. You pay return postage for fit changes. Custom
+          lettering excludes an item from fit returns. Read the{" "}
+          <a href="/returns">return and refund policy</a> for exceptions and
+          instructions.
         </p>
         <h2>Where is my order?</h2>
         <p>
@@ -363,14 +397,26 @@ function OtherPolicies({ c, page }: { c: Catalog; page: InfoKey }) {
             share card numbers, bank credentials or wallet recovery phrases
             through the contact form.
           </p>
+          <h2>Tax, discounts and delivery</h2>
+          <p>
+            The order summary shows the price after discounts and the delivery
+            charge for your selected service.{" "}
+            {s.taxConfigured
+              ? "The tax line shows the amount included in your order total."
+              : "This checkout currently calculates no sales tax."}{" "}
+            See <a href="/shipping">US shipping rates</a> before choosing
+            delivery.
+          </p>
           <h2>Changing or cancelling an order</h2>
           <p>
             Before checkout, <a href="/cart">edit your bag</a> to update
             quantities or embroidery. While awaiting payment, you can cancel
             from your <a href="/track">order page</a>. For other changes,{" "}
-            <a href="/contact">contact us</a> with your order number and
-            checkout email. If your item has already shipped, see{" "}
-            <a href="/returns">returns and exchanges</a>.
+            <a href={helpPath("Change or cancel an order")}>contact us</a> with
+            your order number and checkout email. We check whether production or
+            packing has started before confirming a change to a paid order. A
+            request alone does not cancel an order. If your item has already
+            shipped, see <a href="/returns">returns and exchanges</a>.
           </p>
         </>
       )}
@@ -400,13 +446,20 @@ function OtherPolicies({ c, page }: { c: Catalog; page: InfoKey }) {
             your preferred payment method without collecting account numbers,
             card details or wallet credentials.
           </p>
+          <h2>Delivery and service providers</h2>
+          <p>
+            Fulfilling a shipment requires sharing the recipient’s name, address
+            and delivery details with the carrier. Product photos may load from
+            external image hosts. When this happens your browser sends that host
+            a request that includes your IP address.
+          </p>
           <h2>Your choices</h2>
           <p>
             Use your <a href="/account">account</a> to change a saved address.
             To request access, correction or deletion, select “Privacy request”
-            on our <a href="/contact">contact form</a>. We may ask you to verify
-            ownership of a record. Never include a password, card number or
-            private tracking link.
+            on our <a href={helpPath("Privacy request")}>contact form</a>. We
+            may ask you to verify ownership of a record. Never include a
+            password, card number or private tracking link.
           </p>
         </>
       )}
@@ -427,6 +480,15 @@ function OtherPolicies({ c, page }: { c: Catalog; page: InfoKey }) {
             <a href="/payments">payment and cancellation</a>,{" "}
             <a href="/shipping">shipping</a> and{" "}
             <a href="/returns">returns and refunds</a> for help with your order.
+          </p>
+          <h2>Delivery and returns</h2>
+          <p>
+            We ship to all 50 US states and Washington, DC. The delivery clock
+            starts after payment confirmation. For standard items, request a
+            return or exchange within {s.returnDays} calendar days after
+            delivery. We still handle damaged or incorrect custom orders. The{" "}
+            <a href="/returns">return policy</a> explains postage, conditions
+            and refund timing.
           </p>
           <h2>Reviews and support</h2>
           <p>
@@ -449,7 +511,8 @@ function OtherPolicies({ c, page }: { c: Catalog; page: InfoKey }) {
           <p>
             Check the chart for your exact style. Personalized pieces are
             excluded from standard fit returns. If you are between sizes,{" "}
-            <a href="/contact">ask for help</a> before ordering.
+            <a href={helpPath("Sizing and products")}>ask for help</a> before
+            ordering.
           </p>
         </>
       )}
@@ -464,8 +527,10 @@ function OtherPolicies({ c, page }: { c: Catalog; page: InfoKey }) {
           <h2>When an item arrives damaged</h2>
           <p>
             Keep it in its delivered condition and{" "}
-            <a href="/contact">report the problem</a> before cleaning or
-            attempting a repair.
+            <a href={helpPath("Damaged or incorrect item")}>
+              report the problem
+            </a>{" "}
+            before cleaning or attempting a repair.
           </p>
         </>
       )}
@@ -474,7 +539,7 @@ function OtherPolicies({ c, page }: { c: Catalog; page: InfoKey }) {
 }
 export function Information({ page, c }: { page: InfoKey; c: Catalog }) {
   if (page === "about") return <About c={c} />;
-  if (page === "contact") return <ContactPage s={c.settings} />;
+  if (page === "contact") return <ContactPage />;
   return (
     <div className="policyLayout">
       <aside>
@@ -521,6 +586,7 @@ export function Information({ page, c }: { page: InfoKey; c: Catalog }) {
             Contact us <ArrowRight size={15} />
           </a>
         </div>
+        <BusinessContact placement="policy" />
       </article>
     </div>
   );

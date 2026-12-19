@@ -1,42 +1,53 @@
-# Turn 27
+# JacketGrid
 
-Turn 27 is a local US storefront for embroidered car racing jackets. Explore jackets by make or racing style, shop matching caps and pit crew clothing, or visit Turn 27 Originals for the previous collection. The standard seed contains **61 designs and 598 unique SKUs**.
+JacketGrid is a local US storefront for embroidered car racing jackets. Explore jackets by make or racing style, shop matching caps and pit crew clothing, or visit JacketGrid Originals for the previous collection. The standard seed contains **205 designs and 1,341 unique SKUs**.
 
 | Collection | Designs | SKUs | What is included |
 | --- | ---: | ---: | --- |
-| [Racing jackets](http://127.0.0.1:4532/motorsport/car-jackets) | 13 | 120 | 10 car makes, 15 colorways and eight adult sizes from S to 5XL |
-| [Racing gear](http://127.0.0.1:4532/motorsport/racing-accessories) | 6 | 34 | Two adjustable caps, two racing vests and two pit crew shirts |
-| [Turn 27 Originals](http://127.0.0.1:4532/collections/turn-27-originals) | 42 | 444 | 18 jackets, 12 other garments and 12 accessories from six fictional teams |
+| [Racing arrivals](http://127.0.0.1:4534/collections/racing-arrivals) | 144 | 743 | 115 jackets, 24 racing polos and five team T-shirts |
+| [Earlier racing jackets](http://127.0.0.1:4534/motorsport/car-jackets) | 13 | 120 | 10 car makes, 15 colorways and eight adult sizes from S to 5XL |
+| [Racing gear](http://127.0.0.1:4534/motorsport/racing-accessories) | 6 | 34 | Two adjustable caps, two racing vests and two pit crew shirts |
+| [JacketGrid Originals](http://127.0.0.1:4534/collections/jacketgrid-originals) | 42 | 444 | 18 jackets, 12 other garments and 12 accessories from six fictional teams |
 
 **Private store with persistent orders.** The store reserves items in SQLite, records an unpaid order, and provides a private order page. Payment preferences are bank transfer, credit card and cryptocurrency. No payment provider, bank account, receiving wallet, automated email or carrier integration has been connected. Opening the checkout and reviewing an order will not reserve anything. **Place order** commits the reservation.
 
-**Check inventory before launch.** Imported prices reflect supplier listings reviewed on 18 December 2026. The initial quantities are unverified, including five units per imported variant. Confirm supply, specifications, pricing, image rights and trademark permissions before public use.
+**Check inventory before launch.** Imported prices reflect supplier listings reviewed on 18 December 2026. Racing imports start with five local units per size and color for checkout testing. These quantities are independent of supplier inventory. The first upgrade from inquiry-only listings initializes untouched options once. Orders reserve stock and cancellations release it. Confirm supply, specifications, pricing, image rights and trademark permissions before public use.
+
+## Racing arrivals
+
+The December 18 import uses [Shaba Speed](https://www.shabaspeed.com/collections/best-selling) and [Paywithvisa vintage](https://paywithvisa.com/collections/vintage-f1-jackets) and [leather](https://paywithvisa.com/collections/leather-jackets) data in `data/sourcing/racing-apparel.json`. The 19 unrelated jackets stay outside the store. For 21 likely matches across stores, Shaba Speed supplies sizing and images, and the alternative stays in private source records. Check those matches before activation. Shirts have [their own collection](http://127.0.0.1:4534/collections/team-shirts). The five Mercedes shirts with black and white options each have separate front and back photos by color.
+
+The preview uses the listed USD prices or converts the recorded EUR collection price at the [ECB reference rate](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html) for December 17, 2026 (1 EUR = 1.0711 USD). Confirm the selling price, supply, stock, specifications and authorization for each product. In Catalog, adjust stock and prices directly. A quantity of zero disables ordering for that option. Verification is separate from checkout. Replace the research note with an authorization reference before clearing the unverified checkbox for feeds. Save the changes with a reason. Repeated imports preserve edits, including archived products. The original samples keep their existing restrictions.
+
+Images use a server-side list of permitted URLs. The first request caches a resized WebP in `.store/catalog-images`. If a download fails the browser can try the original URL. The Windows launcher warms the cache in the background and records results in .store/catalog-photos.log. After seeding, `npm run cache:photos` warms the main photos and `npm run cache:photos -- --all` downloads all gallery views. Run on a connected machine. With `TURN_CATALOG_OFFLINE=1`, only cached images are available.
 
 ## Open the store
 
-On Windows, double-click **Start-Turn27.cmd** in the project folder. The launcher installs missing packages, runs the seed on each start and builds the storefront if the production build is missing. Wait for the server to report that it is ready, then open [Turn 27 on port 4532](http://127.0.0.1:4532/). Keep the console open while browsing. Press Ctrl+C in that window to stop the server. For a new installation, use Node.js 24 with npm and allow access to the npm registry during dependency installation.
+On Windows, double-click **Start-JacketGrid.cmd** in the project folder. It checks [port 4534](http://127.0.0.1:4534/) first and uses [port 4535](http://127.0.0.1:4535/) if another process or an older build occupies the first port. The launcher reuses a matching build or starts the store, then opens the working address in your default browser. The selected URL and readiness check are saved in `JacketGrid-launch.log`. Keep the server window open while browsing. Press Ctrl+C in that window to stop the server.
+
+The launcher installs missing packages, seeds the catalog and builds the storefront if needed. Set `TURN_OPEN_BROWSER=0` to skip opening a browser. For a new installation, use Node.js 24 with npm and allow access to the npm registry during dependency installation.
 
 | Page | Local link |
 | --- | --- |
-| Home | [Turn 27](http://127.0.0.1:4532/) |
-| Shop | [All designs](http://127.0.0.1:4532/shop) |
-| Racing caps | [Alfa Romeo and Camaro](http://127.0.0.1:4532/collections/racing-caps) |
-| Pit crew | [Shirts and vests](http://127.0.0.1:4532/collections/pit-crew) |
-| Accessories | [All hats and accessories](http://127.0.0.1:4532/accessories) |
-| Personalization | [Cadillac jacket, medium](http://127.0.0.1:4532/products/cadillac-style-racing-jacket?size=M#embroidery) |
-| Original jacket | [Black M, back view](http://127.0.0.1:4532/products/no-27-hooded-varsity-jacket?color=black&size=M&view=back) |
-| Bag | [Shopping bag](http://127.0.0.1:4532/cart) |
-| Checkout | [Guest checkout](http://127.0.0.1:4532/checkout) |
-| Account | [Sign in or register](http://127.0.0.1:4532/account) |
-| Admin | [Admin sign-in](http://127.0.0.1:4532/admin) |
-| Customer care | [About us](http://127.0.0.1:4532/about) · [Contact us](http://127.0.0.1:4532/contact) |
-| Orders | [Shipping](http://127.0.0.1:4532/shipping) · [Returns and refunds](http://127.0.0.1:4532/returns) · [Payments and cancellation](http://127.0.0.1:4532/payments) |
-| Store policies | [Privacy and cookies](http://127.0.0.1:4532/privacy) · [Terms and conditions](http://127.0.0.1:4532/terms) |
+| Home | [JacketGrid](http://127.0.0.1:4534/) |
+| Shop | [All designs](http://127.0.0.1:4534/shop) |
+| Racing caps | [Alfa Romeo and Camaro](http://127.0.0.1:4534/collections/racing-caps) |
+| Pit crew | [Shirts and vests](http://127.0.0.1:4534/collections/pit-crew) |
+| Accessories | [All hats and accessories](http://127.0.0.1:4534/accessories) |
+| Personalization | [Cadillac jacket, medium](http://127.0.0.1:4534/products/cadillac-style-racing-jacket?size=M#embroidery) |
+| Original jacket | [Black M, back view](http://127.0.0.1:4534/products/no-27-hooded-varsity-jacket?color=black&size=M&view=back) |
+| Bag | [Shopping bag](http://127.0.0.1:4534/cart) |
+| Checkout | [Guest checkout](http://127.0.0.1:4534/checkout) |
+| Account | [Sign in or register](http://127.0.0.1:4534/account) |
+| Admin | [Admin sign-in](http://127.0.0.1:4534/admin) |
+| Customer care | [About us](http://127.0.0.1:4534/about) · [Contact us](http://127.0.0.1:4534/contact) |
+| Orders | [Shipping](http://127.0.0.1:4534/shipping) · [Returns and refunds](http://127.0.0.1:4534/returns) · [Payments and cancellation](http://127.0.0.1:4534/payments) |
+| Store policies | [Privacy and cookies](http://127.0.0.1:4534/privacy) · [Terms and conditions](http://127.0.0.1:4534/terms) |
 
 To restart the store, open PowerShell in the folder containing `package.json` and run this command.
 
 ```powershell
-.\Start-Turn27.cmd
+.\Start-JacketGrid.cmd
 ```
 
 For a newly extracted source package, open PowerShell in the folder containing `package.json`. To install, initialize, build and run the project manually, use the following commands.
@@ -48,7 +59,7 @@ npm.cmd run build
 npm.cmd start
 ```
 
-The production build uses `.next-store` and listens on `127.0.0.1:4532`. Use `npm.cmd run dev` for development. Stop the server before rebuilding in the same folder. Admin catalog edits appear on refresh.
+The production build uses `.next-motion` and listens on `127.0.0.1:4534`. Use `npm.cmd run dev` for development. Stop the server before rebuilding in the same folder. Admin catalog edits appear on refresh.
 
 **Upgrading an existing copy.** Stop the store before replacing its files. Keep a secure backup of the complete data folder, including its key and any uploaded images. This version uses `.store` by default. To migrate an older installation, copy the stopped preview's entire `.runtime` directory to a new empty `.store` folder before seeding, or set `TURN_DATA` to your intended persistent folder. Avoid running older versions against the store database. Run the seed, build and start commands after updating. Existing catalog edits, stock, sessions and orders stay intact. Legacy simulated orders are read-only and excluded from revenue and settlement exports.
 
@@ -72,7 +83,7 @@ Save the random password printed once in that terminal. Use this email and passw
 
 1. Select a size, quantity and any embroidery. The drawer and shopping bag support editing each line, saving, removing and undoing a removal. The store combines matching configurations and checks the available stock across all designs for the same SKU.
 2. Check out as a guest or sign in. Enter the US shipping and billing details, delivery method and a payment preference. Review items and the total before placing the order. Keep the resulting private link secure. It gives access to the order details and lets the holder cancel while unpaid.
-3. Visit [Order tracking](http://127.0.0.1:4532/track) for recent orders in the current session, or use the private link on another device. Orders placed while signed in also appear under My account. No automatic order confirmation emails are sent.
+3. Visit [Order tracking](http://127.0.0.1:4534/track) for recent orders in the current session, or use the private link on another device. Orders placed while signed in also appear under My account. No automatic order confirmation emails are sent.
 4. Awaiting payment reserves stock until payment is confirmed or the order is cancelled. There is no automatic expiry. Monitor unpaid orders and cancel abandoned reservations to release stock. Cancellation releases inventory only once.
 5. Confirming payment in Admin records an externally verified settlement and moves the order to Processing. To ship, enter the tracking number. Staff record delivery manually. A full refund must be completed externally before recording the refund reference in Admin. Only select restocking for items actually returned or never sent. The app does not move money, trigger shipments, issue refunds or handle partial refunds.
 
@@ -96,9 +107,13 @@ GRID10 applies per line to regular merchandise when enabled. Free standard shipp
 
 ## Customer care and Merchant Center
 
-Admin settings retain sample business information until the owner replaces and confirms it. The storefront hides unconfirmed details. Business information and policy text still need approval. Order support can record requests for delivered items. Review the current return window, exceptions and time zone with the final policies. Carrier labels and outbound mail are not connected.
+In **Admin → Settings**, replace the sample name, address, email, phone and hours with real business details, including country and time zone. Confirm the information after checking all fields. The preview shows a labeled, inactive sample contact card only when both the request host and the configured store domain are local. An unconfirmed public storefront offers the contact form and hides all saved business details. Inquiries go to the customer care inbox. Outbound mail and carrier labels are not connected.
 
-In Merchant Center, match the final US shipping and returns settings to the public site. Use the canonical HTTPS /returns URL for returns, including guest access, mail instructions and personalized-item exceptions. When business verification and the production crawl settings are enabled, public information pages appear in the sitemap and the homepage OnlineStore markup points to that URL. Business profile verification is a manual owner attestation and does not mean that Google has approved the store.
+Review the draft policies against your actual operations before publishing. The US defaults are $8 for standard shipping, free from $125 after discounts and before tax and custom lettering, and $19 for express. Handling takes two business days after confirmed payment. Transit takes 3–5 business days for standard and 1–2 for express. Custom lettering adds three business days per order.
+
+For standard items, the draft allows return or exchange requests within 30 calendar days after delivery. The buyer covers postage for fit or preference changes. The store covers confirmed faults and order errors, including personalized pieces. Supply the return address on approval. Allow 14 calendar days to mail the item and issue approved refunds within five business days of receipt. The draft includes original delivery charges on full returns, with no restocking fee. Item-level support requests are available. The settlement record covers full-order refunds only. Arrange a process for partial refunds before accepting payment.
+
+In Merchant Center, match the final US shipping and returns settings to the public site. Use the canonical HTTPS /returns URL for returns, including guest access, mail instructions and personalized-item exceptions. When business verification and the production crawl settings are enabled, public information pages appear in the sitemap and the OnlineStore markup on the homepage and returns page lists that URL, the standard window, mail method and return fees. Business profile verification is a manual owner attestation and does not mean that Google has approved the store.
 
 [Google return policy setup](https://support.google.com/merchants/answer/14011730?hl=en) · [Checkout requirements](https://support.google.com/merchants/answer/9158778?hl=en) · [Return policy markup](https://developers.google.com/search/docs/appearance/structured-data/return-policy)
 
@@ -121,8 +136,8 @@ The catalog stores the original product name, slug and SKU alongside a focus key
 
 The first run upgrades unchanged sample fields using the three copy files and the reviewed photo descriptions in `data/seo-*.json`. Subsequent starts keep saved product edits. The search box uses the tags and keyphrases. A product tag can link to a collection or open a live filtered result. Filter combinations stay outside the sitemap and each unfiltered results page has its own canonical URL.
 
-- [Mercedes-Benz AMG jacket](http://127.0.0.1:4532/products/mercedes-benz-amg-style-racing-jacket?color=black) shows the gallery, comparison link, specifications and product tags.
-- [Racing jacket buying guide](http://127.0.0.1:4532/guides/choosing-a-racing-jacket) connects size advice, embroidery, layers and accessories.
+- [Mercedes-Benz AMG jacket](http://127.0.0.1:4534/products/mercedes-benz-amg-style-racing-jacket?color=black) shows the gallery, comparison link, specifications and product tags.
+- [Racing jacket buying guide](http://127.0.0.1:4534/guides/choosing-a-racing-jacket) connects size advice, embroidery, layers and accessories.
 - Open Graph and Twitter cards select the requested color. Product structured data groups actual variants and represents single-option caps as individual products. The image sitemap and additional merchant images follow the store’s publication checks.
 - The database contains sample measurements. Confirm the sleeve lengths of T27-022 Ivory and T27-023 Green, the adjustment on T27-033 and the closures and pocket details of T27-011, T27-012, T27-016 and T27-017 before using any of these designs for manufacturing.
 
@@ -145,7 +160,7 @@ npm.cmd run feed
 
 Tests create independent temporary databases. Browser tests start their own server on port 4531 and use Edge on Windows. For another Chromium installation, set $env:BROWSER_PATH to the executable path. The tests exercise five viewport widths, pricing, search, stock, authentication, guest and account checkout, cancellation, manual payment recording, restart, admin updates, links, structured data and image responses. Local load timings are diagnostic measurements only.
 
-The feed command writes .store/merchant.xml and .store/excluded.json without submitting anything. Expect zero published offers and 598 exclusions on the standard seed. The generated variant links preselect the SKU, while canonical addresses group variants by product. Private and filtered pages are excluded from indexing. An empty private sitemap and a disallow-all robots policy are intentional. Production requires an owner-verified business profile, an HTTPS domain, verification of published designs, ALLOW_INDEXING=true and separate ALLOW_FEED=true authorization for export. Review owner photos and references and supply genuine GTINs or MPNs where assigned. Check each intended market's required attributes. Validate a production sample in Merchant Center before enabling ingestion.
+The feed command writes .store/merchant.xml and .store/excluded.json without submitting anything. Expect zero published offers and 1,341 exclusions on the standard seed. The generated variant links preselect the SKU, while canonical addresses group variants by product. Private and filtered pages are excluded from indexing. An empty private sitemap and a disallow-all robots policy are intentional. Production requires an owner-verified business profile, an HTTPS domain, verification of published designs, ALLOW_INDEXING=true and separate ALLOW_FEED=true authorization for export. Review owner photos and references and supply genuine GTINs or MPNs where assigned. Check each intended market's required attributes. Validate a production sample in Merchant Center before enabling ingestion.
 
 ## Before public launch
 

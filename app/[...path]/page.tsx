@@ -1,3 +1,4 @@
+import { legacyOriginalsPath } from "../../lib/identity";
 import { notFound, permanentRedirect } from "next/navigation";
 import { catalog, all, list, orders, doc, orderById, get } from "../../lib/db";
 import { session } from "../../lib/auth";
@@ -11,6 +12,7 @@ import {
   listingInfo,
   indexable,
   absolute,
+  businessSchema,
   publicPaths,
 } from "../../lib/seo";
 import {
@@ -93,14 +95,19 @@ export async function generateMetadata(props: Props) {
     info = listingInfo(path, route, q);
   const suffix = info.page > 1 ? " · Page " + info.page : "";
   const title =
-    (p?.seo || label || "Unavailable") + suffix + " | " + c.settings.brand;
+    (p?.seo ||
+      (path === originalsPath ? "Originals Collection" : label) ||
+      "Unavailable") +
+    suffix +
+    " | " +
+    c.settings.brand;
   const directoryCopy: Record<string, string> = {
     motorsport:
       "Compare car racing jackets by make and series, from American classics to single-seaters. Shop matching caps, vests and crew shirts.",
     vehicles:
-      "Find racing jackets and trackside clothing by car or motorcycle. Compare car designs and the vehicles behind the fictional Turn 27 teams.",
+      "Find racing jackets and trackside clothing by car or motorcycle. Compare car designs and the vehicles behind our six fictional racing teams.",
     teams:
-      "Shop all six Turn 27 Originals teams by name or driver number. Follow each team’s colors across racing jackets, shirts and accessories.",
+      "Shop all six Originals teams by name or driver number. Follow each team’s colors across racing jackets, shirts and accessories.",
   };
   const description =
     p?.meta ||
@@ -172,6 +179,8 @@ function Data({ value }: { value: unknown }) {
 export default async function Page(props: Props) {
   const { c, key, path, parts, q, p, r, label } = await context(props),
     s = await session();
+  if (path === legacyOriginalsPath)
+    permanentRedirect(originalsPath + (q.size ? "?" + q : ""));
   if (parts.length === 1 && Object.hasOwn(aliases, key))
     permanentRedirect("/" + aliases[key] + (q.size ? "?" + q : ""));
   if (key === "products" && !p && parts.length === 2) {
@@ -200,7 +209,13 @@ export default async function Page(props: Props) {
     if (theme) crumb(makePath(theme));
   } else if (p && isRacingAccessory(p)) {
     crumb(p.category === "cap" ? "/accessories" : "/apparel");
-    crumb(p.category === "cap" ? racingCapsPath : pitCrewPath);
+    crumb(
+      p.drop
+        ? "/collections/team-shirts"
+        : p.category === "cap"
+          ? racingCapsPath
+          : pitCrewPath,
+    );
   } else if (cat) {
     if (p?.id.startsWith("T27-")) crumb(originalsPath);
     crumb(categoryUrl(cat));
@@ -364,8 +379,15 @@ export default async function Page(props: Props) {
           <Teams />
         </>
       );
-    else if (isInfo(key)) content = <Information page={key} c={c} />;
-    else notFound();
+    else if (isInfo(key)) {
+      const store = key === "returns" ? businessSchema(c) : null;
+      content = (
+        <>
+          {store && <Data value={store} />}
+          <Information page={key} c={c} />
+        </>
+      );
+    } else notFound();
     body = (
       <>
         {!isInfo(key) && <h1 className="pageTitle">{label}</h1>}

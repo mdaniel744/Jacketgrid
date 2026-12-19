@@ -21,7 +21,7 @@ import {
 const guide = (anchor: string) => guidePath + "#" + anchor;
 
 export function garmentDetails(p: Product, cat: Category, color: string) {
-  let closure = cat.closure,
+  let closure = p.drop ? "" : cat.closure,
     pockets = p.pockets,
     sleeves = "";
   if (p.id.startsWith("T27-")) {
@@ -71,8 +71,8 @@ export function ProductFacts({
     other.find((x) => x.fit !== p.fit) ||
     other[0];
   const facts = [
-    ["Color", color],
-    ["Material", p.material],
+    ["Color", p.drop && color === "As shown" ? "" : color],
+    ["Material", p.drop && p.material === "Not specified" ? "" : p.material],
     ["Fit", p.fit],
     [
       p.category === "bag" || p.category === "tumbler"
@@ -80,7 +80,7 @@ export function ProductFacts({
         : p.category === "keyring"
           ? "Size"
           : "Style",
-      p.format,
+      p.format || p.drop?.kind,
     ],
     ["Closure", closure && !p.format?.includes(closure) ? closure : ""],
     ["Sleeves", sleeves],

@@ -1,5 +1,5 @@
 export default {
-  distDir: ".next-store",
+  distDir: ".next-jacketgrid",
   outputFileTracingRoot: process.cwd(),
   devIndicators: false,
   poweredByHeader: false,

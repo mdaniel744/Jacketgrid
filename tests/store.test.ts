@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import sharp from "sharp";
+import sourcing from "../data/sourcing/racing-apparel.json";
 import type { Item, Session, Address, Coupon } from "../lib/model";
 import {
   reviewedOrder,
@@ -13,10 +14,15 @@ import {
   position,
 } from "../lib/model";
 import { match, routes } from "../lib/shop";
-import { storeSettings, hasSampleDetails } from "../lib/policies";
+import {
+  storeSettings,
+  hasSampleDetails,
+  contactProfile,
+  publicSettings,
+} from "../lib/policies";
 import { schema, feed, businessSchema, publicPaths } from "../lib/seo";
 process.env.TURN_DATA = fs.mkdtempSync(path.join(os.tmpdir(), "turn-test-"));
-test("Turn 27 isolated SQLite integration", async (t) => {
+test("JacketGrid isolated SQLite integration", async (t) => {
   const { seed } = await import("../scripts/seed");
   const { catalog, db, doc, put, tx, orders, uid, get } =
     await import("../lib/db");
@@ -35,11 +41,15 @@ test("Turn 27 isolated SQLite integration", async (t) => {
     merge,
   } = await import("../lib/commerce");
   const { manage } = await import("../lib/admin");
+  const { catalogPhotoSource, validCatalogPhoto } =
+    await import("../lib/catalogPhotos");
   seed();
   seed();
   const c = catalog(),
     coupon = doc<Coupon>("coupon", "GRID10", {} as Coupon);
-  const vs = c.products.flatMap((p) => p.variants),
+  const baseline = c.products.filter((p) => !p.drop),
+    arrivals = c.products.filter((p) => p.drop),
+    vs = c.products.flatMap((p) => p.variants),
     one = c.products[0],
     seven = c.products[6],
     eight = c.products[7],
@@ -51,24 +61,61 @@ test("Turn 27 isolated SQLite integration", async (t) => {
       thread: "White",
     };
   const guest = (): Session => ({ owner: uid(), token: "", user: null });
+  await t.test(
+    "JacketGrid defaults, legacy store upgrade and merchant overrides",
+    () => {
+      assert.equal(c.settings.brand, "JacketGrid");
+      assert.equal(c.settings.logo, "JACKET GRID");
+      assert.match(c.policies.about, /JacketGrid/);
+      const upgraded = storeSettings({
+        brand: "Turn 27",
+        logo: "TURN 27",
+        legal: "Turn 27 Motorsport Apparel LLC",
+        contact: "support@turn27.example",
+        threshold: 12345,
+      });
+      assert.equal(upgraded.brand, "JacketGrid");
+      assert.equal(upgraded.logo, "JACKET GRID");
+      assert.equal(upgraded.threshold, 12345);
+      assert(hasSampleDetails(upgraded));
+      const custom = {
+        brand: "Club Gear",
+        logo: "CLUB GEAR",
+        legal: "Store Company",
+        contact: "team@store.test",
+      };
+      assert.deepEqual(storeSettings(custom), {
+        ...storeSettings({}),
+        ...custom,
+      });
+      assert.deepEqual(storeSettings(upgraded), upgraded);
+      assert(!publicPaths(c).includes("/collections/turn-27-originals"));
+    },
+  );
   await t.test("idempotent seed and media matrix", async () => {
     assert.equal(c.products.filter((p) => p.id.startsWith("T27-")).length, 42);
-    assert.equal(c.products.filter(isMotor).length, 13);
-    assert.equal(c.products.filter(isRacingAccessory).length, 6);
-    assert.equal(c.products.length, 61);
+    assert.equal(baseline.filter(isMotor).length, 13);
+    assert.equal(baseline.filter(isRacingAccessory).length, 6);
+    assert.equal(baseline.length, 61);
+    assert.equal(c.products.length, 205);
     assert.equal(vs.filter((x) => x.sku.startsWith("T27-")).length, 444);
-    assert.equal(vs.length, 598);
+    assert.equal(baseline.flatMap((p) => p.variants).length, 598);
+    assert.equal(vs.length, 1341);
     assert.equal(new Set(vs.map((x) => x.sku)).size, vs.length);
-    assert.equal(c.categories.length, 16);
+    assert.equal(c.categories.length, 22);
+    const existingCategories = new Set(baseline.map((p) => p.category));
+    assert.equal(existingCategories.size, 16);
     for (const cat of c.categories)
       assert.equal(
         c.products.filter(
           (x) => x.category === cat.key && x.id.startsWith("T27-"),
         ).length,
-        ["crew", "vest"].includes(cat.key) ? 0 : 3,
+        existingCategories.has(cat.key) && !["crew", "vest"].includes(cat.key)
+          ? 3
+          : 0,
         cat.key,
       );
-    for (const p of c.products)
+    for (const p of baseline)
       for (const col of p.colors) {
         const shots = p.media[col];
         assert(shots.length >= (isRacingAccessory(p) ? 2 : 3), p.id);
@@ -95,13 +142,189 @@ test("Turn 27 isolated SQLite integration", async (t) => {
       assert(routes(c)["/collections/" + x].products.length);
   });
   await t.test(
+    "Each racing listing maps to one design with the primary seller's sizes and photos",
+    () => {
+      const eligible = sourcing.items.filter(
+        (row) => row.group !== "Other jackets",
+      );
+      assert.equal(eligible.length, 165);
+      assert.equal(arrivals.length, 144);
+      assert.equal(arrivals.filter(isMotor).length, 115);
+      assert.equal(arrivals.filter(isRacingAccessory).length, 29);
+      assert.equal(arrivals.flatMap((p) => p.variants).length, 743);
+      assert.equal(arrivals.filter((p) => p.colors.length === 2).length, 5);
+      assert.equal(
+        arrivals.filter((p) => p.drop!.measurements.length).length,
+        93,
+      );
+      assert.deepEqual(
+        arrivals.flatMap((p) => p.drop!.refs).sort(),
+        eligible.map((row) => row.id).sort(),
+      );
+      const size = (value: string) =>
+        value.replace("XXXL", "3XL").replace("XXL", "2XL");
+      for (const p of arrivals) {
+        const drop = p.drop!;
+        const row = eligible.find((x) => x.id === drop.refs[0])!;
+        assert.equal(drop.seller, row.source, p.id);
+        assert.equal(drop.kind, row.category, p.id);
+        assert.deepEqual(
+          drop.measurements,
+          row.chartCm.map((r) => ({ ...r, size: size(r.size) })),
+          p.id,
+        );
+        assert.deepEqual(
+          drop.refs.slice(1),
+          row.reviewAgainst
+            .filter((r) => r.type === "Similar design")
+            .map((r) => r.id),
+          p.id,
+        );
+        assert.equal(p.status, "published");
+        assert(p.unverified && !p.personalizable, p.id);
+        assert.deepEqual(position(p, c.rules), []);
+        assert.equal(p.chart.length, 0, p.id);
+        assert.equal(
+          p.variants.length,
+          row.sizes.length * p.colors.length,
+          p.id,
+        );
+        for (const color of p.colors) {
+          const variants = p.variants.filter((v) => v.color === color);
+          assert.deepEqual(
+            variants.map((v) => size(v.size)),
+            row.sizes.map(size),
+            p.id,
+          );
+          assert(p.media[color]?.length > 0, p.id);
+        }
+        for (const [index, expected] of row.photos.entries()) {
+          const file = row.id + "-" + (index + 1) + ".webp";
+          assert.equal(catalogPhotoSource(file), expected, file);
+          assert(validCatalogPhoto("/catalog-images/" + file), file);
+        }
+        assert.deepEqual(
+          new Set(
+            Object.values(p.media)
+              .flat()
+              .map((photo) => photo.src),
+          ),
+          new Set(
+            row.photos.map(
+              (_, i) => "/catalog-images/" + row.id + "-" + (i + 1) + ".webp",
+            ),
+          ),
+          p.id,
+        );
+        const usd = Math.round(
+          100 * row.price * (row.currency === "EUR" ? 1.0711 : 1),
+        );
+        for (const v of p.variants) {
+          assert.equal(v.priceCents, usd, v.sku);
+          assert.equal(v.stock, 5, v.sku);
+          assert.equal(v.compareAtCents, null, v.sku);
+        }
+      }
+      for (const bad of [
+        "S019-1.webp", // Excluded team jacket
+        "S002-0.webp",
+        "S002-99.webp",
+        "../S002-1.webp",
+        "S002-1.webp?url=https://invalid.example",
+      ]) {
+        assert.equal(catalogPhotoSource(bad), undefined, bad);
+        assert(!validCatalogPhoto("/catalog-images/" + bad), bad);
+      }
+    },
+  );
+  await t.test(
+    "Every racing option can be added at the displayed price, up to the stock limit",
+    () => {
+      for (const p of arrivals) {
+        const user = guest();
+        for (const v of p.variants) {
+          const item = { sku: v.sku, qty: 1 };
+          mutate(user, c, "add", { item });
+          const line = shopper(user, c).quote.lines.at(-1)!;
+          assert.equal(line.sku, v.sku);
+          assert.equal(line.color, v.color);
+          assert.equal(line.size, v.size);
+          assert.equal(line.price, v.priceCents);
+        }
+        const first = p.variants[0];
+        assert.throws(
+          () =>
+            mutate(user, c, "add", {
+              item: { sku: first.sku, qty: first.stock },
+            }),
+          /available/,
+        );
+        assert.equal(shopper(user, c).quote.lines[0].qty, 1);
+      }
+      assert.equal(orders().length, 0);
+      const soldOut = structuredClone(arrivals[0]);
+      soldOut.variants[0].stock = 0;
+      const item = { sku: soldOut.variants[0].sku, qty: 1 };
+      const fixture = { ...c, products: [soldOut] };
+      assert.throws(
+        () => mutate(guest(), fixture, "add", { item }),
+        /available/,
+      );
+      assert.throws(
+        () => price(fixture, { items: [item], code: "" }),
+        /available/,
+      );
+    },
+  );
+  await t.test(
+    "Racing arrivals match availability, size, color and delivery filters",
+    () => {
+      const query = (filters: Record<string, string>) =>
+        match(arrivals, c, new URLSearchParams(filters)).rows;
+      assert.equal(query({ stock: "in" }).length, arrivals.length);
+      assert.equal(query({ stock: "out" }).length, 0);
+      assert.equal(query({ arrival: "7" }).length, arrivals.length);
+      assert.equal(query({ custom: "1" }).length, 0);
+      const mclaren = query({ q: "McLaren", color: "Orange", size: "M" });
+      assert(mclaren.some(({ p }) => p.drop!.refs.includes("S002")));
+      assert(
+        mclaren.every(({ v }) => v.color.includes("Orange") && v.size === "M"),
+      );
+      const shirt = arrivals.find((p) => p.drop!.refs.includes("T008"))!;
+      assert.deepEqual([...shirt.colors].sort(), ["Black", "White"]);
+      for (const [color, indices] of Object.entries({
+        Black: [1, 4],
+        White: [2, 3],
+      })) {
+        assert.deepEqual(
+          shirt.media[color].map((shot) => shot.src),
+          indices.map((index) => "/catalog-images/T008-" + index + ".webp"),
+        );
+        assert.deepEqual(
+          shirt.media[color].map((shot) => shot.view),
+          ["Front", "Back"],
+        );
+      }
+      for (const color of shirt.colors) {
+        const option = match(
+          [shirt],
+          c,
+          new URLSearchParams({ color, size: "XS" }),
+        ).rows;
+        assert.equal(option.length, 1);
+        assert.equal(option[0].v.color, color);
+        assert.equal(option[0].v.size, "XS");
+      }
+    },
+  );
+  await t.test(
     "jacket-first merchandising, original styles and racing accessories",
     () => {
       const listings = routes(c);
       const ids = (path: string) => listings[path].products.map((p) => p.id);
       const originals = c.products.filter((p) => p.id.startsWith("T27-"));
       assert.deepEqual(
-        ids("/collections/turn-27-originals"),
+        ids("/collections/jacketgrid-originals"),
         originals.map((p) => p.id),
       );
       assert.deepEqual(
@@ -109,10 +332,36 @@ test("Turn 27 isolated SQLite integration", async (t) => {
         originals.filter((p) => p.category === "varsity").map((p) => p.id),
       );
       const jackets = ids("/motorsport/car-jackets");
+      assert.equal(jackets.length, 128);
       for (const path of ["/shop", "/jackets"])
-        assert.deepEqual(ids(path).slice(0, 13), jackets);
-      assert.equal(ids("/jackets").length, 31);
-      assert(listings["/shop"].products.slice(13, 19).every(isRacingAccessory));
+        assert.deepEqual(ids(path).slice(0, jackets.length), jackets);
+      assert.equal(
+        listings["/jackets"].products.filter((p) => !p.drop).length,
+        31,
+      );
+      assert.equal(ids("/jackets").length, 146);
+      assert(
+        listings["/shop"].products
+          .slice(jackets.length, jackets.length + 35)
+          .every(isRacingAccessory),
+      );
+      const shirts = arrivals.filter(isRacingAccessory).map((p) => p.id);
+      assert.deepEqual(
+        ids("/collections/racing-arrivals").sort(),
+        arrivals.map((p) => p.id).sort(),
+      );
+      assert.deepEqual(
+        ids("/collections/team-shirts").sort(),
+        [...shirts].sort(),
+      );
+      assert.deepEqual(
+        ids("/collections/leather-look").sort(),
+        arrivals
+          .filter((p) => p.collections.includes("leather-look"))
+          .map((p) => p.id)
+          .sort(),
+      );
+      assert.equal(ids("/collections/leather-look").length, 42);
       const caps = ["RCA-ALFACAP", "RCA-CAMCAP"];
       const crew = [
         "RCA-ALFASHIRT",
@@ -121,14 +370,22 @@ test("Turn 27 isolated SQLite integration", async (t) => {
         "RCA-CAMVEST",
       ];
       assert.deepEqual(ids("/collections/racing-caps").sort(), caps);
-      assert.deepEqual(ids("/collections/pit-crew").sort(), crew);
+      assert.deepEqual(
+        ids("/collections/pit-crew").sort(),
+        [...crew, ...shirts].sort(),
+      );
       assert.deepEqual(
         ids("/motorsport/racing-accessories").sort(),
-        [...caps, ...crew].sort(),
+        [...caps, ...crew, ...shirts].sort(),
       );
       for (const path of ["/accessories", "/accessories/caps"])
         assert.deepEqual(ids(path).slice(0, 2).sort(), caps);
-      assert.deepEqual(ids("/apparel").slice(0, 4).sort(), crew);
+      assert.deepEqual(
+        ids("/apparel")
+          .slice(0, 4 + shirts.length)
+          .sort(),
+        [...crew, ...shirts].sort(),
+      );
       assert(!listings["/drivers/"]);
       assert(!listings["/teams/"]);
       for (const route of Object.values(listings)) {
@@ -167,13 +424,16 @@ test("Turn 27 isolated SQLite integration", async (t) => {
     assert.equal(search("pit crew apparel", { category: "vest" }).length, 2);
     assert.equal(search("pit crew apparel", { category: "crew" }).length, 2);
     assert.equal(search("turn 27 originals").length, 42);
+    assert.equal(search("jacketgrid originals").length, 42);
+    assert.equal(search("jacket grid originals").length, 42);
+    assert.deepEqual(search("JacketGrid BMW"), search("BMW"));
   });
   await t.test(
     "accessory sizes, price schedules and unsupported embroidery",
     () => {
       const sizes = ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"];
-      for (const p of c.products.filter(isRacingAccessory)) {
-        assert(p.demo && !p.personalizable, p.id);
+      for (const p of baseline.filter(isRacingAccessory)) {
+        assert(p.unverified && !p.personalizable, p.id);
         assert.deepEqual(position(p, c.rules), []);
         assert.equal(p.chart.length, 0);
         assert(
@@ -233,8 +493,8 @@ test("Turn 27 isolated SQLite integration", async (t) => {
         c.products.filter((p) => p.theme === "A").map((p) => p.id),
       );
     assert.equal(
-      match(c.products, c, new URLSearchParams({ q: "red leather XXL" }))
-        .rows[0].v.priceCents,
+      match(baseline, c, new URLSearchParams({ q: "red leather XXL" })).rows[0]
+        .v.priceCents,
       17900,
     );
     for (const [color, size] of [
@@ -261,16 +521,20 @@ test("Turn 27 isolated SQLite integration", async (t) => {
   await t.test(
     "race car taxonomy, price schedules and design validation",
     () => {
-      const motor = routes(c)["/motorsport/car-jackets"].products;
+      const motor = routes(c)["/motorsport/car-jackets"].products.filter(
+        (p) => !p.drop,
+      );
       assert.equal(motor.length, 13);
       assert.equal(motor.flatMap((x) => x.colors).length, 15);
       assert(
         motor.every(
-          (p) => p.demo && p.personalizable && p.category === "bomber",
+          (p) => p.unverified && p.personalizable && p.category === "bomber",
         ),
       );
       assert.equal(
-        routes(c)["/motorsport/car-jackets/ferrari"].products.length,
+        routes(c)["/motorsport/car-jackets/ferrari"].products.filter(
+          (p) => !p.drop,
+        ).length,
         2,
       );
       for (const q of [
@@ -557,10 +821,43 @@ test("Turn 27 isolated SQLite integration", async (t) => {
       standard: 845,
     });
     assert.equal(old.standard, 845);
-    assert.equal(old.legal, "Turn 27 Motorsport Apparel LLC");
-    assert.equal(old.contact, "support@turn27.example");
+    assert.equal(old.legal, "Business name pending");
+    assert.equal(old.contact, "support@jacketgrid.example");
     assert(hasSampleDetails(old));
     assert.equal(businessSchema(c), null);
+    const local = storeSettings({
+      ...old,
+      domain: "http://127.0.0.1:4534",
+      phone: "+1 (704) 555-0127",
+      address:
+        "27 Example Speedway, Suite 27, Charlotte, NC 28202, United States",
+    });
+    assert.equal(local.phone, "+1 (704) 555-0148");
+    assert.match(local.address, /^100 Example Avenue/);
+    const draft = { ...local, contact: "private@business.test" };
+    assert.equal(publicSettings(draft).contact, "");
+    assert.equal(
+      contactProfile(draft, "localhost:4534")?.contact,
+      "support@jacketgrid.example",
+    );
+    assert.equal(
+      contactProfile(publicSettings(draft), "127.0.0.1:4534")?.sample,
+      true,
+    );
+    assert.equal(contactProfile(draft, "127.0.0.1.example.com"), null);
+    assert.equal(contactProfile(draft, "store.example"), null);
+    assert.equal(
+      contactProfile(
+        { ...draft, domain: "https://store.example" },
+        "localhost",
+      ),
+      null,
+    );
+    assert.equal(contactProfile(draft, null), null);
+    assert.equal(
+      contactProfile({ ...local, profileConfirmed: true }, "store.example"),
+      null,
+    );
     for (const x of [
       "shipping",
       "returns",
@@ -581,17 +878,29 @@ test("Turn 27 isolated SQLite integration", async (t) => {
   });
   await t.test("structured data and export gates", () => {
     assert.equal(
-      schema(c, { ...seven, demo: false }).hasVariant.find(
+      schema(c, { ...seven, unverified: false }).hasVariant.find(
         (x) => x.sku === i7.sku,
       )?.offers?.price,
       "129.00",
     );
     assert(schema(c, seven).hasVariant.every((x) => !x.offers));
-    assert.equal(Object.keys(feed(c, true).exclusions).length, 598);
+    const blocked = feed(
+      c,
+      true,
+      arrivals.map((p) => p.id),
+    );
+    assert.equal(Object.keys(blocked.exclusions).length, vs.length);
+    assert(!blocked.xml.includes("<item>"));
+    for (const p of arrivals)
+      for (const v of p.variants)
+        assert(
+          blocked.exclusions[v.sku].includes("Catalog verification pending"),
+          v.sku,
+        );
     const fixture = structuredClone(c);
     fixture.products = [structuredClone(seven)];
     const p = fixture.products[0];
-    p.demo = false;
+    p.unverified = false;
     fixture.settings.domain = "https://store.example";
     for (const col of p.colors) p.media[col][0].src = "/media/sample.webp";
     assert.equal(feed(fixture, true, [p.id]).xml.split("<item>").length, 1);
@@ -603,12 +912,96 @@ test("Turn 27 isolated SQLite integration", async (t) => {
       phone: "1234567890",
       contact: "fixture@local.test-store.com",
     });
+    assert.equal(
+      contactProfile(fixture.settings, "store.example")?.sample,
+      false,
+    );
+    assert.equal(
+      contactProfile(fixture.settings, "store.example")?.contact,
+      fixture.settings.contact,
+    );
+    const prior = process.env.ALLOW_INDEXING;
+    try {
+      process.env.ALLOW_INDEXING = "true";
+      const merchant = businessSchema(fixture);
+      assert(merchant);
+      assert.equal(
+        merchant.hasMerchantReturnPolicy.merchantReturnDays,
+        fixture.settings.returnDays,
+      );
+      assert.equal(
+        merchant.hasMerchantReturnPolicy.merchantReturnLink,
+        "https://store.example/returns",
+      );
+      assert.equal(
+        merchant.hasMerchantReturnPolicy.itemDefectReturnFees,
+        "https://schema.org/FreeReturn",
+      );
+      assert.equal(
+        merchant.hasMerchantReturnPolicy.customerRemorseReturnFees,
+        "https://schema.org/ReturnFeesCustomerResponsibility",
+      );
+      assert.equal(businessSchema(c), null);
+    } finally {
+      if (prior === undefined) delete process.env.ALLOW_INDEXING;
+      else process.env.ALLOW_INDEXING = prior;
+    }
     const xml = feed(fixture, true, [p.id]).xml;
     assert.equal(xml.split("<item>").length, 15);
     assert(xml.includes("<g:sale_price>129.00 USD</g:sale_price>"));
     assert(xml.includes("variant=T27-007-BLACK-M"));
     assert(xml.includes("item_group_id"));
   });
+  await t.test(
+    "Re-seeding preserves archived imports, merchant changes and source attribution",
+    () => {
+      const initial = arrivals.find((p) => p.drop!.refs.length === 2)!;
+      const record = () =>
+        catalog(true).products.find((p) => p.id === initial.id)!;
+      const source = () =>
+        get<{ source: string }>(
+          "SELECT source FROM products WHERE id = ?",
+          initial.id,
+        )!.source;
+      const credit = source();
+      assert(credit.length > 0);
+      const edited = structuredClone(initial);
+      edited.status = "archived";
+      edited.meta = "Title and details reviewed by the merchant";
+      edited.variants[0].priceCents += 125;
+      const save = (value: typeof initial, source?: string) =>
+        tx(() =>
+          manage("admin", {
+            id: initial.id,
+            kind: "product",
+            value,
+            source,
+            revision: JSON.stringify(initial),
+            reason: "Review supplier listing",
+          }),
+        );
+      edited.variants[0].stock = 0;
+      assert.throws(
+        () => save({ ...edited, unverified: false }, credit),
+        /authorization/i,
+      );
+      save(edited);
+      seed();
+      const persisted = record();
+      assert.equal(persisted.status, "archived");
+      assert.equal(persisted.variants[0].stock, 0);
+      assert.equal(persisted.meta, edited.meta);
+      assert.equal(
+        persisted.variants[0].priceCents,
+        edited.variants[0].priceCents,
+      );
+      assert.deepEqual(persisted.drop, initial.drop);
+      assert.deepEqual(persisted.media, initial.media);
+      assert.equal(source(), credit);
+      assert(!catalog().products.some((p) => p.id === initial.id));
+      assert.equal(catalog(true).products.length, c.products.length);
+    },
+  );
   await t.test(
     "admin price and inventory updates visible, archive respected",
     () => {
@@ -638,5 +1031,39 @@ test("Turn 27 isolated SQLite integration", async (t) => {
       put("config", "checked", true);
     },
   );
+  await t.test("Legacy inventory upgrade is selective and runs once", () => {
+    const [fresh, edited, adjusted, mixed, archived, authorized] =
+      arrivals.slice(-6);
+    db.prepare(
+      "DELETE FROM documents WHERE kind = 'migrations' AND id = ?",
+    ).run("racing-arrivals-checkout-v1");
+    for (const p of [fresh, edited, adjusted, mixed, archived, authorized]) {
+      db.prepare("UPDATE variants SET stock=0 WHERE product=?").run(p.id);
+      db.prepare(
+        "UPDATE products SET data=json_remove(json_set(data,'$.demo',json(?)),'$.unverified') WHERE id=?",
+      ).run(p === authorized ? "false" : "true", p.id);
+    }
+    db.prepare("UPDATE products SET status='archived' WHERE id=?").run(
+      archived.id,
+    );
+    db.prepare("UPDATE variants SET stock=9 WHERE sku=?").run(
+      mixed.variants[1].sku,
+    );
+    db.prepare(
+      "INSERT INTO ledger (type,actor,ref) VALUES ('admin','editor',?), ('stock','order',?)",
+    ).run(edited.id, adjusted.variants[0].sku);
+    const check = (id: string) =>
+      catalog(true).products.find((p) => p.id === id)!;
+    seed();
+    assert.equal(check(fresh.id).unverified, true);
+    assert(check(fresh.id).variants.every((v) => v.stock === 5));
+    assert.equal(check(authorized.id).unverified, false);
+    for (const p of [edited, adjusted, mixed, archived, authorized])
+      assert.equal(check(p.id).variants[0].stock, 0);
+    assert.equal(check(mixed.id).variants[1].stock, 9);
+    db.prepare("UPDATE variants SET stock = 0 WHERE product = ?").run(fresh.id);
+    seed();
+    assert(check(fresh.id).variants.every((v) => v.stock === 0));
+  });
   db.close();
 });

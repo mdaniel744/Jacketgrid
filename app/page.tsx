@@ -4,16 +4,27 @@ import { absolute, indexable, businessSchema } from "../lib/seo";
 export function generateMetadata() {
   const c = catalog(),
     s = c.settings;
+  const title = s.brand + " | Racing, Varsity & Bomber Jackets";
+  const description =
+    "Shop embroidered racing jackets by team or car make, browse varsity jackets and bombers, and add custom lettering to selected styles at " +
+    s.brand +
+    ".";
+  const images = [{ url: absolute(c, s.heroImage), alt: s.hero }];
   return {
-    title: s.brand + " | Car Racing Jackets & Embroidered Caps",
-    description:
-      "Shop embroidered racing jackets by car make, from Ferrari and BMW to Subaru and Chevrolet. Find racing caps, pit crew shirts and custom lettering.",
+    title,
+    description,
+    applicationName: s.brand,
     alternates: { canonical: s.domain },
     robots: { index: indexable(c), follow: indexable(c) },
     openGraph: {
-      title: s.brand + " Racing Jackets",
-      images: [absolute(c, s.heroImage)],
+      title,
+      description,
+      siteName: s.brand,
+      type: "website",
+      url: s.domain,
+      images,
     },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 export default function Page() {

@@ -1,4 +1,5 @@
 "use client";
+import { identity } from "../lib/identity";
 import "./navigation.css";
 import "./bag.css";
 import { LetterPhoto, placementName, stitchView } from "./stitch";
@@ -26,6 +27,10 @@ import React, {
 } from "react";
 import {
   Search,
+  Clock3,
+  Mail,
+  MapPin,
+  Phone,
   Menu,
   Truck,
   Heart,
@@ -55,13 +60,15 @@ import {
   type Variant,
   link,
   colors,
+  swatch,
   categoryUrl,
   dep,
   money,
 } from "../lib/model";
-import { confirmed } from "../lib/policies";
+import { confirmed, type ContactProfile } from "../lib/policies";
 import { match, routes } from "../lib/shop";
 type Info = {
+  contact: ContactProfile;
   c: Catalog;
   s: Shopper;
   update: (b: object) => Promise<boolean>;
@@ -92,8 +99,15 @@ export async function api<T = Shopper>(body: object): Promise<T> {
 export const track = (type: string) =>
   void api({ action: "event", type }).catch(() => {});
 export function Brand() {
-  const { c } = useShop(),
-    [a, ...b] = c.settings.logo.split(" ");
+  const { c } = useShop();
+  const { logo, brand } = c.settings;
+  if (logo === identity.logo && brand === identity.brand)
+    return (
+      <a className="logo jacketMark" href="/" aria-label={brand}>
+        <img src="/jacketgrid.svg" alt={brand} width={275} height={40} />
+      </a>
+    );
+  const [a, ...b] = logo.split(" ");
   return (
     <a className="logo" href="/" aria-label={c.settings.brand}>
       <span>{a}</span>
@@ -187,9 +201,13 @@ function shopNavigation(c: Catalog) {
           ? originalsPath + "?category=" + encodeURIComponent(x.key)
           : categoryUrl(x),
       ]);
+  const newStyles = available([
+    ["New racing arrivals", "/collections/racing-arrivals"],
+    ["Leather-look jackets", "/collections/leather-look"],
+  ]);
   const carGroups = [
     { title: "Shop by make", links: makes },
-    { title: "Racing styles", links: series },
+    { title: "Racing styles", links: [...newStyles, ...series] },
   ];
   const carPicks = [
     jackets[0],
@@ -197,6 +215,7 @@ function shopNavigation(c: Catalog) {
   ].filter(Boolean);
   const accessories = available([
     ["Racing caps", racingCapsPath],
+    ["Team polos & tees", "/collections/team-shirts"],
     ["Pit crew gear", pitCrewPath],
     ["All racing gear", racingAccessoriesPath],
   ]);
@@ -216,6 +235,32 @@ function shopNavigation(c: Catalog) {
       ].includes(url),
   );
   const menus: Record<string, ShopMenu> = {
+    shirts: {
+      label: "Team shirts",
+      url: "/collections/team-shirts",
+      groups: [
+        {
+          title: "Racing apparel",
+          links: available([
+            ["Racing polos", "/apparel/racing-polos"],
+            ["Team T-shirts", "/apparel/team-t-shirts"],
+            ["Pit crew apparel", pitCrewPath],
+            ["Racing caps", racingCapsPath],
+          ]),
+        },
+        {
+          title: "Explore",
+          links: [
+            ...newStyles,
+            ...available([
+              ["All apparel", "/apparel"],
+              ["All racing gear", racingAccessoriesPath],
+            ]),
+          ],
+        },
+      ],
+      picks: r["/collections/team-shirts"]?.products.slice(0, 2),
+    },
     jackets: {
       label: "Racing jackets",
       url: r[motorPath] ? motorPath : "/jackets",
@@ -234,7 +279,7 @@ function shopNavigation(c: Catalog) {
       picks: picks.length ? picks : r["/accessories"]?.products.slice(0, 2),
     },
     originals: {
-      label: "Turn 27 Originals",
+      label: "Originals",
       url: originalsPath,
       groups: [
         { title: "Jackets", links: categories("jackets", true) },
@@ -278,10 +323,14 @@ function shopNavigation(c: Catalog) {
     "jackets,apparel,accessories,motorsport,personalize,sale"
       ? ["jackets", "accessories", "originals", "personalize", "sale"]
       : c.settings.nav;
-  const items = Array.from(new Set(order)).filter(
+  const displayOrder =
+    order.join(",") === "jackets,accessories,originals,personalize,sale"
+      ? ["jackets", "shirts", "accessories", "originals", "personalize", "sale"]
+      : order;
+  const items = Array.from(new Set(displayOrder)).filter(
     (k) => menus[k] && (k === "motorsport" || r[menus[k].url]),
   );
-  return { menus, items, allCollections };
+  return { menus, items, allCollections: [...newStyles, ...allCollections] };
 }
 
 function MenuGroups({ menu }: { menu: ShopMenu }) {
@@ -604,7 +653,8 @@ function SearchDialog() {
           <div>
             {p.name}
             <small>
-              {v.color} {size} · {money(v.priceCents, c.settings)}
+              {v.color === "As shown" ? "" : v.color} {size} ·{" "}
+              {money(v.priceCents, c.settings)}
             </small>
           </div>
           <ArrowUpRight size={17} />
@@ -625,8 +675,10 @@ function SearchDialog() {
 export function Frame({
   c,
   initial,
+  contact,
   children,
 }: {
+  contact: ContactProfile;
   c: Catalog;
   initial: Shopper;
   children: React.ReactNode;
@@ -643,6 +695,21 @@ export function Frame({
     setPanel(name);
   }
   useEffect(() => {
+    function photoFallback(node: EventTarget | null) {
+      if (
+        !(node instanceof HTMLImageElement) ||
+        !node.getAttribute("src")?.startsWith("/catalog-images/")
+      )
+        return;
+      node.src = "/catalog-photo-pending.svg";
+    }
+    const failedPhoto = (event: Event) => photoFallback(event.target);
+    document.addEventListener("error", failedPhoto, true);
+    document
+      .querySelectorAll<HTMLImageElement>('img[src^="/catalog-images/"]')
+      .forEach((img) => {
+        if (img.complete && !img.naturalWidth) photoFallback(img);
+      });
     const loading = (e: MouseEvent) => {
       if (
         !e.defaultPrevented &&
@@ -663,6 +730,7 @@ export function Frame({
     };
     window.addEventListener("pageshow", reload);
     return () => {
+      document.removeEventListener("error", failedPhoto, true);
       document.removeEventListener("click", loading);
       window.removeEventListener("pageshow", reload);
     };
@@ -701,6 +769,7 @@ export function Frame({
   return (
     <Context.Provider
       value={{
+        contact,
         c,
         s,
         update,
@@ -769,7 +838,7 @@ export function Swatches({
           aria-pressed={color === x}
           onClick={() => pick(x)}
         >
-          <span style={{ background: colors[x] || x }} />
+          <span style={{ background: swatch(x) }} />
         </button>
       ))}
     </div>
@@ -788,10 +857,12 @@ export function Card({
   p,
   v,
   size,
+  swipePhoto = true,
 }: {
   p: Product;
   v?: Variant;
   size?: string;
+  swipePhoto?: boolean;
 }) {
   const { c, open, update, busy } = useShop(),
     [color, pick] = useState(v?.color || p.colors[0]),
@@ -818,6 +889,7 @@ export function Card({
         onTouchStart={(e) => (start.current = e.touches[0].clientX)}
         onTouchEnd={(e) => {
           if (
+            swipePhoto &&
             shots[1] &&
             Math.abs(e.changedTouches[0].clientX - start.current) > 45
           )
@@ -888,7 +960,7 @@ export function Card({
           {sourced && variablePrice && !size ? "From " : ""}
           <Price v={chosen} />
         </span>
-        <Swatches p={p} color={color} pick={pick} />
+        {color !== "As shown" && <Swatches p={p} color={color} pick={pick} />}
       </div>
       <small>
         {chosen.stock
@@ -1322,6 +1394,9 @@ export function Bag({
             <a className="under" href="/shipping">
               US shipping rates
             </a>
+            <a className="under" href="/returns">
+              Returns & refunds
+            </a>
           </>
         )}
       </div>
@@ -1657,6 +1732,68 @@ export function Title({
     </div>
   );
 }
+export function BusinessContact({
+  placement = "page",
+}: {
+  placement?: "page" | "footer" | "checkout" | "policy";
+}) {
+  const { contact: details } = useShop();
+  if (!details) return null;
+  const { sample, legal, address, contact, phone, supportHours } = details;
+  return (
+    <section
+      className={"businessBlock business-" + placement}
+      aria-label="Business contact details"
+    >
+      {placement === "page" && <h2>Business details</h2>}
+      {sample && (
+        <div className="previewTag">Sample details · Local preview only</div>
+      )}
+      <address>
+        <div>
+          <MapPin aria-hidden="true" />
+          <span>
+            <strong>{legal}</strong>
+            {address}
+          </span>
+        </div>
+        <div>
+          <Mail aria-hidden="true" />
+          {sample ? (
+            <span>{contact}</span>
+          ) : (
+            <a className="under" href={"mailto:" + contact}>
+              {contact}
+            </a>
+          )}
+        </div>
+        <div>
+          <Phone aria-hidden="true" />
+          {sample ? (
+            <span>{phone}</span>
+          ) : (
+            <a className="under" href={"tel:" + phone.replace(/[^+0-9]/g, "")}>
+              {phone}
+            </a>
+          )}
+        </div>
+        <div>
+          <Clock3 aria-hidden="true" />
+          <span>{supportHours}</span>
+        </div>
+      </address>
+      {sample && placement !== "footer" && (
+        <small className="previewHint">
+          Use the{" "}
+          <a className="under" href="/contact#message">
+            contact form
+          </a>{" "}
+          for help. These sample contacts are inactive.
+        </small>
+      )}
+    </section>
+  );
+}
 function Footer() {
   const { c } = useShop(),
     s = c.settings;
@@ -1695,22 +1832,19 @@ function Footer() {
           <div className="footGrid">
             <div>
               <Brand />
-              <p>Racing jackets, caps and custom embroidery.</p>
-              {confirmed(s) && (
-                <>
-                  <a href={"mailto:" + s.contact}>{s.contact}</a>
-                  <a href={"tel:" + s.phone.replace(/[^+0-9]/g, "")}>
-                    {s.phone}
-                  </a>
-                  <p>{s.address}</p>
-                </>
-              )}
+              <p>
+                Racing, varsity and bomber jackets. Custom embroidery on
+                selected styles.
+              </p>
+              <BusinessContact placement="footer" />
             </div>
             {Object.entries({
               Shop: {
                 "Racing jackets": motorPath,
+                "New racing arrivals": "/collections/racing-arrivals",
+                "Racing team shirts": "/collections/team-shirts",
                 "Hats & accessories": "/accessories",
-                "Turn 27 Originals": originalsPath,
+                [s.brand + " Originals"]: originalsPath,
                 Embroidery: "/personalize",
                 "All jackets": "/jackets",
                 "Shop all": "/shop",

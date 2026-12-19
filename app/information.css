@@ -109,10 +109,97 @@
 }
 .businessBlock address svg {
   margin-top: 1px;
+  flex: none;
 }
 .businessBlock strong {
   display: block;
   margin: 1px 0 4px;
+}
+.previewTag {
+  display: inline-block;
+  background: #fcf1d8;
+  color: #714607;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 5px 9px;
+  border-radius: 4px;
+}
+.previewHint {
+  display: block;
+  line-height: 1.55;
+  color: #5a5954;
+  margin-top: 16px;
+  font-size: 13px;
+}
+.business-page .previewTag {
+  margin-top: 12px;
+}
+.business-footer {
+  margin: 20px 0 0;
+  max-width: 360px;
+}
+.business-footer .previewTag {
+  color: #ffe1a5;
+  background: #3b3120;
+}
+.business-footer address,
+.footGrid .business-footer a:not(.logo) {
+  color: #d7d6d3;
+  padding: 0;
+  font-size: 14px;
+}
+.business-footer address,
+.business-checkout address {
+  margin: 0;
+}
+.business-footer address > div,
+.business-checkout address > div {
+  gap: 10px;
+  margin-top: 12px;
+}
+.business-footer svg,
+.business-checkout svg {
+  width: 16px;
+  height: 16px;
+}
+.business-policy {
+  margin-top: 24px;
+}
+.business-policy address {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 22px;
+}
+.checkoutReturns {
+  margin: 15px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.checkoutSupport {
+  margin-top: 18px;
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+}
+.checkoutSupport summary {
+  font-weight: 600;
+  cursor: pointer;
+  padding: 14px 0;
+}
+.business-checkout address {
+  font-size: 14px;
+}
+.business-checkout {
+  margin: 0;
+}
+.contactForm {
+  scroll-margin-top: 132px;
+}
+@media (max-width: 650px) {
+  .business-policy address {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .storyTop {
   align-items: center;

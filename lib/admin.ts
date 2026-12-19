@@ -1,3 +1,4 @@
+import { validCatalogPhoto } from "./catalogPhotos";
 import { hasSampleDetails } from "./policies";
 import fs from "node:fs";
 import { directory } from "./db";
@@ -50,7 +51,10 @@ const productTags = z
     "Each tag must be unique.",
   );
 const photo = z.object({
-  src: verifiedImage,
+  src: z.union([
+    verifiedImage,
+    z.string().refine(validCatalogPhoto, "Unrecognized catalog photo"),
+  ]),
   alt: plain(250),
   view: plain(40).optional(),
   title: plain(250).optional(),
@@ -93,9 +97,9 @@ const design = z.object({
   collections: arr,
   colors: arr.min(1),
   variants: z.array(variant).min(1).max(300),
-  media: z.record(text, z.array(photo).min(1).max(10)),
+  media: z.record(text, z.array(photo).min(1).max(12)),
   chart: z.array(z.array(z.number().positive()).length(5)).max(24),
-  demo: z.boolean(),
+  unverified: z.boolean(),
   status: z.enum(["draft", "published", "archived"]),
 });
 const schemas = {
@@ -182,11 +186,26 @@ export function manage(actor: string, input: Record<string, unknown>) {
         .max(800)
         .parse(input.source ?? ""),
       reason = text.parse(input.reason);
+    // Preserve the source mapping and garment chart when saving product or
+    // stock edits. Only the seed can attach a new source record.
+    if (old?.drop) {
+      p.drop = old.drop;
+      if (p.theme !== old.theme)
+        throw Error("Keep the original sourcing reference.");
+      if (
+        !p.unverified &&
+        (!source.trim() || source.trim().startsWith("Research "))
+      )
+        throw Error(
+          "Replace the research note with a verified authorization reference.",
+        );
+    }
     if (
+      !old?.drop &&
       (/^T27-0[0-9]{2}$/.test(p.id) ||
         /^RC[JA]-/.test(p.id) ||
         /^RC[JA]-/.test(p.theme)) &&
-      !p.demo
+      !p.unverified
     )
       throw Error(
         "Seeded designs always remain samples. Create an authorized original instead.",
@@ -196,7 +215,7 @@ export function manage(actor: string, input: Record<string, unknown>) {
       p.id !== key ||
       !c.categories.some((x) => x.key === p.category) ||
       !c.themes.some((x) => x.key === p.theme) ||
-      (!p.demo && !source)
+      (!p.unverified && !source)
     )
       throw Error("Check slug, category, team and authorization reference.");
     if (c.products.some((x) => x.id !== p.id && x.slug === p.slug))

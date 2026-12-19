@@ -301,10 +301,13 @@ export function Admin({ data: d }: { data: Data }) {
           </p>
           {tab === "Settings" && (
             <p>
-              Enter the registered business name, monitored support contacts,
-              full business address and hours. Confirm only after verification.
-              Monetary settings use cents. Policy changes apply across the
-              store.
+              {c.settings.profileConfirmed
+                ? "Business details are visible to customers."
+                : "The local preview shows sample contact details. Public pages use the contact form until you confirm your details."}{" "}
+              Enter your business name, full address, monitored email, phone and
+              hours with time zone. Verify them before checking the confirmation
+              box. The same details appear across the store. Set prices in
+              cents.
             </p>
           )}
           {cfg[tab].map((k) => {
@@ -964,7 +967,7 @@ function Editor({ d, save, stock }: { d: Data; save: Save; stock: boolean }) {
       tags: blank ? [] : prod.tags,
       focusKeyphrase: blank ? "" : prod.focusKeyphrase,
       slug: "draft-" + slug(id),
-      demo: true,
+      unverified: true,
       status: "draft",
       variants: prod.variants.map((v) => ({
         ...v,
@@ -1064,8 +1067,8 @@ function Editor({ d, save, stock }: { d: Data; save: Save; stock: boolean }) {
             <label className="check">
               <input
                 type="checkbox"
-                checked={prod.demo}
-                onChange={(e) => patch({ demo: e.target.checked })}
+                checked={prod.unverified}
+                onChange={(e) => patch({ unverified: e.target.checked })}
               />
               Unverified product · excluded from feeds
             </label>
@@ -1304,13 +1307,13 @@ function Editor({ d, save, stock }: { d: Data; save: Save; stock: boolean }) {
           <label>
             {uploading
               ? "Uploading image…"
-              : media.length === 10
-                ? "Maximum of 10 images per color"
+              : media.length >= 12
+                ? "Maximum of 12 images per color"
                 : "Upload image"}
             <input
               type="file"
               accept="image/jpeg,image/png,image/webp"
-              disabled={uploading || media.length >= 10}
+              disabled={uploading || media.length >= 12}
               onChange={async (e) => {
                 if (!e.target.files?.length) return;
                 const f = new FormData();
@@ -1353,6 +1356,14 @@ function Editor({ d, save, stock }: { d: Data; save: Save; stock: boolean }) {
             />
           </label>
         </>
+      )}
+      {prod.drop && prod.unverified && (
+        <p role="note">
+          Imported from {prod.drop.seller} · {prod.drop.refs.join(" / ")}. The
+          quantities below control checkout. Set a size to zero to stop sales of
+          that option. Confirm inventory, prices and authorization before
+          clearing the unverified checkbox for product feeds.
+        </p>
       )}
       <h3>Variants</h3>
       <div className="scroller">

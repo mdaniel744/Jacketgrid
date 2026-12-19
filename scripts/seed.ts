@@ -1,5 +1,7 @@
 import { saveWithSeo } from "./productSeo";
-import { policyDefaults, storePolicies } from "../lib/policies";
+import { identity } from "../lib/identity";
+import { policyDefaults, storePolicies, storeSettings } from "../lib/policies";
+import { seedDrops } from "./drops";
 import { seedRacewear } from "./racewear";
 import { seedMotorsport } from "./motorsport";
 import { enrich } from "./editorial";
@@ -56,10 +58,9 @@ export function seed(source = "data/catalog.json") {
       "config",
       "store",
       {
-        brand: "Turn 27",
-        logo: "TURN 27",
+        ...identity,
         ...policyDefaults,
-        domain: "http://127.0.0.1:4532",
+        domain: "http://127.0.0.1:4534",
         locale: "en-US",
         currency: "USD",
         zone: "America/New_York",
@@ -130,7 +131,7 @@ export function seed(source = "data/catalog.json") {
           settings.domain,
         )
       ) {
-        settings.domain = "http://127.0.0.1:4532";
+        settings.domain = "http://127.0.0.1:4534";
         put("config", "store", settings);
       }
       put("config", "policies", storePolicies(doc("config", "policies", {})));
@@ -226,7 +227,7 @@ export function seed(source = "data/catalog.json") {
         "."
       ).slice(0, 158);
       p.status = "published";
-      p.demo = true;
+      p.unverified = true;
       p.media = {};
       for (const color of p.colors) {
         p.media[color] = ["Front", "Back", "Detail"].map((a, i) => ({
@@ -259,6 +260,19 @@ export function seed(source = "data/catalog.json") {
     }
     seedMotorsport(seoInstalled);
     seedRacewear(seoInstalled);
+    seedDrops();
+    if (!doc("migrations", "jacketgrid-v1", false)) {
+      put("config", "store", storeSettings(doc("config", "store", {})));
+      put("config", "policies", storePolicies(doc("config", "policies", {})));
+      put("migrations", "jacketgrid-v1", true, true);
+    }
+    const store = doc("config", "store", { domain: "" });
+    if (
+      ["http://127.0.0.1:4532", "http://127.0.0.1:4533"].includes(store.domain)
+    ) {
+      store.domain = "http://127.0.0.1:4534";
+      put("config", "store", store);
+    }
     if (!seoInstalled) put("migrations", "catalog-seo-v1", true, true);
     put("migrations", "motorsport-v1", true, true);
   });

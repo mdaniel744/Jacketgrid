@@ -41,7 +41,10 @@ test("Catalog SEO, images and editorial safeguards", async (t) => {
         assert.equal(new Set(values).size, ps.length, field);
       }
       for (const p of ps) {
-        assert(p.seo.length <= 55 && !p.seo.endsWith(" | Turn 27"), p.id);
+        assert(
+          p.seo.length <= 55 && !p.seo.endsWith(" | " + c.settings.brand),
+          p.id,
+        );
         assert(p.meta.length >= 120 && p.meta.length <= 160, p.id);
         assert.notEqual(p.intro, p.meta);
         assert(p.tags && p.tags.length >= 5);
@@ -75,8 +78,17 @@ test("Catalog SEO, images and editorial safeguards", async (t) => {
           }
         } else assert(!structured.offers);
       }
-      assert.equal(photos.length, 312);
-      assert.equal(new Set(photos.map((x) => x.src)).size, 212);
+      const baseline = photos.filter(
+        (x) => !x.src.startsWith("/catalog-images/"),
+      );
+      const sourced = photos.filter((x) =>
+        x.src.startsWith("/catalog-images/"),
+      );
+      assert.equal(baseline.length, 312);
+      assert.equal(new Set(baseline.map((x) => x.src)).size, 212);
+      // Two shirts show the same four photos for both color choices.
+      assert.equal(sourced.length, 496);
+      assert.equal(new Set(sourced.map((x) => x.src)).size, 496);
       for (const field of ["alt", "title", "description"] as const) {
         assert(
           photos.every((x) => x[field]?.trim()),
@@ -156,7 +168,7 @@ test("Catalog SEO, images and editorial safeguards", async (t) => {
       const fixture = structuredClone(c);
       fixture.products = [fixture.products[0]];
       const p = fixture.products[0];
-      p.demo = false;
+      p.unverified = false;
       Object.assign(fixture.settings, {
         domain: "https://store.example",
         profileConfirmed: true,

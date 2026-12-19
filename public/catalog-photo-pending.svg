@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" role="img" aria-label="Photo unavailable">
+  <rect width="500" height="500" fill="#f5f4f1"/>
+  <g transform="translate(250,215) skewX(-15)" fill="#252528"><path d="M-49-12h18v24h-18zm30 0h18v24h-18zm30 0h18v24H11z"/><path fill="#da3021" d="M41-12h9v24h-9z"/></g>
+  <text x="250" y="280" text-anchor="middle" fill="#62615f" font-family="Arial,sans-serif" font-size="22">Photo unavailable</text>
+</svg>
