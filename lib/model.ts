@@ -18,6 +18,7 @@ export type Theme = {
 };
 export type Variant = {
   sku: string;
+  ecomSlug?: string;
   color: string;
   size: string;
   stock: number;

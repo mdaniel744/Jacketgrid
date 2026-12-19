@@ -184,6 +184,16 @@ export default async function Page(props: Props) {
   if (parts.length === 1 && Object.hasOwn(aliases, key))
     permanentRedirect("/" + aliases[key] + (q.size ? "?" + q : ""));
   if (key === "products" && !p && parts.length === 2) {
+    // Dashboard links identify individual SKUs. Keep one canonical design URL.
+    for (const design of c.products) {
+      const v = design.variants.find((v) => v.ecomSlug === parts[1]);
+      if (v) {
+        q.set("variant", v.sku);
+        q.set("color", slug(v.color));
+        q.set("size", v.size);
+        permanentRedirect(link(design) + "?" + q);
+      }
+    }
     const id = doc("redirect", parts[1], ""),
       newProd = c.products.find((x) => x.id === id);
     if (newProd) permanentRedirect(link(newProd) + (q.size ? "?" + q : ""));

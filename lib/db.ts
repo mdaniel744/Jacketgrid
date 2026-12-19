@@ -141,11 +141,18 @@ export function save(p: Product, source?: string) {
   }
 }
 export function catalog(admin = false): Catalog {
+  const offers = admin
+    ? null
+    : doc<Record<string, string> | null>("ecom", "offers", null);
   const vs = all<Variant & { product: string }>(
     "select sku,product,color,size,stock,price priceCents,compare compareAtCents,starts,ends from variants",
   );
   const byDesign = new Map<string, typeof vs>();
   for (const variant of vs) {
+    if (offers) {
+      if (!Object.hasOwn(offers, variant.sku)) continue;
+      variant.ecomSlug = offers[variant.sku];
+    }
     const list = byDesign.get(variant.product);
     if (list) list.push(variant);
     else byDesign.set(variant.product, [variant]);
@@ -155,17 +162,23 @@ export function catalog(admin = false): Catalog {
     "select data from products" +
       (admin ? "" : " where status='published'") +
       " order by rowid",
-  ).map((r) => {
-    const p = readProduct(r.data);
-    p.variants = (byDesign.get(p.id) || []).map((v) =>
-      !admin &&
-      v.compareAtCents &&
-      ((v.starts && v.starts > today) || (v.ends && v.ends < today))
-        ? { ...v, priceCents: v.compareAtCents, compareAtCents: null }
-        : v,
-    );
-    return p;
-  });
+  )
+    .map((r) => {
+      const p = readProduct(r.data);
+      p.variants = (byDesign.get(p.id) || []).map((v) =>
+        !admin &&
+        v.compareAtCents &&
+        ((v.starts && v.starts > today) || (v.ends && v.ends < today))
+          ? { ...v, priceCents: v.compareAtCents, compareAtCents: null }
+          : v,
+      );
+      if (offers)
+        p.colors = p.colors.filter((color) =>
+          p.variants.some((variant) => variant.color === color),
+        );
+      return p;
+    })
+    .filter((p) => !offers || p.variants.length > 0);
   const settings = storeSettings(doc<Partial<Settings>>("config", "store", {}));
   return {
     products,
