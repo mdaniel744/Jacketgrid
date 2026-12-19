@@ -1,0 +1,31 @@
+[Unit]
+Description=JacketGrid storefront
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=jacketgrid
+StateDirectoryMode=0700
+CacheDirectory=jacketgrid
+WorkingDirectory=/opt/jacketgrid/current
+Environment=TURN_DATA=/var/lib/jacketgrid NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
+Environment=SECURE_COOKIES=true ALLOW_INDEXING=false ALLOW_FEED=false
+EnvironmentFile=-/etc/jacketgrid.env
+ExecStartPre=/usr/bin/node --import tsx deploy/store.ts
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 4535
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+CapabilityBoundingSet=
+LimitNOFILE=16384
+
+[Install]
+WantedBy=multi-user.target
