@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80">
+  <rect width="120" height="80" rx="4" fill="#fff"/>
+  <path fill="#008abf" d="M12 20h21v-6l11 9-11 9v-6H12zM44 35H23v-6l-11 9 11 9v-6h21z"/>
+  <g font-family="Arial, sans-serif" font-weight="bold" fill="#123367">
+    <text x="47" y="40" font-size="22" letter-spacing="-.3">BANK</text>
+    <text x="11" y="62" font-size="18" letter-spacing=".4">TRANSFER</text>
+  </g>
+</svg>

@@ -65,7 +65,7 @@ import {
   dep,
   money,
 } from "../lib/model";
-import { FooterPayments } from "./paymentOptions";
+import { PaymentLogos } from "./paymentOptions";
 import { match, routes } from "../lib/shop";
 type Info = {
   c: Catalog;
@@ -1856,12 +1856,11 @@ function Footer() {
               </div>
             ))}
           </div>
-          <FooterPayments />
           <div className="fine">
             <span>
               {s.legal || s.brand} · {s.currency} · US shipping
             </span>
-            <span>Checkout saves your preference. No payment is taken.</span>
+            <PaymentLogos />
           </div>
         </div>
       </footer>

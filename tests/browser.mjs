@@ -545,19 +545,40 @@ try {
         assert(await page.$(part + ' a[href="mailto:support@jacketgrid.com"]'));
         assert(await page.$(part + ' a[href="tel:+19793532919"]'));
       }
+      assert.doesNotMatch(
+        await text("footer"),
+        /Payment methods|How payment works|Checkout saves your preference/i,
+      );
+      const logos = await page.$$eval("footer .footerPayments img", (images) =>
+        images.map((img) => ({
+          name: img.alt,
+          loaded: img.complete && img.naturalWidth > 0,
+          width: img.clientWidth,
+          y: img.offsetTop,
+        })),
+      );
       assert.deepEqual(
-        await page.$$eval("footer .footerPayments li", (els) =>
-          els.map((el) => el.innerText.trim()),
-        ),
+        logos.map((logo) => logo.name),
         [
-          "Credit cards",
-          "Debit cards",
+          "Visa",
+          "Mastercard",
           "Apple Pay",
           "Google Pay",
           "Bank transfer",
-          "Crypto",
+          "Cryptocurrency",
         ],
       );
+      assert(
+        logos.every(
+          (logo) => logo.loaded && logo.width >= 40 && logo.y === logos[0].y,
+        ),
+      );
+      if (url === "/contact" && process.env.TEST_CAPTURES)
+        await (
+          await page.$("footer")
+        ).screenshot({
+          path: path.join(process.env.TEST_CAPTURES, "footer" + width + ".png"),
+        });
       if (url === "/returns") {
         assert.match(main, /Request a return or exchange/i);
         assert.match(main, /30 calendar days/);
@@ -756,6 +777,23 @@ try {
     await click(submit);
     const express = "input[name=delivery][value=express]";
     await page.waitForSelector(express, { visible: true });
+    assert.deepEqual(
+      await page.$$eval("input[name=paymentMethod]", (options) =>
+        options.map((input) =>
+          [...input.closest("label").querySelectorAll(".checkoutLogos img")]
+            .filter((image) => image.complete && image.naturalWidth > 0)
+            .map((image) => image.getAttribute("src").split("/").pop()),
+        ),
+      ),
+      [
+        ["visa.svg", "mastercard.svg"],
+        ["visa.svg", "mastercard.svg"],
+        ["apple-pay.svg"],
+        ["google-pay.svg"],
+        ["bank-transfer.svg"],
+        ["crypto.svg"],
+      ],
+    );
     assert.deepEqual(
       await page.$$eval("input[name=paymentMethod]", (options) =>
         options.map((o) => o.value).sort(),

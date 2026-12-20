@@ -2,7 +2,7 @@
 import { orderPrefix } from "../lib/identity";
 import { LetterPhoto } from "./stitch";
 import { topics } from "../lib/policies";
-import { methods } from "./paymentOptions";
+import { methods, PaymentLogos } from "./paymentOptions";
 import {
   ArrowRight,
   ArrowLeft,
@@ -512,7 +512,7 @@ export function Checkout({ a }: { a?: Address }) {
                 Choose how you’d like to pay. Payment collection is currently
                 unavailable. You can still reserve your items.
               </p>
-              {methods.map(({ key, icon: Icon, note }) => (
+              {methods.map(({ key, note }) => (
                 <label className="flowOption" key={key}>
                   <input
                     type="radio"
@@ -522,11 +522,11 @@ export function Checkout({ a }: { a?: Address }) {
                     checked={method === key}
                     onChange={() => choose(key)}
                   />
-                  <Icon size={21} />
                   <span>
                     {paymentLabels[key]}
                     {key === method && <small>{note}</small>}
                   </span>
+                  <PaymentLogos method={key} />
                 </label>
               ))}
             </fieldset>

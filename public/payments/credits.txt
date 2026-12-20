@@ -1,0 +1,14 @@
+Visa, Mastercard, Apple Pay and Google Pay
+Artwork from the Payrexx collection (CC0 1.0)
+https://github.com/payrexx/payment-logos/tree/main/assets/card-icons
+https://creativecommons.org/publicdomain/zero/1.0/
+Trademarks belong to their respective owners.
+
+Crypto by Datatrans
+https://github.com/datatrans/payment-logos/blob/master/assets/apm/crypto.svg
+Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+The artwork is unchanged. An attribution comment was added.
+
+Bank transfer
+Original artwork for JacketGrid.

@@ -148,6 +148,18 @@
 .flowOption b {
   margin-left: auto;
 }
+.checkoutLogos {
+  display: flex;
+  flex: none;
+  gap: 5px;
+  margin-left: auto;
+}
+.checkoutLogos img {
+  width: clamp(39px, 10vw, 48px);
+  height: auto;
+  border-radius: 3px;
+  outline: 1px solid #e5e4df;
+}
 .flowOption small {
   font-weight: 400;
   margin-top: 3px;

@@ -1,67 +1,57 @@
-import {
-  Coins,
-  CreditCard,
-  Landmark,
-  Smartphone,
-  Wallet,
-  WalletCards,
-} from "lucide-react";
-import {
-  paymentLabels,
-  paymentMethods,
-  type PaymentMethod,
-} from "../lib/model";
+import { paymentMethods, type PaymentMethod } from "../lib/model";
 
-const cardNote =
-  "Card processing is pending. No card details are needed today.";
+const logos = {
+  visa: "Visa",
+  mastercard: "Mastercard",
+  "apple-pay": "Apple Pay",
+  "google-pay": "Google Pay",
+  "bank-transfer": "Bank transfer",
+  crypto: "Cryptocurrency",
+} as const;
+type Logo = keyof typeof logos;
+
+const cards = {
+  marks: ["visa", "mastercard"],
+  note: "Card processing is pending. No card details are needed today.",
+} as const;
 const walletNote = "Your wallet will not be charged when you place your order.";
 
 const options = {
-  credit_card: { icon: CreditCard, note: cardNote, label: "Credit cards" },
-  debit_card: { icon: WalletCards, note: cardNote, label: "Debit cards" },
-  apple_pay: { icon: Smartphone, note: walletNote },
-  google_pay: { icon: Wallet, note: walletNote },
+  credit_card: cards,
+  debit_card: cards,
+  apple_pay: { marks: ["apple-pay"], note: walletNote },
+  google_pay: { marks: ["google-pay"], note: walletNote },
   bank_transfer: {
-    icon: Landmark,
+    marks: ["bank-transfer"],
     note: "Bank details are pending. Please wait for transfer instructions.",
   },
   crypto: {
-    icon: Coins,
+    marks: ["crypto"],
     note: "Wallet and network details are pending. Please wait before sending funds.",
-    label: "Crypto",
   },
-} satisfies Record<
-  PaymentMethod,
-  { icon: typeof CreditCard; note: string; label?: string }
->;
+} satisfies Record<PaymentMethod, { marks: readonly Logo[]; note: string }>;
 
-export const methods = paymentMethods.map((key) => {
-  const option = options[key];
-  return {
-    key,
-    icon: option.icon,
-    note: option.note,
-    label: "label" in option ? option.label : paymentLabels[key],
-  };
-});
+export const methods = paymentMethods.map((key) => ({ key, ...options[key] }));
+const footerMarks = [...new Set(methods.flatMap(({ marks }) => [...marks]))];
 
-export function FooterPayments() {
+export function PaymentLogos({ method }: { method?: PaymentMethod }) {
+  const marks = method ? options[method].marks : footerMarks;
   return (
-    <section className="footerPayments" aria-label="Payment methods">
-      <div>
-        <h3>Payment methods</h3>
-        <a className="under" href="/payments">
-          How payment works
-        </a>
-      </div>
-      <ul>
-        {methods.map(({ key, icon: Icon, label }) => (
-          <li key={key}>
-            <Icon size={18} aria-hidden="true" />
-            {label}
-          </li>
-        ))}
-      </ul>
-    </section>
+    <span
+      className={method ? "checkoutLogos" : "footerPayments"}
+      role={method ? undefined : "group"}
+      aria-label={method ? undefined : "Payment options"}
+      aria-hidden={method ? true : undefined}
+    >
+      {marks.map((mark) => (
+        <img
+          key={mark}
+          src={"/payments/" + mark + ".svg"}
+          width={60}
+          height={40}
+          alt={method ? "" : logos[mark]}
+        />
+      ))}
+    </span>
   );
 }

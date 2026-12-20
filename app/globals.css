@@ -837,80 +837,30 @@ footer {
 .fine {
   color: #bdbbb7;
 }
-.footerPayments,
 .fine {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px 24px;
-  flex-wrap: wrap;
+  gap: 16px;
   padding: 22px 0;
   border-top: 1px solid #ffffff30;
   font-size: 12px;
 }
-.footerPayments h3 {
-  font-size: 13px;
-  letter-spacing: 0.07em;
-  margin: 0 0 6px;
-}
-.footerPayments .under {
-  color: #d7d6d3;
-  font-size: 13px;
-  font-weight: 400;
-}
-.footerPayments .under:hover {
-  color: white;
-}
-.footerPayments ul {
-  display: grid;
-  grid-template-columns: repeat(6, auto);
-  gap: 8px;
-}
-.footerPayments li {
+.footerPayments {
   display: flex;
-  gap: 7px;
-  align-items: center;
-  justify-content: center;
-  min-height: 38px;
-  padding: 6px 12px;
+  gap: clamp(5px, 1.6vw, 9px);
+  max-width: 100%;
+}
+.footerPayments img {
+  width: 60px;
+  min-width: 0;
+  height: auto;
   border-radius: 4px;
-  background: var(--paper);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
 }
-@media (max-width: 1080px) {
-  .footerPayments {
-    gap: 18px;
-  }
-  .footerPayments > div {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    width: 100%;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .footerPayments h3 {
-    margin: 0;
-  }
-  .footerPayments ul {
-    width: 100%;
-  }
-}
-@media (max-width: 870px) {
-  .footerPayments ul {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@media (max-width: 540px) {
-  .footerPayments ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .footerPayments li {
-    padding-inline: 4px;
-    font-size: 12px;
+@media (max-width: 680px) {
+  .fine {
+    flex-direction: column-reverse;
+    text-align: center;
   }
 }
 dialog {
