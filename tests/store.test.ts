@@ -17,7 +17,7 @@ import { match, routes } from "../lib/shop";
 import {
   storeSettings,
   hasSampleDetails,
-  contactProfile,
+  storePolicies,
   publicSettings,
 } from "../lib/policies";
 import { schema, feed, businessSchema, publicPaths } from "../lib/seo";
@@ -663,6 +663,19 @@ test("JacketGrid isolated SQLite integration", async (t) => {
       assert(
         !checkoutSchema.safeParse({ ...input, paymentMethod: "wire" }).success,
       );
+      for (const paymentMethod of [
+        "credit_card",
+        "debit_card",
+        "apple_pay",
+        "google_pay",
+        "bank_transfer",
+        "crypto",
+      ]) {
+        assert.equal(
+          checkoutSchema.parse({ ...input, paymentMethod }).paymentMethod,
+          paymentMethod,
+        );
+      }
       assert(!checkoutSchema.safeParse({ ...input, card: "unwanted" }).success);
       assert(
         !checkoutSchema.safeParse({
@@ -822,7 +835,7 @@ test("JacketGrid isolated SQLite integration", async (t) => {
     });
     assert.equal(old.standard, 845);
     assert.equal(old.legal, "Business name pending");
-    assert.equal(old.contact, "support@jacketgrid.example");
+    assert.equal(old.contact, "support@jacketgrid.com");
     assert(hasSampleDetails(old));
     assert.equal(businessSchema(c), null);
     const local = storeSettings({
@@ -832,32 +845,43 @@ test("JacketGrid isolated SQLite integration", async (t) => {
       address:
         "27 Example Speedway, Suite 27, Charlotte, NC 28202, United States",
     });
-    assert.equal(local.phone, "+1 (704) 555-0148");
-    assert.match(local.address, /^100 Example Avenue/);
-    const draft = { ...local, contact: "private@business.test" };
-    assert.equal(publicSettings(draft).contact, "");
+    assert.equal(local.phone, "+1 (979) 353-2919");
     assert.equal(
-      contactProfile(draft, "localhost:4534")?.contact,
-      "support@jacketgrid.example",
+      local.address,
+      "69 N Main St, Sheridan, WY 82801, United States",
     );
-    assert.equal(
-      contactProfile(publicSettings(draft), "127.0.0.1:4534")?.sample,
-      true,
+    const live = storeSettings({
+      ...local,
+      domain: "https://jacketgrid.com",
+      contact: "support@jacketgrid.example",
+      phone: "+1 (704) 555-0148",
+      address:
+        "100 Example Avenue, Suite 200, Charlotte, NC 28202, United States",
+      supportHours: "Monday–Friday, 9 am–5 pm Eastern time",
+    });
+    assert.deepEqual(live, { ...local, domain: "https://jacketgrid.com" });
+    const draft = {
+      ...live,
+      legal: "Private draft",
+      contact: "private@business.test",
+      address: "New office",
+      phone: "1234567890",
+      supportHours: "Weekdays",
+    };
+    assert.deepEqual(publicSettings(draft), { ...live, legal: "" });
+    assert.equal(publicSettings({ ...draft, brand: "Other" }).contact, "");
+    assert.equal(publicSettings(live).profileConfirmed, false);
+    assert.equal(c.settings.contact, live.contact);
+    assert.equal(c.settings.address, live.address);
+    assert.equal(c.settings.phone, live.phone);
+    assert.equal(c.settings.supportHours, "");
+    const savedIntro =
+      "Choose bank transfer, credit card or cryptocurrency at checkout. Placing your order saves your payment preference and leaves the balance unpaid.";
+    assert.match(
+      storePolicies({ payments: savedIntro }).payments,
+      /debit card, Apple Pay, Google Pay/,
     );
-    assert.equal(contactProfile(draft, "127.0.0.1.example.com"), null);
-    assert.equal(contactProfile(draft, "store.example"), null);
-    assert.equal(
-      contactProfile(
-        { ...draft, domain: "https://store.example" },
-        "localhost",
-      ),
-      null,
-    );
-    assert.equal(contactProfile(draft, null), null);
-    assert.equal(
-      contactProfile({ ...local, profileConfirmed: true }, "store.example"),
-      null,
-    );
+    assert.equal(storePolicies({ payments: "Custom" }).payments, "Custom");
     for (const x of [
       "shipping",
       "returns",
@@ -912,14 +936,7 @@ test("JacketGrid isolated SQLite integration", async (t) => {
       phone: "1234567890",
       contact: "fixture@local.test-store.com",
     });
-    assert.equal(
-      contactProfile(fixture.settings, "store.example")?.sample,
-      false,
-    );
-    assert.equal(
-      contactProfile(fixture.settings, "store.example")?.contact,
-      fixture.settings.contact,
-    );
+    assert.deepEqual(publicSettings(fixture.settings), fixture.settings);
     const prior = process.env.ALLOW_INDEXING;
     try {
       process.env.ALLOW_INDEXING = "true";

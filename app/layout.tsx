@@ -9,8 +9,6 @@ import { catalog } from "../lib/db";
 import { session } from "../lib/auth";
 import { shopper } from "../lib/commerce";
 import { Frame } from "./client";
-import { headers } from "next/headers";
-import { contactProfile } from "../lib/policies";
 export const dynamic = "force-dynamic";
 export default async function Layout({
   children,
@@ -19,7 +17,6 @@ export default async function Layout({
 }) {
   const c = catalog(),
     s = await session();
-  const contact = contactProfile(c.settings, (await headers()).get("host"));
   return (
     <html
       lang="en"
@@ -33,7 +30,7 @@ export default async function Layout({
         />
       </head>
       <body>
-        <Frame c={c} initial={shopper(s, c)} contact={contact}>
+        <Frame c={c} initial={shopper(s, c)}>
           {children}
         </Frame>
       </body>

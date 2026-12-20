@@ -9,7 +9,7 @@ JacketGrid is a local US storefront for embroidered car racing jackets. Explore 
 | [Racing gear](http://127.0.0.1:4534/motorsport/racing-accessories) | 6 | 34 | Two adjustable caps, two racing vests and two pit crew shirts |
 | [JacketGrid Originals](http://127.0.0.1:4534/collections/jacketgrid-originals) | 42 | 444 | 18 jackets, 12 other garments and 12 accessories from six fictional teams |
 
-**Private store with persistent orders.** The store reserves items in SQLite, records an unpaid order, and provides a private order page. Payment preferences are bank transfer, credit card and cryptocurrency. No payment provider, bank account, receiving wallet, automated email or carrier integration has been connected. Opening the checkout and reviewing an order will not reserve anything. **Place order** commits the reservation.
+**Private store with persistent orders.** The store reserves items in SQLite, records an unpaid order, and provides a private order page. Customers can select a credit card, debit card, Apple Pay, Google Pay, bank transfer or cryptocurrency as their payment preference. No payment provider, bank account, receiving wallet, automated email or carrier integration has been connected. Opening the checkout and reviewing an order will not reserve anything. **Place order** commits the reservation.
 
 **Check inventory before launch.** Imported prices reflect supplier listings reviewed on 18 December 2026. Racing imports start with five local units per size and color for checkout testing. These quantities are independent of supplier inventory. The first upgrade from inquiry-only listings initializes untouched options once. Orders reserve stock and cancellations release it. Confirm supply, specifications, pricing, image rights and trademark permissions before public use.
 
@@ -107,7 +107,7 @@ GRID10 applies per line to regular merchandise when enabled. Free standard shipp
 
 ## Customer care and Merchant Center
 
-In **Admin → Settings**, replace the sample name, address, email, phone and hours with real business details, including country and time zone. Confirm the information after checking all fields. The preview shows a labeled, inactive sample contact card only when both the request host and the configured store domain are local. An unconfirmed public storefront offers the contact form and hides all saved business details. Inquiries go to the customer care inbox. Outbound mail and carrier labels are not connected.
+JacketGrid publishes its Sheridan address, support email and phone on the storefront. In **Admin → Settings**, enter the legal business name and support hours with time zone, check all fields and confirm the profile to publish any changes. Until then, the store shows the contact details in `lib/policies.ts` and keeps draft edits private. Contact form inquiries go to the customer care inbox. Outbound mail and carrier labels are not connected.
 
 Review the draft policies against your actual operations before publishing. The US defaults are $8 for standard shipping, free from $125 after discounts and before tax and custom lettering, and $19 for express. Handling takes two business days after confirmed payment. Transit takes 3–5 business days for standard and 1–2 for express. Custom lettering adds three business days per order.
 

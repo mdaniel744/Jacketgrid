@@ -261,10 +261,10 @@ export function seed(source = "data/catalog.json") {
     seedMotorsport(seoInstalled);
     seedRacewear(seoInstalled);
     seedDrops();
-    if (!doc("migrations", "jacketgrid-v1", false)) {
+    if (!doc("migrations", "jacketgrid-contact-v1", false)) {
       put("config", "store", storeSettings(doc("config", "store", {})));
       put("config", "policies", storePolicies(doc("config", "policies", {})));
-      put("migrations", "jacketgrid-v1", true, true);
+      put("migrations", "jacketgrid-contact-v1", true, true);
     }
     const store = doc("config", "store", { domain: "" });
     if (

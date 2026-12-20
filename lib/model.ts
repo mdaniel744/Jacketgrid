@@ -213,11 +213,15 @@ export type Address = {
   country: "US";
 };
 export const paymentLabels = {
-  bank_transfer: "Bank transfer",
   credit_card: "Credit card",
+  debit_card: "Debit card",
+  apple_pay: "Apple Pay",
+  google_pay: "Google Pay",
+  bank_transfer: "Bank transfer",
   crypto: "Cryptocurrency",
 } as const;
 export type PaymentMethod = keyof typeof paymentLabels;
+export const paymentMethods = Object.keys(paymentLabels) as PaymentMethod[];
 export type Snapshot = {
   paymentMethod?: PaymentMethod;
   phone?: string;

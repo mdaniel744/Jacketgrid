@@ -115,33 +115,9 @@
   display: block;
   margin: 1px 0 4px;
 }
-.previewTag {
-  display: inline-block;
-  background: #fcf1d8;
-  color: #714607;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.4;
-  padding: 5px 9px;
-  border-radius: 4px;
-}
-.previewHint {
-  display: block;
-  line-height: 1.55;
-  color: #5a5954;
-  margin-top: 16px;
-  font-size: 13px;
-}
-.business-page .previewTag {
-  margin-top: 12px;
-}
 .business-footer {
   margin: 20px 0 0;
   max-width: 360px;
-}
-.business-footer .previewTag {
-  color: #ffe1a5;
-  background: #3b3120;
 }
 .business-footer address,
 .footGrid .business-footer a:not(.logo) {

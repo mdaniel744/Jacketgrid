@@ -65,10 +65,9 @@ import {
   dep,
   money,
 } from "../lib/model";
-import { confirmed, type ContactProfile } from "../lib/policies";
+import { FooterPayments } from "./paymentOptions";
 import { match, routes } from "../lib/shop";
 type Info = {
-  contact: ContactProfile;
   c: Catalog;
   s: Shopper;
   update: (b: object) => Promise<boolean>;
@@ -675,10 +674,8 @@ function SearchDialog() {
 export function Frame({
   c,
   initial,
-  contact,
   children,
 }: {
-  contact: ContactProfile;
   c: Catalog;
   initial: Shopper;
   children: React.ReactNode;
@@ -769,7 +766,6 @@ export function Frame({
   return (
     <Context.Provider
       value={{
-        contact,
         c,
         s,
         update,
@@ -1737,60 +1733,42 @@ export function BusinessContact({
 }: {
   placement?: "page" | "footer" | "checkout" | "policy";
 }) {
-  const { contact: details } = useShop();
-  if (!details) return null;
-  const { sample, legal, address, contact, phone, supportHours } = details;
+  const { brand, legal, address, contact, phone, supportHours } =
+    useShop().c.settings;
+  if (!contact || !phone || !address) return null;
   return (
     <section
       className={"businessBlock business-" + placement}
       aria-label="Business contact details"
     >
       {placement === "page" && <h2>Business details</h2>}
-      {sample && (
-        <div className="previewTag">Sample details · Local preview only</div>
-      )}
       <address>
         <div>
           <MapPin aria-hidden="true" />
           <span>
-            <strong>{legal}</strong>
+            <strong>{legal || brand}</strong>
             {address}
           </span>
         </div>
         <div>
           <Mail aria-hidden="true" />
-          {sample ? (
-            <span>{contact}</span>
-          ) : (
-            <a className="under" href={"mailto:" + contact}>
-              {contact}
-            </a>
-          )}
+          <a className="under" href={"mailto:" + contact}>
+            {contact}
+          </a>
         </div>
         <div>
           <Phone aria-hidden="true" />
-          {sample ? (
-            <span>{phone}</span>
-          ) : (
-            <a className="under" href={"tel:" + phone.replace(/[^+0-9]/g, "")}>
-              {phone}
-            </a>
-          )}
+          <a className="under" href={"tel:" + phone.replace(/[^+0-9]/g, "")}>
+            {phone}
+          </a>
         </div>
-        <div>
-          <Clock3 aria-hidden="true" />
-          <span>{supportHours}</span>
-        </div>
+        {supportHours && (
+          <div>
+            <Clock3 aria-hidden="true" />
+            <span>{supportHours}</span>
+          </div>
+        )}
       </address>
-      {sample && placement !== "footer" && (
-        <small className="previewHint">
-          Use the{" "}
-          <a className="under" href="/contact#message">
-            contact form
-          </a>{" "}
-          for help. These sample contacts are inactive.
-        </small>
-      )}
     </section>
   );
 }
@@ -1878,8 +1856,12 @@ function Footer() {
               </div>
             ))}
           </div>
+          <FooterPayments />
           <div className="fine">
-            {confirmed(s) ? s.legal : s.brand} · {s.currency} · US shipping
+            <span>
+              {s.legal || s.brand} · {s.currency} · US shipping
+            </span>
+            <span>Checkout saves your preference. No payment is taken.</span>
           </div>
         </div>
       </footer>

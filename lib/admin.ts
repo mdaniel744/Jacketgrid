@@ -111,7 +111,7 @@ const schemas = {
       contact: z.email(),
       phone: text.regex(/^[+() .0-9-]{7,32}$/),
       address: text,
-      supportHours: text,
+      supportHours: text.or(z.literal("")),
       profileConfirmed: z.boolean(),
       refundDays: cash.positive().max(90),
       mailDays: cash.positive().max(180),

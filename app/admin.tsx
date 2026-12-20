@@ -303,7 +303,7 @@ export function Admin({ data: d }: { data: Data }) {
             <p>
               {c.settings.profileConfirmed
                 ? "Business details are visible to customers."
-                : "The local preview shows sample contact details. Public pages use the contact form until you confirm your details."}{" "}
+                : "JacketGrid displays its published contact details. Draft changes and support hours stay private until you confirm them."}{" "}
               Enter your business name, full address, monitored email, phone and
               hours with time zone. Verify them before checking the confirmation
               box. The same details appear across the store. Set prices in

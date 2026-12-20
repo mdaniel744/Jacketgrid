@@ -535,17 +535,28 @@ try {
       const main = await text("main");
       for (const part of ["main .businessBlock", "footer .businessBlock"]) {
         const details = await text(part);
-        assert.match(details, /Local preview only/i);
-        assert.match(details, /100 Example Avenue/);
-        assert.match(details, /support@jacketgrid\.example/);
-        assert.match(details, /555-0148/);
-        assert.match(details, /Eastern time/);
+        assert.match(details, /69 N Main St, Sheridan, WY 82801/);
+        assert.match(details, /support@jacketgrid\.com/);
+        assert.match(details, /\+1 \(979\) 353-2919/);
+        assert.doesNotMatch(
+          details,
+          /preview only|example|555-0148|Eastern time/i,
+        );
+        assert(await page.$(part + ' a[href="mailto:support@jacketgrid.com"]'));
+        assert(await page.$(part + ' a[href="tel:+19793532919"]'));
       }
-      assert.equal(
-        await page.$(
-          '.businessBlock a[href^="mailto:"], .businessBlock a[href^="tel:"]',
+      assert.deepEqual(
+        await page.$$eval("footer .footerPayments li", (els) =>
+          els.map((el) => el.innerText.trim()),
         ),
-        null,
+        [
+          "Credit cards",
+          "Debit cards",
+          "Apple Pay",
+          "Google Pay",
+          "Bank transfer",
+          "Crypto",
+        ],
       );
       if (url === "/returns") {
         assert.match(main, /Request a return or exchange/i);
@@ -560,6 +571,9 @@ try {
           /Awaiting payment/i,
           /bank transfer/i,
           /credit card/i,
+          /debit card/i,
+          /Apple Pay/,
+          /Google Pay/,
           /cryptocurrenc/i,
         ])
           assert.match(main, label);
@@ -746,7 +760,14 @@ try {
       await page.$$eval("input[name=paymentMethod]", (options) =>
         options.map((o) => o.value).sort(),
       ),
-      ["bank_transfer", "credit_card", "crypto"],
+      [
+        "apple_pay",
+        "bank_transfer",
+        "credit_card",
+        "crypto",
+        "debit_card",
+        "google_pay",
+      ],
     );
     await click(express);
     await expectTotal(guest ? amount + 19 : amount);

@@ -52,15 +52,15 @@ export const descriptions: Record<InfoKey, string> = {
   terms:
     "Read the store terms for guest checkout, jacket personalization, order totals and reviews.",
 };
-export const sampleProfile = {
-  legal: "Business name pending",
-  contact: "support@jacketgrid.example",
-  phone: "+1 (704) 555-0148",
-  address: "100 Example Avenue, Suite 200, Charlotte, NC 28202, United States",
-  supportHours: "Monday–Friday, 9 am–5 pm Eastern time",
+const jacketGridContact = {
+  contact: "support@jacketgrid.com",
+  phone: "+1 (979) 353-2919",
+  address: "69 N Main St, Sheridan, WY 82801, United States",
 };
 export const policyDefaults = {
-  ...sampleProfile,
+  ...jacketGridContact,
+  legal: "Business name pending",
+  supportHours: "",
   profileConfirmed: false,
   refundDays: 5,
   mailDays: 14,
@@ -72,27 +72,35 @@ export function storeSettings(raw: Partial<Settings>): Settings {
     delete old.legal;
   if (
     old.contact === "hello@turn27.example" ||
-    old.contact === "support@turn27.example"
+    old.contact === "support@turn27.example" ||
+    old.contact === "support@jacketgrid.example"
   )
     delete old.contact;
   if (!old.profileConfirmed) {
-    if (old.phone === "+1 (704) 555-0127") delete old.phone;
+    if (["+1 (704) 555-0127", "+1 (704) 555-0148"].includes(old.phone ?? ""))
+      delete old.phone;
     if (
       old.address ===
-      "27 Example Speedway, Suite 27, Charlotte, NC 28202, United States"
+        "27 Example Speedway, Suite 27, Charlotte, NC 28202, United States" ||
+      old.address ===
+        "100 Example Avenue, Suite 200, Charlotte, NC 28202, United States"
     )
       delete old.address;
+    if (old.supportHours === "Monday–Friday, 9 am–5 pm Eastern time")
+      delete old.supportHours;
   }
   if (old.brand === "Turn 27") old.brand = identity.brand;
   if (old.logo === "TURN 27") old.logo = identity.logo;
   return { ...identity, ...policyDefaults, ...old } as Settings;
 }
-export function hasSampleDetails(s: typeof sampleProfile) {
+export function hasSampleDetails(
+  s: Pick<Settings, "legal" | "address" | "contact" | "phone" | "supportHours">,
+) {
   return (
     !s.legal.trim() ||
     !s.address.trim() ||
     !s.supportHours.trim() ||
-    s.legal === sampleProfile.legal ||
+    s.legal === policyDefaults.legal ||
     /\bexample\b|\bdemo\b/i.test(s.legal + " " + s.contact + " " + s.address) ||
     /\.(test|invalid|localhost)$/i.test(s.contact) ||
     /55501\d\d$/.test(s.phone.replace(/\D/g, "")) ||
@@ -102,7 +110,8 @@ export function hasSampleDetails(s: typeof sampleProfile) {
 export function confirmed(s: Settings) {
   return s.profileConfirmed && !hasSampleDetails(s);
 }
-// Keep unfinished merchant details out of the serialized storefront catalog.
+// Publish only the supplied JacketGrid contact details while admin edits are
+// still drafts. Legal name, hours and merchant verification stay separate.
 export function publicSettings(s: Settings): Settings {
   if (confirmed(s)) return s;
   return {
@@ -112,28 +121,10 @@ export function publicSettings(s: Settings): Settings {
     phone: "",
     address: "",
     supportHours: "",
+    ...(s.brand === identity.brand ? jacketGridContact : {}),
     profileConfirmed: false,
   };
 }
-// Only loopback previews can show the fictional contact card. Never use a
-// partially edited merchant record as a fallback for public contact details.
-export function contactProfile(s: Settings, host: string | null) {
-  if (confirmed(s)) {
-    const { legal, address, contact, phone, supportHours } = s;
-    return { legal, address, contact, phone, supportHours, sample: false };
-  }
-  const local = /^(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/i;
-  if (
-    !host ||
-    !local.test(host) ||
-    !/^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?\/?$/i.test(
-      s.domain,
-    )
-  )
-    return null;
-  return { ...sampleProfile, legal: s.brand, sample: true };
-}
-export type ContactProfile = ReturnType<typeof contactProfile>;
 export const topics = [
   "Order or delivery",
   "Return or exchange",
@@ -147,7 +138,7 @@ export const topics = [
 export const helpPath = (topic: (typeof topics)[number]) =>
   "/contact?topic=" + encodeURIComponent(topic) + "#message";
 export const paymentsIntro =
-  "Choose bank transfer, credit card or cryptocurrency at checkout. Placing your order saves your payment preference and leaves the balance unpaid.";
+  "Choose a credit card, debit card, Apple Pay, Google Pay, bank transfer or cryptocurrency at checkout. We save your preference when you place an order. No payment is taken.";
 
 // Replace only the original seed paragraphs. Preserve customized wording.
 const priorCopy: Record<string, string> = {
@@ -184,6 +175,11 @@ const storeCopy: Record<string, string> = {
 };
 export function storePolicies(raw: Record<string, string> = {}) {
   const policies = { ...storeCopy, ...raw };
+  if (
+    raw.payments?.trim() ===
+    "Choose bank transfer, credit card or cryptocurrency at checkout. Placing your order saves your payment preference and leaves the balance unpaid."
+  )
+    policies.payments = paymentsIntro;
   for (const [key, previous] of Object.entries(priorCopy)) {
     if (raw[key]?.trim() === previous) policies[key] = storeCopy[key];
   }

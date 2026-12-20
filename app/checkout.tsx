@@ -2,14 +2,12 @@
 import { orderPrefix } from "../lib/identity";
 import { LetterPhoto } from "./stitch";
 import { topics } from "../lib/policies";
+import { methods } from "./paymentOptions";
 import {
   ArrowRight,
   ArrowLeft,
   CheckCircle2,
   Check,
-  Landmark,
-  CreditCard,
-  Coins,
   Truck,
   Zap,
   Copy,
@@ -200,23 +198,6 @@ export function Lines({ q }: { q: Quote }) {
     </div>
   );
 }
-const methods = [
-  {
-    key: "bank_transfer",
-    icon: Landmark,
-    note: "Bank details are pending. Please wait for transfer instructions.",
-  },
-  {
-    key: "credit_card",
-    icon: CreditCard,
-    note: "Card processing is pending. No card details are needed today.",
-  },
-  {
-    key: "crypto",
-    icon: Coins,
-    note: "Wallet and network details are pending. Please wait before sending funds.",
-  },
-] as const;
 const steps = ["Address", "Delivery & payment", "Review"];
 type ContactDetails = {
   email: string;
@@ -250,7 +231,7 @@ function ReceiptAddresses({ details }: { details: ContactDetails }) {
   );
 }
 export function Checkout({ a }: { a?: Address }) {
-  const { s, c, busy, update, contact } = useShop(),
+  const { s, c, busy, update } = useShop(),
     q = s.quote,
     r = c.settings;
   const [same, setSame] = useState(true),
@@ -641,7 +622,7 @@ export function Checkout({ a }: { a?: Address }) {
               </a>
             ))}
           </nav>
-          {contact && (
+          {r.contact && (
             <details className="checkoutSupport">
               <summary>Business contact details</summary>
               <BusinessContact placement="checkout" />

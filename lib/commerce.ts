@@ -17,6 +17,7 @@ import {
   position,
   shippingWindow,
   paymentLabels,
+  paymentMethods,
   reviewedOrder,
 } from "./model";
 import {
@@ -300,7 +301,7 @@ export const checkoutSchema = z.strictObject({
     .optional(),
   address: addressSchema,
   billing: addressSchema,
-  paymentMethod: z.enum(["bank_transfer", "credit_card", "crypto"]),
+  paymentMethod: z.enum(paymentMethods),
   attempt: z.string().min(12).max(100),
   total: z.number().int().positive(),
   express: z.boolean(),

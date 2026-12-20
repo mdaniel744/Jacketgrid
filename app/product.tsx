@@ -1,5 +1,6 @@
 "use client";
 import "./purchase.css";
+import { paymentsIntro } from "../lib/policies";
 import { ProductFacts, ProductTags, garmentDetails } from "./merchandise";
 import { LetterPhoto, stitchView } from "./stitch";
 import {
@@ -966,11 +967,7 @@ export function ProductPage({
           </details>
           <details>
             <summary>Shipping & payment</summary>
-            <p>
-              Choose your preferred way to pay at checkout. Options include bank
-              transfer, credit card and cryptocurrency. No payment is taken when
-              you place your order.
-            </p>
+            <p>{paymentsIntro}</p>
             <p>
               Allow {timeline.handling} business days for handling after
               payment.
