@@ -11,6 +11,7 @@ import {
   collectionData,
   listingInfo,
   indexable,
+  merchantReady,
   absolute,
   businessSchema,
   publicPaths,
@@ -430,7 +431,7 @@ export default async function Page(props: Props) {
           })),
         }}
       />
-      {indexable(c) && (key === "contact" || key === "about") && (
+      {(key === "contact" || key === "about") && merchantReady(c) && (
         <Data
           value={{
             "@context": "https://schema.org",

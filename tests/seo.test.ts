@@ -6,6 +6,8 @@ import os from "node:os";
 import { link, guidePath } from "../lib/model";
 import { match, routes } from "../lib/shop";
 import {
+  businessSchema,
+  merchantReady,
   productData,
   productShots,
   collectionData,
@@ -18,12 +20,76 @@ import {
 process.env.TURN_DATA = fs.mkdtempSync(path.join(os.tmpdir(), "turn-seo-"));
 test("Catalog SEO, images and editorial safeguards", async (t) => {
   const { seed } = await import("../scripts/seed");
-  const { catalog, db, tx, run } = await import("../lib/db");
+  const { catalog, db, tx, run, doc, put } = await import("../lib/db");
   const { manage } = await import("../lib/admin");
   seed();
   const c = catalog(),
     ps = c.products;
   const photos = ps.flatMap((p) => Object.values(p.media).flat());
+  await t.test(
+    "Production discovery is independent of merchant approval",
+    async () => {
+      const { default: robots } = await import("../app/robots");
+      const { default: sitemap } = await import("../app/sitemap");
+      const original = doc("config", "store", c.settings);
+      const before = process.env.ALLOW_INDEXING;
+      const domain = "https://jacketgrid.com";
+      try {
+        process.env.ALLOW_INDEXING = "true";
+        assert.deepEqual(robots().rules, { userAgent: "*", disallow: "/" });
+        assert.deepEqual(sitemap(), []);
+        put("config", "store", {
+          ...original,
+          domain,
+          profileConfirmed: false,
+        });
+        const live = catalog();
+        assert(live.products.some((p) => p.unverified));
+        assert.equal(merchantReady(live), false);
+        assert.equal(businessSchema(live), null);
+        const { rules, sitemap: location } = robots();
+        assert.equal(location, domain + "/sitemap.xml");
+        assert(Array.isArray(rules));
+        for (const userAgent of [
+          "Googlebot",
+          "Googlebot-Image",
+          "Storebot-Google",
+        ]) {
+          assert.deepEqual(
+            rules.filter((r) => r.userAgent === userAgent),
+            [{ userAgent, allow: "/" }],
+          );
+        }
+        const entries = new Map(sitemap().map((x) => [x.url, x.images]));
+        for (const p of live.products) {
+          const images = entries.get(domain + link(p));
+          assert(images?.length, p.slug);
+          assert.deepEqual(
+            images,
+            productShots(p).map((shot) => domain + shot.src),
+          );
+        }
+        for (const path of [
+          "/cart",
+          "/checkout",
+          "/account",
+          "/admin",
+          "/search",
+          "/track",
+        ])
+          assert(!entries.has(domain + path));
+        live.products[0].status = "draft";
+        assert(!publicPaths(live).includes(link(live.products[0])));
+        process.env.ALLOW_INDEXING = "false";
+        assert.deepEqual(robots().rules, { userAgent: "*", disallow: "/" });
+        assert.deepEqual(sitemap(), []);
+      } finally {
+        put("config", "store", original);
+        if (before === undefined) delete process.env.ALLOW_INDEXING;
+        else process.env.ALLOW_INDEXING = before;
+      }
+    },
+  );
   await t.test(
     "Unique product copy, search intention, snippets and gallery metadata",
     () => {
@@ -183,6 +249,7 @@ test("Catalog SEO, images and editorial safeguards", async (t) => {
       const before = process.env.ALLOW_INDEXING;
       process.env.ALLOW_INDEXING = "true";
       try {
+        assert(merchantReady(fixture));
         const entry = sitemapEntries(fixture).find((x) =>
           x.url.endsWith(link(p)),
         );

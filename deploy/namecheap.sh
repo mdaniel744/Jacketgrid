@@ -165,6 +165,7 @@ NODE
     fi
     echo "HTTPS $code $path"
   done
+  /usr/bin/node deploy/check-indexing.mjs
   systemctl is-active jacketgrid nginx
   echo "Verified HTTPS and redirects for https://$site"
 }

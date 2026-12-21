@@ -13,8 +13,12 @@ export const absolute = (c: Catalog, p: string) =>
   new URL(p, c.settings.domain).href;
 export const indexable = (c: Catalog) =>
   process.env.ALLOW_INDEXING === "true" &&
+  c.settings.domain.startsWith("https://");
+
+// Merchant attestations govern exports and seller claims, not public discovery.
+export const merchantReady = (c: Catalog) =>
+  indexable(c) &&
   confirmed(c.settings) &&
-  c.settings.domain.startsWith("https://") &&
   !c.products.some((p) => p.unverified);
 export function publicPaths(c: Catalog) {
   return [
@@ -25,11 +29,11 @@ export function publicPaths(c: Catalog) {
     guidePath,
     ...Object.keys(pages).map((key) => "/" + key),
     ...Object.keys(routes(c)),
-    ...c.products.map((p) => link(p)),
+    ...c.products.filter((p) => p.status === "published").map((p) => link(p)),
   ];
 }
 export function businessSchema(c: Catalog) {
-  if (!indexable(c)) return null;
+  if (!merchantReady(c)) return null;
   const s = c.settings;
   return {
     "@context": "https://schema.org",
@@ -152,7 +156,7 @@ export function schema(c: Catalog, p: Product) {
                 availability:
                   "https://schema.org/" + (v.stock ? "InStock" : "OutOfStock"),
                 itemCondition: "https://schema.org/NewCondition",
-                seller: indexable(c)
+                seller: merchantReady(c)
                   ? { "@id": absolute(c, "/#store") }
                   : undefined,
               },

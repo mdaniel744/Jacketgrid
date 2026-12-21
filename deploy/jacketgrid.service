@@ -10,7 +10,7 @@ StateDirectoryMode=0700
 CacheDirectory=jacketgrid
 WorkingDirectory=/opt/jacketgrid/current
 Environment=TURN_DATA=/var/lib/jacketgrid NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
-Environment=SECURE_COOKIES=true ALLOW_INDEXING=false ALLOW_FEED=false
+Environment=SECURE_COOKIES=true ALLOW_INDEXING=true ALLOW_FEED=false
 EnvironmentFile=-/etc/jacketgrid.env
 ExecStartPre=/usr/bin/node --import tsx deploy/store.ts
 ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 4535

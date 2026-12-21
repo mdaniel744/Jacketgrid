@@ -113,7 +113,7 @@ Review the draft policies against your actual operations before publishing. The 
 
 For standard items, the draft allows return or exchange requests within 30 calendar days after delivery. The buyer covers postage for fit or preference changes. The store covers confirmed faults and order errors, including personalized pieces. Supply the return address on approval. Allow 14 calendar days to mail the item and issue approved refunds within five business days of receipt. The draft includes original delivery charges on full returns, with no restocking fee. Item-level support requests are available. The settlement record covers full-order refunds only. Arrange a process for partial refunds before accepting payment.
 
-In Merchant Center, match the final US shipping and returns settings to the public site. Use the canonical HTTPS /returns URL for returns, including guest access, mail instructions and personalized-item exceptions. When business verification and the production crawl settings are enabled, public information pages appear in the sitemap and the OnlineStore markup on the homepage and returns page lists that URL, the standard window, mail method and return fees. Business profile verification is a manual owner attestation and does not mean that Google has approved the store.
+In Merchant Center, match the final US shipping and returns settings to the public site. Use the canonical HTTPS /returns URL for returns, including guest access, mail instructions and personalized-item exceptions. The public sitemap includes the returns page. Once the business profile and published designs are verified, the OnlineStore markup on the homepage and returns page lists that URL, the standard window, mail method and return fees. Business profile verification is a manual owner attestation and does not mean that Google has approved the store.
 
 [Google return policy setup](https://support.google.com/merchants/answer/14011730?hl=en) · [Checkout requirements](https://support.google.com/merchants/answer/9158778?hl=en) · [Return policy markup](https://developers.google.com/search/docs/appearance/structured-data/return-policy)
 
@@ -160,7 +160,13 @@ npm.cmd run feed
 
 Tests create independent temporary databases. Browser tests start their own server on port 4531 and use Edge on Windows. For another Chromium installation, set $env:BROWSER_PATH to the executable path. The tests exercise five viewport widths, pricing, search, stock, authentication, guest and account checkout, cancellation, manual payment recording, restart, admin updates, links, structured data and image responses. Local load timings are diagnostic measurements only.
 
-The feed command writes .store/merchant.xml and .store/excluded.json without submitting anything. Expect zero published offers and 1,341 exclusions on the standard seed. The generated variant links preselect the SKU, while canonical addresses group variants by product. Private and filtered pages are excluded from indexing. An empty private sitemap and a disallow-all robots policy are intentional. Production requires an owner-verified business profile, an HTTPS domain, verification of published designs, ALLOW_INDEXING=true and separate ALLOW_FEED=true authorization for export. Review owner photos and references and supply genuine GTINs or MPNs where assigned. Check each intended market's required attributes. Validate a production sample in Merchant Center before enabling ingestion.
+### Public crawling and merchant feeds
+
+The HTTPS storefront runs with `ALLOW_INDEXING=true`. Googlebot, Googlebot-Image and Storebot-Google can crawl the full site. Published products and their images appear in `/sitemap.xml`. Variant links preselect the SKU and use the design page as the canonical URL. Private and filtered pages retain their noindex metadata. Leave indexing disabled for previews to block crawlers and keep the sitemap empty.
+
+The release checks the public robots rules, sitemap, page metadata and a product image. Run `node deploy/check-indexing.mjs --all` to check every product URL and image in the live sitemap.
+
+The feed command writes .store/merchant.xml and .store/excluded.json without submitting anything. Expect zero published offers and 1,341 exclusions on the standard seed. Export requires an indexable store, an owner-verified business profile, verification of published designs and separate `ALLOW_FEED=true` authorization. Review owner photos and references and supply genuine GTINs or MPNs where assigned. Check each intended market's required attributes. Validate a production sample in Merchant Center before enabling ingestion.
 
 ## Before public launch
 

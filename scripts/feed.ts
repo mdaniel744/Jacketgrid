@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { all, catalog, directory } from "../lib/db";
-import { feed, indexable } from "../lib/seo";
+import { feed, merchantReady } from "../lib/seo";
 const c = catalog(true),
   live = catalog();
 for (const p of c.products) {
@@ -17,7 +17,11 @@ const ok = all<{ id: string }>("SELECT id FROM products WHERE length(source)>0")
         return src && fs.existsSync(directory + "/" + src.split("/").pop());
       }),
   );
-const data = feed(c, process.env.ALLOW_FEED === "true" && indexable(live), ok);
+const data = feed(
+  c,
+  process.env.ALLOW_FEED === "true" && merchantReady(live),
+  ok,
+);
 fs.writeFileSync(directory + "/merchant.xml", data.xml);
 fs.writeFileSync(
   directory + "/excluded.json",
