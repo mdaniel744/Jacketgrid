@@ -144,6 +144,9 @@ export function catalog(admin = false): Catalog {
   const offers = admin
     ? null
     : doc<Record<string, string> | null>("ecom", "offers", null);
+  const confirmedOffers = new Set(
+    doc<string[]>("config", "confirmedOffers", []),
+  );
   const vs = all<Variant & { product: string }>(
     "select sku,product,color,size,stock,price priceCents,compare compareAtCents,starts,ends from variants",
   );
@@ -165,6 +168,7 @@ export function catalog(admin = false): Catalog {
   )
     .map((r) => {
       const p = readProduct(r.data);
+      if (confirmedOffers.has(p.id)) p.offerConfirmed = true;
       p.variants = (byDesign.get(p.id) || []).map((v) =>
         !admin &&
         v.compareAtCents &&
@@ -191,11 +195,15 @@ export function catalog(admin = false): Catalog {
   };
 }
 const orderQuery =
-  "SELECT o.*, p.reference paymentReference, p.created paidAt, r.reference refundReference, r.created refundedAt FROM orders o LEFT JOIN settlements p ON p.order_id=o.id AND p.operation='payment' LEFT JOIN settlements r ON r.order_id=o.id AND r.operation='refund'";
-type OrderRow = Omit<Order, "snapshot"> & { snapshot: string };
+  "SELECT o.*, i.status invoiceStatus, i.sent_at invoiceSentAt, i.seller invoiceSeller, p.reference paymentReference, p.created paidAt, r.reference refundReference, r.created refundedAt FROM orders o LEFT JOIN invoice_mail i ON i.order_id=o.id LEFT JOIN settlements p ON p.order_id=o.id AND p.operation='payment' LEFT JOIN settlements r ON r.order_id=o.id AND r.operation='refund'";
+type OrderRow = Omit<Order, "snapshot" | "invoiceSeller"> & {
+  snapshot: string;
+  invoiceSeller: string | null;
+};
 const parseOrder = (o: OrderRow): Order => ({
   ...o,
   snapshot: JSON.parse(o.snapshot),
+  invoiceSeller: o.invoiceSeller ? JSON.parse(o.invoiceSeller) : undefined,
 });
 export function orderById(id: string) {
   const row = get<OrderRow>(orderQuery + " WHERE o.id=?", id);

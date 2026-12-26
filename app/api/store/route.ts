@@ -58,6 +58,13 @@ export async function POST(req: NextRequest) {
         (meta.pages && meta.pages > 1)
       )
         throw Error("Unsupported image");
+      if (
+        Math.min(meta.width, meta.height) < 500 ||
+        Math.min(meta.width, meta.height) * Math.min(1, 1800 / meta.width) < 500
+      )
+        throw Error(
+          "Choose a photo that remains at least 500 by 500 pixels after resizing. Use a less panoramic crop if needed.",
+        );
       const name = uid() + ".webp";
       await pic
         .rotate()

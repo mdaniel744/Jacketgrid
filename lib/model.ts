@@ -70,6 +70,7 @@ export type Product = {
   intro: string;
   // Verification controls external listings, independently of sellable stock.
   unverified: boolean;
+  offerConfirmed?: boolean;
   status: string;
   chart: number[][];
   pockets: string;
@@ -81,6 +82,7 @@ export type Settings = {
   contact: string;
   phone: string;
   address: string;
+  shipsFrom: string;
   supportHours: string;
   profileConfirmed: boolean;
   mailDays: number;
@@ -212,6 +214,7 @@ export type Address = {
   zip: string;
   country: "US";
 };
+// Keep the historical labels for order history and settlements.
 export const paymentLabels = {
   credit_card: "Credit card",
   debit_card: "Debit card",
@@ -221,7 +224,7 @@ export const paymentLabels = {
   crypto: "Cryptocurrency",
 } as const;
 export type PaymentMethod = keyof typeof paymentLabels;
-export const paymentMethods = Object.keys(paymentLabels) as PaymentMethod[];
+export const orderPayment = "bank_transfer" as const;
 export type Snapshot = {
   paymentMethod?: PaymentMethod;
   phone?: string;
@@ -233,6 +236,12 @@ export type Snapshot = {
 };
 export type Order = {
   id: string;
+  invoiceStatus?: "pending" | "sent" | "stopped" | null;
+  invoiceSentAt?: string | null;
+  invoiceSeller?: Pick<
+    Settings,
+    "brand" | "legal" | "contact" | "phone" | "address"
+  >;
   owner: string;
   attempt: string;
   snapshot: Snapshot;
@@ -250,6 +259,7 @@ export type CustomerOrder = Pick<
   | "id"
   | "status"
   | "created"
+  | "invoiceStatus"
   | "snapshot"
   | "tracking"
   | "paidAt"

@@ -756,8 +756,9 @@ export function ProductPage({
           <div className="stock" aria-live="polite">
             {size ? (
               selected && stock ? (
-                (p.unverified ? "Available to order · " : "In stock · ") +
-                selected.sku
+                (p.unverified && !p.offerConfirmed
+                  ? "Available to order · "
+                  : "In stock · ") + selected.sku
               ) : (
                 <span className="error">
                   {color} {size} is unavailable.{" "}

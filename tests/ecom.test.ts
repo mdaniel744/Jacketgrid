@@ -1,3 +1,4 @@
+import baseline from "../data/catalog.json";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync } from "node:fs";
@@ -53,17 +54,56 @@ test("JacketGrid ECOM isolation, stable import and live offer refresh", async ()
   const first = rows.products[0];
   assert.equal(typeof first.sku, "string");
   const sku = String(first.sku);
-  const manifest = hash(
-    JSON.stringify(rows.products.map((r) => r.id).sort()),
-  );
+  const manifest = hash(JSON.stringify(rows.products.map((r) => r.id).sort()));
   const snapshot = {
     store,
     manifest,
     products: rows.products,
     families: rows.product_families,
   };
-  const refresh = () => tx(() => applyOffers(db, snapshot));
-  assert.deepEqual(refresh(), { visible: 1341, changed: 0, soldOut: 20 });
+  const { allocationPlan, applyAllocation } =
+    await import("../deploy/ecom-allocation.mjs");
+  const old = structuredClone(snapshot);
+  for (const product of baseline.products)
+    for (const v of product.variants) {
+      const row = old.products.find((p) => p.sku === v.sku)!;
+      row.stock_quantity = v.stock;
+      if (v.compareAtCents) {
+        row.price = v.compareAtCents / 100;
+        row.sale_price = v.priceCents / 100;
+      }
+    }
+  const changes = allocationPlan(old, baseline);
+  assert.equal(old.products.filter((p) => p.sale_price !== null).length, 84);
+  const changed = structuredClone(old);
+  changed.products[0].stock_quantity = 999;
+  assert.throws(() => allocationPlan(changed, baseline), /Review/);
+  await applyAllocation(
+    {
+      rest: async (
+        table: string,
+        params: Record<string, string>,
+        method: string,
+        values: object,
+      ) => {
+        assert.equal(table, "products");
+        assert.equal(method, "PATCH");
+        assert.equal(params.store_id, "eq." + store);
+        return old.products
+          .filter((p) => params.id.includes(String(p.id)))
+          .map((p) => Object.assign(p, values));
+      },
+    },
+    store,
+    changes,
+  );
+  assert.deepEqual(old.products, rows.products);
+  assert.equal(allocationPlan(old, baseline).length, 0);
+  run("DELETE FROM documents WHERE kind='config' AND id='confirmedOffers'");
+  const refresh = () =>
+    tx(() => applyOffers(db, { ...snapshot, allocation: true }));
+  assert.deepEqual(refresh(), { visible: 1341, changed: 0, soldOut: 0 });
+  assert(catalog().products.every((p) => p.offerConfirmed));
   const offer = () =>
     catalog()
       .products.flatMap((p) => p.variants)

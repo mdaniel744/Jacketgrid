@@ -2,7 +2,7 @@
 import { orderPrefix } from "../lib/identity";
 import { LetterPhoto } from "./stitch";
 import { topics } from "../lib/policies";
-import { methods, PaymentLogos } from "./paymentOptions";
+import { PaymentLogos } from "./paymentOptions";
 import {
   ArrowRight,
   ArrowLeft,
@@ -20,7 +20,7 @@ import {
   type Address,
   type CustomerOrder as Order,
   type Quote,
-  type PaymentMethod,
+  orderPayment,
   money,
   shippingWindow,
   embroiderySummary,
@@ -237,7 +237,6 @@ export function Checkout({ a }: { a?: Address }) {
   const [same, setSame] = useState(true),
     [step, setStep] = useState(0),
     [details, setDetails] = useState<ContactDetails>(),
-    [method, choose] = useState<PaymentMethod>(),
     [reviewed, record] = useState(""),
     [error, warn] = useState(""),
     [posting, wait] = useState(false),
@@ -291,7 +290,7 @@ export function Checkout({ a }: { a?: Address }) {
       go(1);
       return;
     }
-    if (!method || !details) return warn("Choose a payment method.");
+    if (!details) return go(0);
     if (step === 1) {
       record(summary);
       go(2);
@@ -305,7 +304,7 @@ export function Checkout({ a }: { a?: Address }) {
       const res = await api<{ url: string }>({
         action: "checkout",
         ...details,
-        paymentMethod: method,
+        paymentMethod: orderPayment,
         attempt: key.current,
         total: q.total,
         expected: reviewed,
@@ -368,7 +367,8 @@ export function Checkout({ a }: { a?: Address }) {
       </button>
       {step === 2 && (
         <small className="chargeNotice">
-          No charge today. Your order will be saved as awaiting payment.
+          We&rsquo;ll email your invoice and bank transfer instructions to{" "}
+          {details?.email}.
         </small>
       )}
       {step > 0 ? (
@@ -508,29 +508,27 @@ export function Checkout({ a }: { a?: Address }) {
               })}
               {q.slow && <small>Includes time for embroidery.</small>}
               <h2>Payment method</h2>
-              <p className="flowIntro">
-                Choose how you’d like to pay. Payment collection is currently
-                unavailable. You can still reserve your items.
-              </p>
-              {methods.map(({ key, note }) => (
-                <label className="flowOption" key={key}>
-                  <input
-                    type="radio"
-                    name="paymentMethod"
-                    value={key}
-                    required
-                    checked={method === key}
-                    onChange={() => choose(key)}
-                  />
-                  <span>
-                    {paymentLabels[key]}
-                    {key === method && <small>{note}</small>}
-                  </span>
-                  <PaymentLogos method={key} />
-                </label>
-              ))}
+              <label className="flowOption bankTransferOption">
+                <input
+                  type="radio"
+                  name="paymentMethod"
+                  value={orderPayment}
+                  checked
+                  readOnly
+                />
+                <span>
+                  <b>Bank transfer</b>
+                  <small>
+                    After you place your order, our team will prepare and email
+                    an invoice with the bank details, exact total and payment
+                    reference. We start processing once we receive your
+                    transfer.
+                  </small>
+                </span>
+                <PaymentLogos checkout />
+              </label>
             </fieldset>
-            {step === 2 && details && method && (
+            {step === 2 && details && (
               <div id="reviewDetails">
                 <div className="flowTitle">
                   <h2>Review your details</h2>
@@ -565,8 +563,11 @@ export function Checkout({ a }: { a?: Address }) {
                 <div className="reviewMethod">
                   <Clock3 size={21} />
                   <span>
-                    <b>{paymentLabels[method]}</b>
-                    <small>{methods.find((x) => x.key === method)?.note}</small>
+                    <b>Bank transfer</b>
+                    <small>
+                      Use the order number on your invoice as the transfer
+                      reference.
+                    </small>
                   </span>
                 </div>
                 {q.slow && (
@@ -944,6 +945,23 @@ export function Tracking({ recent }: { recent: RecentOrder[] }) {
     </div>
   );
 }
+function InvoiceNotice({ order }: { order: Order }) {
+  const { invoiceStatus, snapshot, id } = order;
+  return (
+    <>
+      {invoiceStatus === "sent"
+        ? "We sent the invoice and bank instructions to "
+        : "We will email your invoice and bank instructions to "}
+      <strong>{snapshot.email}</strong>. Use <strong>{id}</strong> as your
+      transfer reference. Processing starts when we receive payment. If your
+      invoice does not arrive, check your spam folder or{" "}
+      <a href="/contact" className="under">
+        contact us
+      </a>
+      .
+    </>
+  );
+}
 export function Confirmation({
   o,
   token,
@@ -970,7 +988,7 @@ export function Confirmation({
     if (
       pending ||
       !window.confirm(
-        "Cancel this unpaid order and release all reserved items?",
+        "Only cancel if you have not sent a bank transfer. If you have, contact us first. Cancel your order and release the reserved items?",
       )
     )
       return;
@@ -1018,13 +1036,22 @@ export function Confirmation({
               </p>
               {unpaid && (
                 <p>
-                  Your items are reserved.{" "}
-                  {methods.find((m) => m.key === method)?.note} Processing
-                  begins after payment is confirmed.
+                  {o.invoiceStatus ? (
+                    <InvoiceNotice order={o} />
+                  ) : (
+                    <>
+                      Contact us with your order number before paying an earlier
+                      order.
+                    </>
+                  )}
                 </p>
               )}
               {o.status === "Cancelled" && (
-                <p>Your items have been released. No payment was collected.</p>
+                <p>
+                  Your items have been released. Do not pay any outstanding
+                  invoice. If you sent a transfer, please contact us with your
+                  order number.
+                </p>
               )}
             </>
           ) : (

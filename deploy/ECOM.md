@@ -15,6 +15,10 @@ Run from a clean, verified checkout as the deployment operator.
 - `systemctl start jacketgrid-ecom.service` runs one refresh. Check `journalctl -u jacketgrid-ecom.service` and `systemctl status jacketgrid-ecom.timer` for results.
 - `systemctl disable --now jacketgrid-ecom.timer` pauses polling and retains the last applied local offers.
 
+## One-time inventory confirmation
+
+Use `bash deploy/namecheap.sh update` for the existing HTTPS site. Run `bash deploy/ecom.sh check-allocation` on the verified host. The allocation checks the full pinned SKU set and refuses unexpected prices, quantities, statuses or ownership. Run `bash deploy/ecom.sh confirm-allocation` once to back up the ECOM catalog snapshot, set five units per original size and color, and replace the old comparison prices with the current selling prices. It preserves subsequent edits by recording completion. Run `bash deploy/ecom.sh enable` to install the matching refresh worker. Verify local reservations and stock before publishing offers.
+
 ## Editing existing products
 
 Use ECOM for USD price, sale price, stock and publication status. Keep stable SKUs, family associations and the original size and color. Both the family and SKU must be active. Unavailable listings are hidden. An active listing with zero stock remains visible. The storefront keeps its local descriptions, images, embroidery, shipping rules, checkout and private orders. ECOM stock is the allocation before local sales since activation. The storefront deducts local order reservations and releases cancellations. Avoid subtracting these orders a second time in ECOM.

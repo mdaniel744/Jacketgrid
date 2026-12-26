@@ -109,7 +109,7 @@ export function schema(c: Catalog, p: Product) {
     brand: /^RC[JA]-/.test(p.theme)
       ? undefined
       : { "@type": "Brand", name: c.settings.brand },
-    material: p.material,
+    material: p.material === "Not specified" ? undefined : p.material,
     category: groupName(c, p),
     keywords: p.tags?.length ? p.tags : undefined,
     additionalProperty: p.fit
@@ -146,7 +146,7 @@ export function schema(c: Catalog, p: Product) {
         image: productShots(p, v.color).map((shot) => absolute(c, shot.src)),
         description: p.description,
         offers:
-          p.unverified || p.status !== "published"
+          (p.unverified && !p.offerConfirmed) || p.status !== "published"
             ? undefined
             : {
                 "@type": "Offer",
@@ -252,6 +252,7 @@ export function feed(c: Catalog, enabled = false, approved: string[] = []) {
         src = p.media[v.color]?.[0]?.src;
       if (!confirmed(s)) reasons.push("Business profile unverified");
       if (p.unverified) reasons.push("Catalog verification pending");
+      if (p.material === "Not specified") reasons.push("Material pending");
       if (!enabled) reasons.push("Export disabled");
       if (p.status !== "published") reasons.push(p.status);
       if (!approved.includes(p.id)) reasons.push("Missing authorization");

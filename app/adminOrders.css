@@ -94,6 +94,21 @@
   display: inline-block;
   padding-block: 9px;
 }
+.invoiceInfo iframe {
+  width: 100%;
+  height: 420px;
+  background: white;
+  border: 1px solid #d4d1cc;
+}
+.invoiceInfo textarea {
+  width: 100%;
+  resize: vertical;
+}
+.invoiceTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
 .orderDetails .check {
   margin-top: 16px;
 }

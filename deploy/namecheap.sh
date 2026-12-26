@@ -171,9 +171,21 @@ NODE
 }
 
 case "${1:-}" in
+  update)
+    # Existing HTTPS store. Keep the current virtual host and TLS certificate.
+    test -s "$base/current/.next-jacketgrid/BUILD_ID"
+    systemctl is-active --quiet jacketgrid
+    preflight; build; verify
+    /usr/bin/node - <<'NODE'
+const {DatabaseSync}=require("node:sqlite");
+const db=new DatabaseSync("/var/lib/jacketgrid/turn.sqlite",{readOnly:true});
+console.log("JacketGrid administrators", db.prepare("SELECT COUNT(*) AS n FROM customers WHERE role='admin'").get().n);
+db.close();
+NODE
+    ;;
   release) preflight; build; photos; https; verify ;;
   https) preflight; https; verify ;;
   verify) verify ;;
   photos) photos ;;
-  *) echo 'Usage: bash deploy/namecheap.sh release|https|verify|photos'; exit 2 ;;
+  *) echo 'Usage: bash deploy/namecheap.sh release|update|https|verify|photos'; exit 2 ;;
 esac

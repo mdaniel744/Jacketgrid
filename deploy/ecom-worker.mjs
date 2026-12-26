@@ -167,10 +167,10 @@ async function revision(table) {
 function revisions() {
   return Promise.all(["products", "product_families"].map(revision));
 }
-async function snapshot() {
+async function snapshot(force = false) {
   const cachePath = file + ".offers";
   const initial = await revisions();
-  if (existsSync(cachePath)) {
+  if (!force && existsSync(cachePath)) {
     const saved = JSON.parse(readFileSync(cachePath, "utf8"));
     if (
       saved.store === store_id &&
@@ -209,10 +209,53 @@ async function snapshot() {
   return data;
 }
 
-if (mode === "refresh") {
+if (mode === "check-allocation" || mode === "confirm-allocation") {
+  if (!pin?.verified || pin.store !== store_id || pin.allocation)
+    throw Error("Allocation already completed or unverified store");
+  const local = JSON.parse(readFileSync(0, "utf8"));
+  const { rows } = plan(local, store_id);
+  if (
+    hash(JSON.stringify(rows.products.map((r) => r.id).sort())) !== pin.manifest
+  )
+    throw Error("Local catalog changed before allocation");
+  const { allocationPlan, applyAllocation } =
+    await import("./ecom-allocation.mjs");
+  const seed = JSON.parse(
+    readFileSync(new URL("./baseline.json", import.meta.url), "utf8"),
+  );
+  const data = await snapshot(true);
+  const changes = allocationPlan(data, seed);
+  console.log(
+    "JacketGrid opening stock",
+    data.products.length,
+    "SKUs,",
+    changes.reduce((n, x) => n + x.ids.length, 0),
+    "updates,",
+    data.products.filter((p) => p.sale_price !== null).length,
+    "markdowns to remove",
+  );
+  if (mode === "confirm-allocation") {
+    await target(api, store_id);
+    if (!existsSync(file + ".before-allocation"))
+      writeFileSync(file + ".before-allocation", JSON.stringify(data), {
+        flag: "wx",
+        mode: 0o600,
+      });
+    await applyAllocation(api, store_id, changes);
+    const final = await snapshot(true);
+    if (allocationPlan(final, seed).length)
+      throw Error("Allocation not complete");
+    save({ ...pin, allocation: true });
+    console.log(
+      "All 1341 confirmed, 5 per SKU before local reservations, no comparison prices",
+    );
+  }
+} else if (mode === "refresh") {
   if (!pin?.verified || pin.store !== store_id)
     throw Error("Complete the verified import before scheduling refreshes");
-  process.stdout.write(JSON.stringify(await snapshot()));
+  process.stdout.write(
+    JSON.stringify({ ...(await snapshot()), allocation: pin.allocation }),
+  );
 } else if (["plan", "sync", "verify"].includes(mode)) {
   const input = JSON.parse(readFileSync(0, "utf8"));
   const { rows, sources } = plan(input, store_id);

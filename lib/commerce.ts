@@ -1,3 +1,4 @@
+import { type Seller } from "./invoice";
 import { orderPrefix } from "./identity";
 import {
   validText,
@@ -17,7 +18,7 @@ import {
   position,
   shippingWindow,
   paymentLabels,
-  paymentMethods,
+  orderPayment,
   reviewedOrder,
 } from "./model";
 import {
@@ -301,7 +302,7 @@ export const checkoutSchema = z.strictObject({
     .optional(),
   address: addressSchema,
   billing: addressSchema,
-  paymentMethod: z.enum(paymentMethods),
+  paymentMethod: z.literal(orderPayment),
   attempt: z.string().min(12).max(100),
   total: z.number().int().positive(),
   express: z.boolean(),
@@ -345,6 +346,22 @@ export function checkout(sess: Session, data: z.infer<typeof checkoutSchema>) {
       throw Error(
         "Your bag or prices changed. Refresh and review your order before continuing.",
       );
+    if (c.settings.currency !== "USD")
+      throw Error("Bank transfer invoices require USD.");
+    const {
+      brand,
+      legal,
+      contact,
+      address: senderAddress,
+      phone: senderPhone,
+    } = c.settings;
+    const seller: Seller = {
+      brand,
+      legal,
+      contact,
+      address: senderAddress,
+      phone: senderPhone,
+    };
     const id = orderPrefix + randomBytes(8).toString("hex").toUpperCase(),
       snap: Snapshot = {
         quote,
@@ -362,6 +379,11 @@ export function checkout(sess: Session, data: z.infer<typeof checkoutSchema>) {
       owner,
       attempt,
       json(snap),
+    );
+    run(
+      "INSERT INTO invoice_mail(order_id,status,seller) VALUES(?,'pending',?)",
+      id,
+      json(seller),
     );
     put("request", id, fingerprint);
     put("cart", owner, { items: [], code: "" });

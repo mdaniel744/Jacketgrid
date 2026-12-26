@@ -75,6 +75,12 @@ function About({ c }: { c: Catalog }) {
           <Marker>About {s.brand}</Marker>
           <h1>About us</h1>
           <p className="lead">{c.policies.about}</p>
+          {s.legal && s.legal !== s.brand && (
+            <p>
+              {s.brand} is operated by {s.legal}.
+            </p>
+          )}
+          {s.shipsFrom && <p>We ship orders from {s.shipsFrom}.</p>}
           <p>
             Start with a favorite <a href="/motorsport/car-jackets">car make</a>
             or browse <a href="/jackets">all jacket styles</a> by cut. You can
@@ -145,6 +151,12 @@ function Shipping({ c }: { c: Catalog }) {
         </span>
       </div>
       <p>{c.policies.shipping}</p>
+      {s.shipsFrom && (
+        <p>
+          Orders ship from <strong>{s.shipsFrom}</strong>. For returns, use the
+          address provided with your <a href="/returns">return instructions</a>.
+        </p>
+      )}
       <h2>US shipping rates</h2>
       <p>
         We cover all 50 states and Washington, DC. International orders, US
@@ -306,8 +318,8 @@ function Returns({ c }: { c: Catalog }) {
       <p>
         We inspect the return and issue approved refunds within {refundDays}{" "}
         business days of receipt. If we waive the return, the same period starts
-        at approval. Refunds go to the original payment method. Your payment
-        provider may take additional time to post the credit.
+        at approval. We refund bank transfers to the originating account. Your
+        bank may take additional time to post the credit.
       </p>
       <p>
         We refund the amount paid after discounts, including the applicable tax.
@@ -317,7 +329,9 @@ function Returns({ c }: { c: Catalog }) {
       </p>
       <p>
         An order marked <strong>Awaiting payment</strong> has no recorded
-        payment to refund. See <a href="/payments">order cancellations</a> or{" "}
+        payment to refund. If you have already transferred the money, contact us
+        with your order number before cancelling. See{" "}
+        <a href="/payments">order cancellations</a> or{" "}
         <a href={helpPath("Return or exchange")}>ask about a refund</a>.
       </p>
     </>
@@ -342,11 +356,12 @@ function OtherPolicies({ c, page }: { c: Catalog; page: InfoKey }) {
           merchandise below the {money(s.threshold, s)} free standard shipping
           threshold. See <a href="/shipping">shipping rates</a>.
         </p>
-        <h2>When am I charged?</h2>
+        <h2>How do I pay?</h2>
         <p>
-          Checkout saves your <a href="/payments">payment preference</a>. Online
-          payments are currently unavailable. Your order remains unpaid until
-          payment is confirmed.
+          We accept <a href="/payments">bank transfers</a>. We email your
+          invoice and transfer instructions after checkout. Include your order
+          number in the transfer reference. Processing and delivery estimates
+          start when payment is confirmed.
         </p>
         <h2>Can I change embroidered text?</h2>
         <p>
@@ -387,15 +402,17 @@ function OtherPolicies({ c, page }: { c: Catalog; page: InfoKey }) {
             <PackageSearch />
             <span>
               <strong>Awaiting payment</strong>
-              Payment collection is currently unavailable. Save the private
-              order link to check your balance and status. Your order will only
-              move into processing after payment is confirmed.
+              Transfer the full amount in USD using your invoice details. Use
+              the order number as your reference. Save your private order link
+              to track payment and delivery.
             </span>
           </div>
           <p>
-            Do not send funds while payment instructions are unavailable. Never
-            share card numbers, bank credentials or wallet recovery phrases
-            through the contact form.
+            If your invoice is missing, check your spam folder, then{" "}
+            <a href="/contact">contact us</a> with your order number. If you
+            receive conflicting bank details, call us using the number on this
+            site before paying. Never send your banking password or verification
+            codes.
           </p>
           <h2>Tax, discounts and delivery</h2>
           <p>
@@ -410,8 +427,10 @@ function OtherPolicies({ c, page }: { c: Catalog; page: InfoKey }) {
           <h2>Changing or cancelling an order</h2>
           <p>
             Before checkout, <a href="/cart">edit your bag</a> to update
-            quantities or embroidery. While awaiting payment, you can cancel
-            from your <a href="/track">order page</a>. For other changes,{" "}
+            quantities or embroidery. Before sending your transfer, you can
+            cancel from your <a href="/track">order page</a>. If you have
+            already sent payment, please contact us before cancelling. For other
+            changes,{" "}
             <a href={helpPath("Change or cancel an order")}>contact us</a> with
             your order number and checkout email. We check whether production or
             packing has started before confirming a change to a paid order. A
@@ -442,9 +461,9 @@ function OtherPolicies({ c, page }: { c: Catalog; page: InfoKey }) {
           <p>
             Store administrators can review order, contact and service records.
             Approved review text is public on product pages. Orders stay in the
-            store database until removed by an administrator. Checkout records
-            your preferred payment method without collecting account numbers,
-            card details or wallet credentials.
+            store database until removed by an administrator. We share your
+            email and invoice information with our email provider to send bank
+            transfer instructions. We do not ask for your banking login details.
           </p>
           <h2>Delivery and service providers</h2>
           <p>
@@ -473,6 +492,11 @@ function OtherPolicies({ c, page }: { c: Catalog; page: InfoKey }) {
             personalization text you have permission to use.
           </p>
           <h2>Orders and pricing</h2>
+          <p>
+            We accept payment by bank transfer only. After checkout our team
+            emails an invoice with payment instructions. Order processing starts
+            once we confirm receipt of the transfer.
+          </p>
           <p>
             Availability and prices in {s.currency} are rechecked when an order
             is submitted. If a quantity, price or total changes, review your bag

@@ -9,8 +9,8 @@ git diff --quiet HEAD --
 systemctl is-active --quiet jacketgrid
 test -s /var/lib/jacketgrid/turn.sqlite
 case "${1:-}" in
-  plan|sync|verify|enable) ;;
-  *) echo 'Usage: bash deploy/ecom.sh plan|sync|verify|enable'; exit 2 ;;
+  plan|sync|verify|enable|check-allocation|confirm-allocation) ;;
+  *) echo 'Usage: bash deploy/ecom.sh plan|sync|verify|enable|check-allocation|confirm-allocation'; exit 2 ;;
 esac
 umask 077
 key=/etc/jacketgrid-ecom.key
@@ -27,7 +27,10 @@ fi
 [[ "$(stat -c %u:%a "$key")" == 0:600 && ! -L "$key" ]]
 dest=/opt/jacketgrid/sync-$(git rev-parse HEAD)
 install -d -m 755 "$dest"
-install -m 644 deploy/ecom-{catalog,worker,local,target}.mjs "$dest/"
+install -m 644 deploy/ecom-{catalog,worker,local,target,allocation}.mjs "$dest/"
+if [[ "$1" == *-allocation ]]; then
+  install -m 644 data/catalog.json "$dest/baseline.json"
+fi
 if [[ "$1" == enable ]]; then
   [[ "$(readlink /opt/jacketgrid/current)" == /opt/jacketgrid/releases/"$(git rev-parse HEAD)"-* ]]
   install -m 644 deploy/ecom-refresh.sh "$dest/"

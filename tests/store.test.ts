@@ -101,6 +101,7 @@ test("JacketGrid isolated SQLite integration", async (t) => {
     assert.equal(vs.filter((x) => x.sku.startsWith("T27-")).length, 444);
     assert.equal(baseline.flatMap((p) => p.variants).length, 598);
     assert.equal(vs.length, 1341);
+    assert(vs.every((v) => v.stock === 5 && !v.compareAtCents));
     assert.equal(new Set(vs.map((x) => x.sku)).size, vs.length);
     assert.equal(c.categories.length, 22);
     const existingCategories = new Set(baseline.map((p) => p.category));
@@ -139,7 +140,8 @@ test("JacketGrid isolated SQLite integration", async (t) => {
         }
       }
     for (const x of Object.keys(c.collections))
-      assert(routes(c)["/collections/" + x].products.length);
+      if (x === "sale") assert(!routes(c)["/collections/sale"]);
+      else assert(routes(c)["/collections/" + x].products.length);
   });
   await t.test(
     "Each racing listing maps to one design with the primary seller's sizes and photos",
@@ -437,7 +439,9 @@ test("JacketGrid isolated SQLite integration", async (t) => {
         assert.deepEqual(position(p, c.rules), []);
         assert.equal(p.chart.length, 0);
         assert(
-          schema(c, p).hasVariant.every((x) => !x.offers),
+          schema(c, p).hasVariant.every(
+            (x) => x.offers?.availability === "https://schema.org/InStock",
+          ),
           p.id,
         );
         const first = p.variants[0];
@@ -503,7 +507,7 @@ test("JacketGrid isolated SQLite integration", async (t) => {
     ])
       assert.equal(
         match([one], c, new URLSearchParams({ color, size })).rows.length,
-        0,
+        1,
       );
     assert.deepEqual(
       optionsFor(
@@ -598,7 +602,7 @@ test("JacketGrid isolated SQLite integration", async (t) => {
   await t.test("line rounding, shipping and embroidery", () => {
     const calc = (v: Item, code = "GRID10") =>
       price(c, { items: [v], code }, false, true, coupon);
-    assert.equal(calc({ ...i7, custom }).total, 14400);
+    assert.equal(calc({ ...i7, custom }).total, 13910);
     assert.equal(
       calc({ sku: eight.variants.find((x) => x.stock)!.sku, qty: 1 }).total,
       12510,
@@ -668,13 +672,9 @@ test("JacketGrid isolated SQLite integration", async (t) => {
         "debit_card",
         "apple_pay",
         "google_pay",
-        "bank_transfer",
         "crypto",
       ]) {
-        assert.equal(
-          checkoutSchema.parse({ ...input, paymentMethod }).paymentMethod,
-          paymentMethod,
-        );
+        assert(!checkoutSchema.safeParse({ ...input, paymentMethod }).success);
       }
       assert(!checkoutSchema.safeParse({ ...input, card: "unwanted" }).success);
       assert(
@@ -690,7 +690,7 @@ test("JacketGrid isolated SQLite integration", async (t) => {
       const id = checkout(a, input);
       assert.equal(checkout(a, input), id);
       assert.throws(
-        () => checkout(a, { ...input, paymentMethod: "crypto" }),
+        () => checkout(a, { ...input, email: "other@example.com" }),
         /already/,
       );
       assert.equal(shopper(a, c).cart.items.length, 0);
@@ -735,7 +735,7 @@ test("JacketGrid isolated SQLite integration", async (t) => {
         email: "test@example.com",
         address,
         billing: address,
-        paymentMethod: "credit_card",
+        paymentMethod: "bank_transfer",
         attempt: uid(),
         total: s.quote.total,
         expected: reviewedOrder(s.cart, s.quote),
@@ -780,7 +780,7 @@ test("JacketGrid isolated SQLite integration", async (t) => {
     assert(!order().restocked);
   });
   await t.test(
-    "express crypto orders preserve reviewed totals, guest phone and separate billing",
+    "express transfer orders preserve reviewed totals, guest phone and separate billing",
     () => {
       const u = guest();
       const address: Address = {
@@ -800,7 +800,7 @@ test("JacketGrid isolated SQLite integration", async (t) => {
         email: "local@example.test",
         phone: "5035550127",
         express: true,
-        paymentMethod: "crypto" as const,
+        paymentMethod: "bank_transfer" as const,
         attempt: uid(),
         total: s.quote.total,
         expected: reviewedOrder(s.cart, s.quote),
@@ -808,7 +808,7 @@ test("JacketGrid isolated SQLite integration", async (t) => {
       const id = checkout(u, input);
       const o = orders(u.owner)[0];
       assert.equal(o.snapshot.quote.shipping, c.settings.express);
-      assert.equal(o.snapshot.paymentMethod, "crypto");
+      assert.equal(o.snapshot.paymentMethod, "bank_transfer");
       assert.equal(o.snapshot.phone, input.phone);
       assert.deepEqual(o.snapshot.billing, input.billing);
       assert.throws(
@@ -816,8 +816,8 @@ test("JacketGrid isolated SQLite integration", async (t) => {
         /already/,
       );
       assert.equal(orders(u.owner)[0].status, "Awaiting payment");
-      tx(() => confirmPayment(id, "admin", "TEST-CRYPTO-REF"));
-      assert.equal(orders(u.owner)[0].paymentReference, "TEST-CRYPTO-REF");
+      tx(() => confirmPayment(id, "admin", "TEST-BANK-REF"));
+      assert.equal(orders(u.owner)[0].paymentReference, "TEST-BANK-REF");
       db.prepare(
         "update orders set snapshot=json_remove(snapshot,'$.paymentMethod') where id=?",
       ).run(id);
@@ -879,7 +879,7 @@ test("JacketGrid isolated SQLite integration", async (t) => {
       "Choose bank transfer, credit card or cryptocurrency at checkout. Placing your order saves your payment preference and leaves the balance unpaid.";
     assert.match(
       storePolicies({ payments: savedIntro }).payments,
-      /debit card, Apple Pay, Google Pay/,
+      /bank transfers only.*invoice/i,
     );
     assert.equal(storePolicies({ payments: "Custom" }).payments, "Custom");
     for (const x of [
@@ -907,7 +907,16 @@ test("JacketGrid isolated SQLite integration", async (t) => {
       )?.offers?.price,
       "129.00",
     );
-    assert(schema(c, seven).hasVariant.every((x) => !x.offers));
+    assert(
+      schema(c, { ...seven, offerConfirmed: false }).hasVariant.every(
+        (x) => !x.offers,
+      ),
+    );
+    assert(
+      schema(c, seven).hasVariant.every(
+        (x) => x.offers?.priceCurrency === "USD",
+      ),
+    );
     const blocked = feed(
       c,
       true,
@@ -965,14 +974,17 @@ test("JacketGrid isolated SQLite integration", async (t) => {
     }
     const xml = feed(fixture, true, [p.id]).xml;
     assert.equal(xml.split("<item>").length, 15);
-    assert(xml.includes("<g:sale_price>129.00 USD</g:sale_price>"));
+    assert(xml.includes("<g:price>129.00 USD</g:price>"));
+    assert(!xml.includes("<g:sale_price>"));
     assert(xml.includes("variant=T27-007-BLACK-M"));
     assert(xml.includes("item_group_id"));
   });
   await t.test(
     "Re-seeding preserves archived imports, merchant changes and source attribution",
     () => {
-      const initial = arrivals.find((p) => p.drop!.refs.length === 2)!;
+      const initial = catalog(true).products.find(
+        (p) => p.drop?.refs.length === 2,
+      )!;
       const record = () =>
         catalog(true).products.find((p) => p.id === initial.id)!;
       const source = () =>

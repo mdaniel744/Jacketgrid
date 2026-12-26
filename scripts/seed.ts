@@ -34,6 +34,7 @@ export function seed(source = "data/catalog.json") {
   tx(() => {
     db.exec(fs.readFileSync("migrations/001.sql", "utf8"));
     db.exec(fs.readFileSync("migrations/002.sql", "utf8"));
+    db.exec(fs.readFileSync("migrations/003.sql", "utf8"));
     for (const cat of data.categories) put("category", cat.key, cat, true);
     for (const t of data.themes) put("theme", t.key, t, true);
     put(
@@ -261,6 +262,31 @@ export function seed(source = "data/catalog.json") {
     seedMotorsport(seoInstalled);
     seedRacewear(seoInstalled);
     seedDrops();
+    // Owner-confirmed launch allocation. ECOM-bound stores receive the same
+    // update from the scoped sync, retaining their existing reservation deltas.
+    if (
+      !doc("ecom", "binding", null) &&
+      !doc("migrations", "bank-stock-v1", false)
+    ) {
+      const setStock = db.prepare(
+        "UPDATE variants SET stock=max(0,5 + stock - ?) WHERE sku=? AND stock<=? AND NOT EXISTS(SELECT 1 FROM ledger WHERE type='stock' AND ref=? AND json_extract(data,'$.reason') NOT LIKE 'JG-%' AND json_extract(data,'$.reason') NOT LIKE '% JG-%')",
+      );
+      const clearSale = db.prepare(
+        "UPDATE variants SET compare=NULL WHERE sku=? AND price=? AND compare=? AND starts IS NULL AND ends IS NULL",
+      );
+      for (const p of data.products)
+        for (const v of p.variants) {
+          setStock.run(v.stock, v.sku, v.stock, v.sku);
+          if (v.compareAtCents)
+            clearSale.run(v.sku, v.priceCents, v.compareAtCents);
+        }
+      put(
+        "config",
+        "confirmedOffers",
+        catalog(true).products.map((p) => p.id),
+      );
+      put("migrations", "bank-stock-v1", true);
+    }
     if (!doc("migrations", "jacketgrid-contact-v1", false)) {
       put("config", "store", storeSettings(doc("config", "store", {})));
       put("config", "policies", storePolicies(doc("config", "policies", {})));

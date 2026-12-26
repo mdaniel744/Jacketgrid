@@ -15,6 +15,7 @@ import {
   slug,
 } from "../lib/model";
 import { api } from "./client";
+import { ManualInvoice } from "./manualInvoice";
 import { Logout } from "./checkout";
 import { LetterPhoto } from "./stitch";
 import "./adminSeo.css";
@@ -93,6 +94,7 @@ export function Admin({ data: d }: { data: Data }) {
       "contact",
       "phone",
       "address",
+      "shipsFrom",
       "supportHours",
       "profileConfirmed",
       "threshold",
@@ -320,6 +322,7 @@ export function Admin({ data: d }: { data: Data }) {
                     contact: "Public support email",
                     phone: "Public phone",
                     address: "Business address (include country)",
+                    shipsFrom: "Shipping origin (include country)",
                     supportHours: "Support hours and time zone",
                     profileConfirmed: "Business details verified by owner",
                     returnDays:
@@ -459,6 +462,10 @@ function OrderMetrics({
         <div>
           {pending.length}
           <small>Awaiting payment</small>
+          <small>
+            {pending.filter((o) => o.invoiceStatus === "pending").length}{" "}
+            invoices to email
+          </small>
         </div>
         <div>
           {paid.length}
@@ -550,6 +557,23 @@ function OrderActions({
   if (status === "Awaiting payment")
     return (
       <>
+        <ManualInvoice
+          order={order}
+          busy={busy}
+          markSent={() =>
+            save(
+              "invoiceSent",
+              id,
+              {},
+              {},
+              "Confirm you emailed invoice INV-" +
+                id +
+                " and the transfer instructions to " +
+                order.snapshot.email +
+                "? Payment will still be pending.",
+            )
+          }
+        />
         <form
           className="receivePayment"
           onSubmit={(e) => {
@@ -699,7 +723,11 @@ function OrderList({
   const needle = query.trim().toLowerCase();
   const rows = orders.filter((o) => {
     const s = o.snapshot;
-    if (status && status !== (s.paymentMethod ? o.status : "Simulated"))
+    if (
+      status === "invoice"
+        ? o.invoiceStatus !== "pending"
+        : status && status !== (s.paymentMethod ? o.status : "Simulated")
+    )
       return false;
     return (
       !needle ||
@@ -732,6 +760,10 @@ function OrderList({
           Order status
           <select value={status} onChange={(e) => filter(e.target.value)}>
             <option value="">All orders</option>
+            <option value="invoice">
+              Invoice to email (
+              {orders.filter((o) => o.invoiceStatus === "pending").length})
+            </option>
             {[
               "Awaiting payment",
               ...Object.keys(orderTransitions),
@@ -769,7 +801,13 @@ function OrderList({
               </span>
               <span>
                 {address.name}
-                <small>{method}</small>
+                <small>
+                  {o.invoiceStatus === "pending"
+                    ? "Invoice to email"
+                    : o.invoiceStatus === "sent"
+                      ? "Invoice emailed"
+                      : method}
+                </small>
               </span>
               <span
                 className="orderState"
@@ -1070,7 +1108,7 @@ function Editor({ d, save, stock }: { d: Data; save: Save; stock: boolean }) {
                 checked={prod.unverified}
                 onChange={(e) => patch({ unverified: e.target.checked })}
               />
-              Unverified product · excluded from feeds
+              Product rights pending · excluded from feeds
             </label>
             <label>
               Private source / authorization

@@ -3,7 +3,7 @@ import { hasSampleDetails } from "./policies";
 import fs from "node:fs";
 import { directory } from "./db";
 import { z } from "zod";
-import { get, put, log, save, catalog, doc } from "./db";
+import { get, put, log, save, catalog, doc, run } from "./db";
 import { changeOrder, confirmPayment, referenceSchema } from "./commerce";
 import {
   slug,
@@ -111,6 +111,7 @@ const schemas = {
       contact: z.email(),
       phone: text.regex(/^[+() .0-9-]{7,32}$/),
       address: text,
+      shipsFrom: text,
       supportHours: text.or(z.literal("")),
       profileConfirmed: z.boolean(),
       refundDays: cash.positive().max(90),
@@ -118,7 +119,7 @@ const schemas = {
       domain: z.url().regex(/^https?:\/\//),
       zone: text,
       locale: text,
-      currency: z.string().regex(/^[A-Z]{3}$/),
+      currency: z.literal("USD"),
       accent: z.string().regex(/^#[0-9a-f]{6}$/i),
       threshold: cash,
       standard: cash,
@@ -262,6 +263,14 @@ export function manage(actor: string, input: Record<string, unknown>) {
       if (delta) log("stock", actor, variant.sku, { delta, reason });
     }
     save(p, old && input.source == null ? undefined : source);
+  } else if (kind === "invoiceSent") {
+    const changed = run(
+      "UPDATE invoice_mail SET status='sent', sent_at=CURRENT_TIMESTAMP WHERE order_id=? AND status='pending' AND EXISTS(SELECT 1 FROM orders WHERE id=? AND status='Awaiting payment' AND json_extract(snapshot,'$.paymentMethod')='bank_transfer')",
+      key,
+      key,
+    );
+    if (!changed.changes)
+      throw Error("The invoice is no longer pending. Refresh the order.");
   } else if (kind === "confirmPayment") {
     const receipt = z.strictObject({ reference: referenceSchema }).parse(v);
     confirmPayment(key, actor, receipt.reference);

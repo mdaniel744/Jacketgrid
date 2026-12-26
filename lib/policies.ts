@@ -42,7 +42,7 @@ export const descriptions: Record<InfoKey, string> = {
   returns:
     "Find out which jackets can be returned, who pays postage, how to exchange a size and when to expect a refund. Get help with embroidery errors.",
   payments:
-    "See what happens after you choose a payment method, where to check your order status and how to request a change or cancellation.",
+    "Learn how to pay by bank transfer using your emailed invoice, track an order and request a change or cancellation.",
   sizing:
     "Measure your chest, sleeves and favorite jacket. Use product size charts to compare the fit of different racing jackets.",
   care: "Learn how to store racing jackets, protect embroidery and follow fabric-specific care instructions.",
@@ -59,6 +59,7 @@ const jacketGridContact = {
 };
 export const policyDefaults = {
   ...jacketGridContact,
+  shipsFrom: jacketGridContact.address,
   legal: "Business name pending",
   supportHours: "",
   profileConfirmed: false,
@@ -121,6 +122,7 @@ export function publicSettings(s: Settings): Settings {
     phone: "",
     address: "",
     supportHours: "",
+    shipsFrom: s.brand === identity.brand ? policyDefaults.shipsFrom : "",
     ...(s.brand === identity.brand ? jacketGridContact : {}),
     profileConfirmed: false,
   };
@@ -137,8 +139,11 @@ export const topics = [
 ] as const;
 export const helpPath = (topic: (typeof topics)[number]) =>
   "/contact?topic=" + encodeURIComponent(topic) + "#message";
-export const paymentsIntro =
+const previousPayments =
   "Choose a credit card, debit card, Apple Pay, Google Pay, bank transfer or cryptocurrency at checkout. We save your preference when you place an order. No payment is taken.";
+
+export const paymentsIntro =
+  "We accept bank transfers only. After you place an order, our team prepares and emails your invoice with the total in USD, our bank details and your payment reference. We begin processing once we receive your transfer.";
 
 // Replace only the original seed paragraphs. Preserve customized wording.
 const priorCopy: Record<string, string> = {
@@ -176,8 +181,9 @@ const storeCopy: Record<string, string> = {
 export function storePolicies(raw: Record<string, string> = {}) {
   const policies = { ...storeCopy, ...raw };
   if (
+    raw.payments?.trim() === previousPayments ||
     raw.payments?.trim() ===
-    "Choose bank transfer, credit card or cryptocurrency at checkout. Placing your order saves your payment preference and leaves the balance unpaid."
+      "Choose bank transfer, credit card or cryptocurrency at checkout. Placing your order saves your payment preference and leaves the balance unpaid."
   )
     policies.payments = paymentsIntro;
   for (const [key, previous] of Object.entries(priorCopy)) {

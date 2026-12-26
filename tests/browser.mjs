@@ -559,14 +559,7 @@ try {
       );
       assert.deepEqual(
         logos.map((logo) => logo.name),
-        [
-          "Visa",
-          "Mastercard",
-          "Apple Pay",
-          "Google Pay",
-          "Bank transfer",
-          "Cryptocurrency",
-        ],
+        ["Bank transfer"],
       );
       assert(
         logos.every(
@@ -588,15 +581,7 @@ try {
         assert.match(main, /covers return postage/);
       }
       if (url === "/payments")
-        for (const label of [
-          /Awaiting payment/i,
-          /bank transfer/i,
-          /credit card/i,
-          /debit card/i,
-          /Apple Pay/,
-          /Google Pay/,
-          /cryptocurrenc/i,
-        ])
+        for (const label of [/Awaiting payment/i, /bank transfer/i, /invoice/i])
           assert.match(main, label);
       assert.doesNotMatch(main, /SAMPLE PROFILE|turn27\.example|555-0127/i);
       if (process.env.TEST_CAPTURES && pages.indexOf(url) < 4)
@@ -701,7 +686,11 @@ try {
   await page.waitForFunction(
     () => document.querySelector(".inlineForm button")?.innerText === "Remove",
   );
-  assert.match(await text("dialog .totals"), /144/);
+  assert.match(await text("dialog .totals"), /139\.10/);
+  await click(".inlineForm button");
+  await page.waitForFunction(() =>
+    document.querySelector("dialog .totals")?.innerText.includes("$144"),
+  );
   console.log("Bag, quantity controls and embroidery OK");
   const sku = "T27-007-BLACK-M";
   const stock = (key = sku) =>
@@ -785,28 +774,16 @@ try {
             .map((image) => image.getAttribute("src").split("/").pop()),
         ),
       ),
-      [
-        ["visa.svg", "mastercard.svg"],
-        ["visa.svg", "mastercard.svg"],
-        ["apple-pay.svg"],
-        ["google-pay.svg"],
-        ["bank-transfer.svg"],
-        ["crypto.svg"],
-      ],
+      [["bank-transfer.svg"]],
     );
     assert.deepEqual(
       await page.$$eval("input[name=paymentMethod]", (options) =>
         options.map((o) => o.value).sort(),
       ),
-      [
-        "apple_pay",
-        "bank_transfer",
-        "credit_card",
-        "crypto",
-        "debit_card",
-        "google_pay",
-      ],
+      ["bank_transfer"],
     );
+    assert(await page.$eval("input[name=paymentMethod]", (el) => el.checked));
+    assert.match(await text("#checkout"), /invoice/i);
     await click(express);
     await expectTotal(guest ? amount + 19 : amount);
     if (guest) {
@@ -872,8 +849,8 @@ try {
   const { url: order, id: guestId } = await checkout({
     width: 1440,
     guest: true,
-    method: "credit_card",
-    label: /credit card/i,
+    method: "bank_transfer",
+    label: /bank transfer/i,
     amount: 144,
   });
   await stop();
@@ -944,6 +921,35 @@ try {
   await page.waitForSelector(".adminOrder");
   assert((await text(".adminOrder > summary")).includes(guestId));
   assert.match(await text(".adminOrder .orderState"), /Awaiting payment/i);
+  await click(".adminOrder > summary");
+  await click(".invoiceInfo details summary");
+  await page.type(".invoiceInfo input", "Test seller");
+  await page.type(".invoiceInfo textarea", "Test only. No transfer.");
+  await page.waitForSelector(".invoiceInfo iframe");
+  const draft = await page.$eval(".invoiceInfo a", (e) =>
+    e.getAttribute("href"),
+  );
+  assert(
+    draft.startsWith("mailto:") &&
+      draft.includes(guestId) &&
+      !draft.includes("Test"),
+  );
+  assert(
+    (
+      await page.$eval(".invoiceInfo textarea[readonly]", (e) => e.value)
+    ).includes("Test only. No transfer."),
+  );
+  page.once("dialog", (d) => d.accept());
+  await Promise.all([
+    page.waitForNavigation({ waitUntil: "load" }),
+    click(".invoiceInfo > button"),
+  ]);
+  await page.waitForSelector(".adminOrder");
+  assert.equal(inspectOrder(guestId).status, "Awaiting payment");
+  assert.match(await text(".adminOrder > summary"), /Invoice emailed/);
+  const invoiceView = await (await fetch(order)).text();
+  assert.match(invoiceView, /We sent the invoice/);
+  assert(!invoiceView.includes("Test only. No transfer."));
   await click(".adminOrder > summary");
   await page.type(
     ".adminOrder[open] .receivePayment input[name=reference]",
@@ -1066,8 +1072,8 @@ try {
   const accountOrder = await checkout({
     width: 390,
     guest: false,
-    method: "crypto",
-    label: /cryptocurrenc/i,
+    method: "bank_transfer",
+    label: /bank transfer/i,
     amount: 148,
   });
   await goto("/account");

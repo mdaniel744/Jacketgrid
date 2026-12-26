@@ -130,7 +130,16 @@ test("Catalog SEO, images and editorial safeguards", async (t) => {
         if ("hasVariant" in structured) {
           assert.equal(structured.hasVariant.length, p.variants.length);
           for (const variant of structured.hasVariant) {
-            assert(!variant.offers);
+            assert.equal(
+              variant.offers?.availability,
+              "https://schema.org/InStock",
+            );
+            assert.equal(
+              variant.offers?.price,
+              (
+                p.variants.find((v) => v.sku === variant.sku)!.priceCents / 100
+              ).toFixed(2),
+            );
             assert.equal(
               new URL(variant.url).searchParams.get("variant"),
               variant.sku,
@@ -142,7 +151,7 @@ test("Catalog SEO, images and editorial safeguards", async (t) => {
               ),
             );
           }
-        } else assert(!structured.offers);
+        } else assert.equal(structured.offers?.priceCurrency, "USD");
       }
       const baseline = photos.filter(
         (x) => !x.src.startsWith("/catalog-images/"),

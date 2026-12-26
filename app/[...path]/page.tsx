@@ -1,5 +1,5 @@
 import { legacyOriginalsPath } from "../../lib/identity";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { catalog, all, list, orders, doc, orderById, get } from "../../lib/db";
 import { session } from "../../lib/auth";
 import { BuyingGuide } from "../merchandise";
@@ -43,6 +43,7 @@ import { Admin } from "../admin";
 function customerView(o: Order): CustomerOrder {
   return {
     id: o.id,
+    invoiceStatus: o.invoiceStatus,
     status: o.status,
     created: o.created,
     tracking: o.tracking,
@@ -180,6 +181,7 @@ function Data({ value }: { value: unknown }) {
 export default async function Page(props: Props) {
   const { c, key, path, parts, q, p, r, label } = await context(props),
     s = await session();
+  if (path === "/collections/sale" && !r[path]) redirect("/shop");
   if (path === legacyOriginalsPath)
     permanentRedirect(originalsPath + (q.size ? "?" + q : ""));
   if (parts.length === 1 && Object.hasOwn(aliases, key))

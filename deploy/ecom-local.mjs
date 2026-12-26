@@ -135,6 +135,14 @@ export function applyOffers(db, snapshot) {
   const put = db.prepare(
     "INSERT OR REPLACE INTO documents(kind,id,data) VALUES('ecom',?,?)",
   );
+  if (snapshot.allocation && !getDoc.get("config", "confirmedOffers")) {
+    const designs = [...new Set(known.map((v) => v.product))];
+    if (designs.length !== 205 || known.length !== 1341)
+      throw Error("Unexpected catalog size");
+    db.prepare(
+      "INSERT OR IGNORE INTO documents(kind,id,data) VALUES('config','confirmedOffers',?)",
+    ).run(JSON.stringify(designs));
+  }
   if (!previous)
     put.run("binding", JSON.stringify({ store, manifest, marker, offsets }));
   const serialized = JSON.stringify(visible);
