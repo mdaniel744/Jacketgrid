@@ -1,6 +1,6 @@
 # JacketGrid catalog connection
 
-The live store uses jacketgrid.com, English, USD, and /products/ links. The ECOM owner must keep the verified store name, domain and owner membership intact. The sync job never reads customer, order or payment records. Its credential is separate from the Next.js process. Keep the root-only key and private sync state out of the repository.
+The live store uses jacketgrid.com, English, USD, and /products/ links. The ECOM owner must keep the verified store name, domain and owner membership intact. The catalog sync job never reads customer, order or payment records. A separate order job handles only bank-transfer orders as described below. Its credential is separate from the Next.js process. Keep the root-only key and private sync state out of the repository.
 
 The initial import populates empty ECOM catalog tables for this store. Each color and size is a product grouped under its JacketGrid design. Existing published statuses and available quantities are copied as recorded. Imported theme and make labels describe designs. They do not certify a manufacturer, product license or stock count. Google publishing remains a separate decision.
 
@@ -14,6 +14,14 @@ Run from a clean, verified checkout as the deployment operator.
 - `bash deploy/ecom.sh enable` installs the refresh job for the currently deployed commit. Use this after deploying changes to the sync worker.
 - `systemctl start jacketgrid-ecom.service` runs one refresh. Check `journalctl -u jacketgrid-ecom.service` and `systemctl status jacketgrid-ecom.timer` for results.
 - `systemctl disable --now jacketgrid-ecom.timer` pauses polling and retains the last applied local offers.
+
+## Manual invoices in ECOM
+
+After deploying, run `bash deploy/orders.sh enable` once. This checks the pinned store and order columns, then installs a one-minute timer. The storefront process never receives the ECOM credential. The isolated exporter uses only new bank orders with an invoice record and never exports sessions, account passwords or private tracking links. The receiver verifies the store, order identifiers and USD totals. Existing historical orders stay local.
+
+Use **ECOM → Store orders** to locate the original JG number. Verify buyer, billing and delivery addresses, embroidery, discounts, shipping, final amount and USD receiving instructions before manually sending the invoice. Each order has `auto_invoice=false`. ECOM staff notification preferences still apply. Only mark payment as paid after the transfer clears. The storefront uses the ECOM record ID to identify that confirmation. Supply tracking before marking shipped or completed. Unpaid cancellations restore stock once. Refunds do not automatically restock goods. Resolve conflicts between cancelled orders and payments directly with the customer.
+
+Use `journalctl -u jacketgrid-orders.service` for aggregate status. A changed total or missing previously synced order requires manual review. Never clear the order mapping to retry. A failed insert can be retried with the same deterministic identifier. Disable only the order timer with `systemctl disable --now jacketgrid-orders.timer` if reconciliation is necessary.
 
 ## One-time inventory confirmation
 

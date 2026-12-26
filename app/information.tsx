@@ -461,9 +461,12 @@ function OtherPolicies({ c, page }: { c: Catalog; page: InfoKey }) {
           <p>
             Store administrators can review order, contact and service records.
             Approved review text is public on product pages. Orders stay in the
-            store database until removed by an administrator. We share your
-            email and invoice information with our email provider to send bank
-            transfer instructions. We do not ask for your banking login details.
+            store database until removed by an administrator. Our team uses ECOM
+            to manage orders and prepare invoices. We share your contact and
+            address details, selected items, personalization, totals and order
+            status with this service. We share your email and invoice
+            information with our email provider to send bank transfer
+            instructions. We do not ask for your banking login details.
           </p>
           <h2>Delivery and service providers</h2>
           <p>

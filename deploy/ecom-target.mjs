@@ -119,6 +119,9 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
+  void inspectStore();
+}
+async function inspectStore() {
   // Operator-only preflight. Only the approved shared ECOM value is used.
   const key = parseEnv(
     readFileSync("/etc/apex-relay.env", "utf8"),
