@@ -1,17 +1,17 @@
 export const makeCopy: Record<string, string> = {
   "Alfa Romeo":
     "Gold script, a green clover and a round crest share the front of this black Alfa Romeo style racing jacket. See how the larger crest sits on the back.",
-  BMW: "Compare the white BMW Sauber design with the black and pink Petronas jacket. Check the shoulder stripes, chest lettering and sleeve colors.",
+  BMW: "Shop BMW racing jackets from the white Sauber F1 style to the black and pink Petronas bomber. Look for the roundel, shoulder piping and sleeve stripes.",
   Cadillac:
     "Choose a Cadillac style racing jacket by its sleeves. Pink carries cursive lettering, while royal blue pairs with white piping at the shoulders.",
   Chevrolet:
     "The Chevrolet Corvette C1 style jacket pairs red sleeves with a black body. Compare the small crossed flags on the chest with the full emblem on the back.",
   Ferrari:
-    "Explore Ferrari red, pink and black. Compare chest bands on the Vodafone and Santander jackets with the panels on leather-look styles.",
+    "Choose a Ferrari racing jacket in red, pink, white or black. Browse F1 styles, embroidered Vodafone and Santander bombers and leather-look designs.",
   Mazda:
     "The yellow and black RX-8 puts its model name on a wide back stripe. The black MX-5 Miata style jacket takes a quieter approach with gold script.",
   "Mercedes-Benz":
-    "Start with the silver lettering of the black Mercedes-Benz AMG jacket or compare the West McLaren design with red and white team colors.",
+    "Find a Mercedes-Benz racing jacket by its lettering, from silver AMG sleeves to the West bomber. See the McLaren designs in gray or with red accents.",
   Nissan:
     "A red R stands out on the black Nissan GT-R style racing jacket. See the smaller emblem at the nape and check the size chart for shoulder width.",
   Subaru:
@@ -19,9 +19,9 @@ export const makeCopy: Record<string, string> = {
   Volkswagen:
     "Compare Volkswagen jackets in black and navy. On the black design, a small blue chest roundel pairs with a much larger emblem on the back.",
   McLaren:
-    "Compare McLaren orange against a black body with the quieter piping on the black jacket. Check how the chest and sleeve graphics change between designs.",
+    "Browse McLaren F1 jackets in orange and black, with details ranging from white piping and front snaps to large team graphics across the shoulders.",
   "Red Bull":
-    "Explore Red Bull designs from navy and white to the contrasting panels of the leather-look jackets. Check the color at the collar and shoulders.",
+    "Shop Red Bull racing jackets in navy, white, black and blue. Choose a relaxed cotton F1 style or try the navy and cream Oracle leather-look design.",
   Porsche:
     "Explore Porsche racing styles in red, black and yellow. Check the contrast between the sleeves and body and see how each design frames the crest.",
   Ford: "Compare the blue and black Ford GT racing jackets. Use the photos to check the sleeve graphics, then compare the size options for each color.",
@@ -31,7 +31,7 @@ export const makeCopy: Record<string, string> = {
 
 export const categoryCopy: Record<string, string> = {
   "racing-style":
-    "Explore vintage-inspired team jackets in racing colors. Compare the chest graphics on a McLaren design with the familiar stars of Subaru rally.",
+    "Shop new jackets inspired by vintage racing teams, from McLaren F1 orange to Subaru rally blue. Choose by team graphics, sponsor patches and sleeve trim.",
   "leather-look":
     "Compare leather-look jackets by color and fit, from Ferrari pink to black and yellow Porsche styling. See the individual material notes before choosing.",
   "stock-car":
@@ -48,7 +48,7 @@ export const categoryCopy: Record<string, string> = {
   varsity:
     "Choose a relaxed hooded varsity jacket in No. 27 fleece or Night Shift wool blend. Polar Grid offers a regular fit in brushed fleece.",
   vintage:
-    "Washed canvas gives the Speedway 51 jacket a boxy shape. For a different texture, compare Forest Stage corduroy with Coastal Circuit denim.",
+    "Meet the vintage-inspired JacketGrid Originals. Choose the boxy cut of Speedway 51 canvas or Coastal Circuit denim, or a regular fit in Forest Stage corduroy.",
   windbreaker:
     "Choose a relaxed ripstop nylon windbreaker for extra layering room, or try the regular cut of After Hours in taffeta and Turn Four in nylon.",
   pit: "Compare the regular fit of the Harbor GP pit jacket in cotton drill with boxy Ember Works canvas and the relaxed North Arrow jacket in twill.",
@@ -70,11 +70,11 @@ export const categoryCopy: Record<string, string> = {
 
 export const seriesCopy: Record<string, string> = {
   "Formula 1":
-    "Explore Formula 1 style jackets from BMW Sauber white to Red Bull navy and McLaren orange. Compare color panels, sponsor layouts and fits.",
+    "Shop F1 racing jackets by team and color, from Ferrari red to McLaren orange and Red Bull navy. Compare Formula 1 graphics, jacket cuts and size guides.",
   "Auto Racing":
     "Browse track-inspired jackets in Ford GT, Porsche and Holden colors. Compare bold sleeve panels, stitched graphics and leather-look designs.",
   NASCAR:
-    "Browse stock car styles from the graphics of FedEx and Valvoline to the bright M&M’s designs. See how the designs differ across the front and back.",
+    "Find NASCAR-style racing jackets with FedEx and Valvoline graphics, colorful M&M’s patches or cartoon artwork. Explore roomy cotton cuts for layering.",
   Motorcycle:
     "From the orange of Harley-Davidson to Ducati red, browse casual motorcycle styles and our Originals collection. Choose by graphic, cut or color.",
   "Racing Fashion":

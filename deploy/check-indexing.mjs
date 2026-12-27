@@ -82,11 +82,41 @@ async function checkPage(path, agent = "Googlebot") {
   assert.equal(canonical.href, site + path.split("?")[0], path);
   return html;
 }
-await checkPage("/");
+const home = await checkPage("/");
+assert.doesNotMatch(home, /<a\b[^>]*href="\/products\/[^"]+\?color=/);
+const shop = await checkPage("/shop");
+assert.match(shop, /<a\b[^>]*href="\/products\/[^"?]+"/);
+assert.doesNotMatch(shop, /<a\b[^>]*href="\/products\/[^"]+\?color=/);
+for (const [legacy, destination] of [
+  ["/collections/best-sellers", "/collections/originals-picks"],
+  ["/collections/limited-editions", "/collections/trackside-layers"],
+]) {
+  if (!pages.includes(destination)) continue;
+  assert(!pages.includes(legacy));
+  assert(shop.includes('href="' + destination + '"'), destination);
+  const response = await fetch(origin + legacy, {
+    redirect: "manual",
+    signal: AbortSignal.timeout(15000),
+  });
+  await response.body?.cancel();
+  assert.equal(response.status, 308, legacy);
+  assert.equal(
+    new URL(response.headers.get("location"), origin).pathname,
+    destination,
+  );
+  await checkPage(destination);
+}
+const invalid = await fetch(origin + "/shop?page=9999", {
+  redirect: "manual",
+  signal: AbortSignal.timeout(15000),
+});
+await invalid.body?.cancel();
+assert.equal(invalid.status, 404);
 const sample =
   products.find((p) => p.includes("ferrari-racing-leather-look")) ||
   products[0];
 const html = await checkPage(sample);
+assert.doesNotMatch(html, /<a\b[^>]*href="\/shop\?tag=/);
 const variant = html.match(
   /"url":"https:\/\/jacketgrid\.com(\/products\/[^"?]+\?variant=[^"]+)"/,
 )?.[1];

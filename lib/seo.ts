@@ -7,6 +7,7 @@ import {
   link,
 } from "./model";
 import { identity } from "./identity";
+import { shippingDetails, standardReturns } from "./offerPolicies";
 import { confirmed, pages } from "./policies";
 import { routes, pageSize, type Route } from "./shop";
 export const absolute = (c: Catalog, p: string) =>
@@ -28,7 +29,9 @@ export function publicPaths(c: Catalog) {
     "/vehicles",
     guidePath,
     ...Object.keys(pages).map((key) => "/" + key),
-    ...Object.keys(routes(c)),
+    ...Object.values(routes(c))
+      .filter((r) => !r.target)
+      .map((r) => r.path),
     ...c.products.filter((p) => p.status === "published").map((p) => link(p)),
   ];
 }
@@ -57,14 +60,10 @@ export function businessSchema(c: Catalog) {
       areaServed: "US",
     },
     hasMerchantReturnPolicy: {
-      "@type": "MerchantReturnPolicy",
-      applicableCountry: "US",
+      ...standardReturns(s),
+      "@id": absolute(c, "/returns#policy"),
       merchantReturnLink: absolute(c, "/returns"),
-      returnPolicyCategory:
-        "https://schema.org/MerchantReturnFiniteReturnWindow",
-      merchantReturnDays: s.returnDays,
-      returnMethod: "https://schema.org/ReturnByMail",
-      returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
+      restockingFee: 0,
       customerRemorseReturnFees:
         "https://schema.org/ReturnFeesCustomerResponsibility",
       itemDefectReturnFees: "https://schema.org/FreeReturn",
@@ -105,6 +104,12 @@ function groupName(c: Catalog, p: Product) {
 }
 export function schema(c: Catalog, p: Product) {
   const base = absolute(c, link(p));
+  const hasStore = merchantReady(c);
+  // The global policy is emitted on /returns only for a verified store.
+  // Otherwise describe the visible return terms directly on the offer.
+  const hasMerchantReturnPolicy = hasStore
+    ? { "@id": absolute(c, "/returns#policy") }
+    : standardReturns(c.settings);
   const common = {
     brand: /^RC[JA]-/.test(p.theme)
       ? undefined
@@ -154,9 +159,12 @@ export function schema(c: Catalog, p: Product) {
                 price: (v.priceCents / 100).toFixed(2),
                 priceCurrency: c.settings.currency,
                 availability:
-                  "https://schema.org/" + (v.stock ? "InStock" : "OutOfStock"),
+                  "https://schema.org/" +
+                  (v.stock > 0 ? "InStock" : "OutOfStock"),
                 itemCondition: "https://schema.org/NewCondition",
-                seller: merchantReady(c)
+                shippingDetails: shippingDetails(c.settings, v.priceCents),
+                hasMerchantReturnPolicy,
+                seller: hasStore
                   ? { "@id": absolute(c, "/#store") }
                   : undefined,
               },
@@ -174,7 +182,7 @@ export function productData(c: Catalog, p: Product) {
     name: p.name,
     brand: group.brand,
     category: group.category,
-    material: p.material,
+    material: group.material,
     keywords: group.keywords,
     additionalProperty: group.additionalProperty,
     image: group.image,

@@ -27,7 +27,8 @@ import {
   position,
   validText,
 } from "../lib/model";
-import { match, routes, pageSize } from "../lib/shop";
+import { match, routes, pageSize, shopPath, originalsEdits } from "../lib/shop";
+import { collectionGuide } from "../lib/collectionEditorial";
 import { useShop, Grid, Title, Modal, Card, track } from "./client";
 
 const arrivalsPath = "/collections/racing-arrivals";
@@ -188,7 +189,7 @@ export function Home() {
                 {make && (
                   <a
                     className="under selectedMake"
-                    href={motorPath + "/" + slug(make)}
+                    href={shopPath(c, motorPath + "/" + slug(make))}
                   >
                     View all {make} jackets <ArrowRight size={16} />
                   </a>
@@ -285,10 +286,11 @@ export function Home() {
                 <Personal />
               </section>
             );
-          const products = r["/collections/" + k]?.products.slice(0, 4);
+          const path = shopPath(c, "/collections/" + k);
+          const products = r[path]?.products.slice(0, 4);
           return products?.length ? (
             <section className="section" key={k}>
-              <Title name={c.collections[k]} href={"/collections/" + k} />
+              <Title name={r[path].name} href={path} />
               <Grid products={products} />
             </section>
           ) : null;
@@ -340,7 +342,7 @@ export function Teams() {
               <b>{t.competitor.number}</b>
               {t.team}
             </a>
-            <a href={resolve(t).driver}>
+            <a href={shopPath(c, resolve(t).driver)}>
               {t.competitor.name} <ArrowUpRight size={14} />
             </a>
           </div>
@@ -401,14 +403,15 @@ export function Vehicles() {
       </select>
       <a
         className="btn"
-        href={
+        href={shopPath(
+          c,
           model ||
-          (make
-            ? teams.some((t) => t.make === make && t.key.startsWith("RCJ-"))
-              ? motorPath + "/" + slug(make)
-              : resolve(teams.find((t) => t.make === make)!).vehicle
-            : "/vehicles")
-        }
+            (make
+              ? teams.some((t) => t.make === make && t.key.startsWith("RCJ-"))
+                ? motorPath + "/" + slug(make)
+                : resolve(teams.find((t) => t.make === make)!).vehicle
+              : "/vehicles"),
+        )}
       >
         Find gear <ArrowRight size={17} />
       </a>
@@ -533,7 +536,7 @@ function JacketMakes({ path }: { path: string }) {
   const routesByMake = new Map<string, string>();
   const active = new Set(c.products.filter(isMotor).map((p) => p.theme));
   for (const t of c.themes) {
-    if (active.has(t.key)) routesByMake.set(t.make, makePath(t));
+    if (active.has(t.key)) routesByMake.set(t.make, shopPath(c, makePath(t)));
   }
   const all = [...routesByMake].sort(([a], [b]) => a.localeCompare(b, "en"));
   const current = all.find(([, url]) => url === path)?.[0];
@@ -640,6 +643,10 @@ export function Listing({ path, query }: { path: string; query: string }) {
       !["q", "sort", "page"].includes(k) &&
       [...Object.keys(fields), "min", "max", "tag"].includes(k),
   );
+  const guide =
+    page === 1 && !active.length && !q.has("q")
+      ? collectionGuide(path, storeRoutes)
+      : undefined;
   function reset() {
     const next = new URLSearchParams();
     if (q.get("q")) next.set("q", q.get("q")!);
@@ -828,6 +835,30 @@ export function Listing({ path, query }: { path: string; query: string }) {
           </a>
         </nav>
       )}
+      {[
+        originalsPath,
+        "/shop",
+        "/collections/gifts",
+        "/collections/new-arrivals",
+        ...Object.values(originalsEdits).map(([url]) => url),
+      ].includes(path) && (
+        <nav className="chips mb-6" aria-label="Explore collections">
+          {[
+            originalsPath,
+            ...Object.values(originalsEdits).map(([url]) => url),
+            "/collections/gifts",
+            "/collections/new-arrivals",
+          ].map(
+            (url) =>
+              url !== path &&
+              storeRoutes[url] && (
+                <a key={url} href={url}>
+                  {storeRoutes[url].name}
+                </a>
+              ),
+          )}
+        </nav>
+      )}
       {path.startsWith(motorPath) && <JacketMakes path={path} />}
       <div className="listingbar row between">
         <button onClick={() => toggle(!show)}>
@@ -941,15 +972,28 @@ export function Listing({ path, query }: { path: string; query: string }) {
           })}
         </nav>
       )}
+      {guide && (
+        <section className="collectionGuide">
+          <h2>{guide.heading}</h2>
+          <p>{guide.text}</p>
+          <div className="chips">
+            {guide.links.map(({ href, label }) => (
+              <a key={href} href={shopPath(c, href)}>
+                {label}
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
       <div className="chips mt-8">
         {c.categories
           .filter(
             (x) =>
               products.some((p) => p.category === x.key) &&
-              categoryUrl(x) !== path,
+              shopPath(c, categoryUrl(x)) !== path,
           )
           .map((x) => (
-            <a key={x.key} href={categoryUrl(x)}>
+            <a key={x.key} href={shopPath(c, categoryUrl(x))}>
               {x.name}
             </a>
           ))}

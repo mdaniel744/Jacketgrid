@@ -34,7 +34,7 @@ import {
   link,
   slug,
 } from "../../lib/model";
-import { routes } from "../../lib/shop";
+import { routes, match, pageSize, shopPath } from "../../lib/shop";
 import { Bag, Saved } from "../client";
 import { CarJackets, Teams, Vehicles, Listing } from "../discover";
 import { ProductPage } from "../product";
@@ -84,6 +84,25 @@ async function context({ params, searchParams }: Props) {
     key === "products" && parts.length === 2
       ? c.products.find((x) => x.slug === parts[1])
       : undefined;
+  // Only actual list pages exist. A filtered result may have fewer pages
+  // than the category, and must not fall back to the last available one.
+  const listing = r[path];
+  if ((listing || path === "/search") && q.has("page")) {
+    const page = Number(q.get("page"));
+    if (
+      q.getAll("page").length !== 1 ||
+      !Number.isSafeInteger(page) ||
+      page < 1 ||
+      String(page) !== q.get("page")
+    )
+      notFound();
+    if (page > 1) {
+      const source = listing?.products || c.products;
+      const total =
+        q.size === 1 ? source.length : match(source, c, q).rows.length;
+      if ((page - 1) * pageSize(path) >= total) notFound();
+    }
+  }
   const label =
     (path === guidePath ? "How to choose a racing jacket" : undefined) ||
     p?.name ||
@@ -181,6 +200,14 @@ function Data({ value }: { value: unknown }) {
 export default async function Page(props: Props) {
   const { c, key, path, parts, q, p, r, label } = await context(props),
     s = await session();
+  if (
+    r[path]?.target ||
+    ((r[path] || path === "/search") && q.get("page") === "1")
+  ) {
+    const target = shopPath(c, path);
+    if (q.get("page") === "1") q.delete("page");
+    permanentRedirect(target + (q.size ? "?" + q : ""));
+  }
   if (path === "/collections/sale" && !r[path]) redirect("/shop");
   if (path === legacyOriginalsPath)
     permanentRedirect(originalsPath + (q.size ? "?" + q : ""));
@@ -213,7 +240,8 @@ export default async function Page(props: Props) {
   const cat = p && c.categories.find((x) => x.key === p.category);
   const crumbs = [["Home", "/"]];
   function crumb(href: string) {
-    if (r[href]) crumbs.push([r[href].name, href]);
+    const canonical = shopPath(c, href);
+    if (r[canonical]) crumbs.push([r[canonical].name, canonical]);
   }
   if (p && isMotor(p)) {
     crumbs.push(["Motorsport", "/motorsport"]);
@@ -253,7 +281,7 @@ export default async function Page(props: Props) {
       <>
         <Data value={productData(c, p)} />
         <ProductPage
-          id={p.id}
+          product={p}
           query={q.toString()}
           reviews={list<Review>("review")
             .filter(
@@ -359,7 +387,11 @@ export default async function Page(props: Props) {
             {Object.values(r)
               .filter((route) => route.path.startsWith("/vehicles/"))
               .map((route) => (
-                <a key={route.path} id={slug(route.name)} href={route.path}>
+                <a
+                  key={route.path}
+                  id={slug(route.name)}
+                  href={shopPath(c, route.path)}
+                >
                   {route.name}
                 </a>
               ))}
@@ -373,6 +405,7 @@ export default async function Page(props: Props) {
             {Object.values(r)
               .filter(
                 (x) =>
+                  !x.target &&
                   x.path.startsWith("/motorsport/") &&
                   !x.path.startsWith(motorPath + "/"),
               )

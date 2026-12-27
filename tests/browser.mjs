@@ -1,4 +1,5 @@
 import puppeteer from "puppeteer-core";
+import sharp from "sharp";
 import { spawn, execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import fs from "node:fs";
@@ -647,6 +648,8 @@ try {
   assert.match(await text(".stock"), /T27-007-BLACK-M/);
   assert.match(await text(".buy .price"), /129/);
   assert.match(await page.$eval(".zoombtn img", (e) => e.src), /-black-1.webp/);
+  assert.equal(await page.$eval(".zoombtn img", (e) => e.naturalWidth), 1440);
+  assert.equal(await page.$eval(".thumbs img", (e) => e.naturalWidth), 224);
   await click(".buy .under");
   await page.waitForSelector("dialog[open]");
   await page.keyboard.press("Escape");
@@ -1195,11 +1198,11 @@ try {
   }
   await Promise.all([
     page.waitForNavigation({ waitUntil: "load" }),
-    click('.tagLinks a[href*="Silver%20lettering"]'),
+    click('.tagLinks button[name="tag"][value="Silver lettering"]'),
   ]);
   assert.match(await text(".intro h1"), /silver lettering/i);
   assert.match(await text(".products"), /Mercedes-Benz AMG/i);
-  assert.match(await text(".chips"), /Silver lettering/);
+  assert.match(await text("div.chips"), /Silver lettering/);
   await goto("/guides/choosing-a-racing-jacket#embroidery");
   assert.match(await text("#embroidery"), /12 characters/);
   await goto("/shop?page=2");
@@ -1312,7 +1315,25 @@ try {
   for (const file of photos) {
     const res = await fetch(base + "/photos/" + file);
     assert.equal(res.status, 200);
-    await res.arrayBuffer();
+    const bytes = await res.arrayBuffer();
+    if (!file.startsWith("T27-")) continue;
+    const photo = await sharp(Buffer.from(bytes)).metadata();
+    assert.equal(photo.format, "webp", file);
+    assert.equal(photo.width, photo.height, file);
+    assert(photo.width >= 1440, file);
+    assert(photo.xmp?.includes("trainedAlgorithmicMedia"), file);
+    for (const [size, width] of [
+      ["card", 640],
+      ["thumb", 224],
+    ]) {
+      const preview = await fetch(base + "/originals/" + size + "/" + file);
+      assert.equal(preview.status, 200, file);
+      const meta = await sharp(
+        Buffer.from(await preview.arrayBuffer()),
+      ).metadata();
+      assert.equal(meta.width, width, file);
+      assert.equal(meta.height, width, file);
+    }
   }
   assert.deepEqual(faults, []);
   console.log(

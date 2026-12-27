@@ -8,6 +8,7 @@ import "./checkout.css";
 import { catalog } from "../lib/db";
 import { session } from "../lib/auth";
 import { shopper } from "../lib/commerce";
+import { browseCatalog } from "../lib/browse";
 import { Frame } from "./client";
 export const dynamic = "force-dynamic";
 export default async function Layout({
@@ -30,7 +31,7 @@ export default async function Layout({
         />
       </head>
       <body>
-        <Frame c={c} initial={shopper(s, c)}>
+        <Frame c={browseCatalog(c)} initial={shopper(s, c)}>
           {children}
         </Frame>
       </body>

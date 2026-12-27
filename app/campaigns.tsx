@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { link, motorPath, makePath, type Product } from "../lib/model";
 import { useShop } from "./client";
+import { shopPath } from "../lib/shop";
 import "./campaigns.css";
 
 const interval = 6500;
@@ -349,7 +350,7 @@ export function JacketPromos({ jackets }: { jackets: Product[] }) {
         <a
           className={"teamCampaign " + theme}
           key={theme}
-          href={makePath(team)}
+          href={shopPath(c, makePath(team))}
         >
           <img
             src={shot.src}

@@ -17,8 +17,39 @@ import {
   pitCrewPath,
   money,
 } from "../lib/model";
+import { shopPath } from "../lib/shop";
 
 const guide = (anchor: string) => guidePath + "#" + anchor;
+
+// Drop charts use chest circumference. The other charts already list
+// flat width in column two, immediately after the body measurement.
+function jacketDimensions(p: Product, color: string, size: string) {
+  if (!p.variants.some((v) => v.color === color && v.size === size)) return;
+  let width: number, length: number;
+  if (p.drop) {
+    const normalized = (s: string) =>
+      s.replace(/^X{2,}L$/, (label) => label.length - 1 + "XL");
+    const row = p.drop.measurements.find(
+      (r) => normalized(r.size) === normalized(size),
+    );
+    if (!row) return;
+    width = row.chest / 2;
+    length = row.length;
+  } else {
+    const sizes = [...new Set(p.variants.map((v) => v.size))];
+    if (sizes.length !== p.chart.length) return;
+    const row = p.chart[sizes.indexOf(size)];
+    if (!row) return;
+    width = row[1];
+    length = row[3];
+  }
+  if (![width, length].every((v) => Number.isFinite(v) && v > 0)) return;
+  return { width, length };
+}
+
+function measurement(cm: number) {
+  return `${Number((cm / 2.54).toFixed(1))} in (${Number(cm.toFixed(1))} cm)`;
+}
 
 export function garmentDetails(p: Product, cat: Category, color: string) {
   let closure = p.drop ? "" : cat.closure,
@@ -44,12 +75,14 @@ export function ProductFacts({
   p,
   cat,
   color,
+  size,
   theme,
 }: {
   c: Catalog;
   p: Product;
   cat: Category;
   color: string;
+  size?: string;
   theme: Theme;
 }) {
   const { closure, pockets, sleeves } = garmentDetails(p, cat, color);
@@ -57,17 +90,21 @@ export function ProductFacts({
   const sizes = Array.from(
     new Set(p.variants.filter((v) => v.color === color).map((v) => v.size)),
   );
-  const other = c.products.filter(
+  const chartSize = size || "M";
+  const dimensions =
+    cat.type === "jacket" && jacketDimensions(p, color, chartSize);
+  const peers = c.products.filter(
     (x) =>
-      x.id !== p.id &&
       x.category === p.category &&
       isMotor(x) === isMotor(p) &&
       isRacingAccessory(x) === isRacingAccessory(p),
   );
+  const index = peers.findIndex((x) => x.id === p.id);
+  const other = [...peers.slice(index + 1), ...peers.slice(0, index)];
+  const themes = new Map(c.themes.map((t) => [t.key, t]));
   const alternative =
-    other.find((x) =>
-      c.themes.some((t) => t.key === x.theme && t.make === theme.make),
-    ) ||
+    other.find((x) => themes.get(x.theme)?.make === theme.make) ||
+    other.find((x) => themes.get(x.theme)?.series === theme.series) ||
     other.find((x) => x.fit !== p.fit) ||
     other[0];
   const facts = [
@@ -106,6 +143,14 @@ export function ProductFacts({
           ) : null,
         )}
       </dl>
+      {dimensions && (
+        <p>
+          <strong>{size ? `Size ${chartSize}` : "Size M example"}</strong>
+          {" · "}About {measurement(dimensions.width)} across the chest when
+          laid flat and {measurement(dimensions.length)} long. Compare with a
+          jacket you wear over the same layers.
+        </p>
+      )}
       {sleeves === "Long" && (
         <p>
           The {color.toLowerCase()} jersey has long sleeves.{" "}
@@ -137,10 +182,12 @@ export function ProductFacts({
 }
 
 export function ProductTags({
+  c,
   p,
   theme,
   cat,
 }: {
+  c: Catalog;
   p: Product;
   theme: Theme;
   cat: Category;
@@ -148,35 +195,69 @@ export function ProductTags({
   if (!p.tags?.length) return null;
   function target(tag: string) {
     const key = slug(tag);
+    const series = slug(theme.series);
+    if (key === series || key === series + "-style")
+      return resolve(theme).series;
     if (isMotor(p) && key === slug(theme.make)) return makePath(theme);
-    if (key === slug(theme.series)) return resolve(theme).series;
     if (p.id.startsWith("T27-") && key === slug(theme.team))
       return resolve(theme).team;
     if (key === "custom-embroidery" && p.personalizable) return "/personalize";
+    if (key === "jackets" && cat.type === "jacket") return "/jackets";
+    if (key === "racing-jacket" && isMotor(p)) return motorPath;
+    if (key === "racing-cap" && isRacingAccessory(p)) return racingCapsPath;
+    if (key === "team-apparel" && p.drop && isRacingAccessory(p))
+      return "/collections/team-shirts";
+    if (key === "leather-look" && p.collections.includes("leather-look"))
+      return "/collections/leather-look";
     if (key === slug(cat.name)) return categoryUrl(cat);
-    return "/shop?tag=" + encodeURIComponent(tag);
   }
+  const links = new Set<string>();
   return (
-    <nav className="tagLinks" aria-label="Product tags">
+    <section className="tagLinks" aria-label="Product tags">
       <h2>Shop by detail</h2>
-      <div>
-        {p.tags.map((tag) => (
-          <a key={tag} href={target(tag)}>
-            {tag}
-          </a>
-        ))}
-      </div>
-    </nav>
+      <form action="/shop" method="get">
+        {p.tags.map((tag) => {
+          const collection = target(tag);
+          const path = collection && shopPath(c, collection);
+          if (path && !links.has(path)) {
+            links.add(path);
+            return (
+              <a key={tag} href={path}>
+                {tag}
+              </a>
+            );
+          }
+          return (
+            <button type="submit" key={tag} name="tag" value={tag}>
+              {tag}
+            </button>
+          );
+        })}
+      </form>
+    </section>
   );
 }
 
 export function BuyingGuide({ c }: { c: Catalog }) {
   const { settings: s } = c;
+  const browse = (path: string) => shopPath(c, path);
   const product = (id: string) => c.products.find((p) => p.id === id);
   const compare = (id: string) => {
     const p = product(id);
     return p ? <a href={link(p)}>{p.name}</a> : null;
   };
+  const examples = [
+    "RCJ-D-S002",
+    "RCJ-D-S010",
+    "RCJ-D-S035",
+    "T27-002",
+    "T27-003",
+  ].flatMap((id) => {
+    const p = product(id);
+    if (!p) return [];
+    const dimensions = jacketDimensions(p, p.colors[0], "M");
+    return dimensions ? [{ p, ...dimensions }] : [];
+  });
   return (
     <article className="racingGuide">
       <header>
@@ -188,6 +269,7 @@ export function BuyingGuide({ c }: { c: Catalog }) {
         <nav aria-label="Guide sections">
           {[
             ["fit", "Fit and size"],
+            ["styles", "Racing styles"],
             ["layers", "Layers"],
             ["embroidery", "Embroidery"],
             ["racewear", "Caps and racewear"],
@@ -206,14 +288,61 @@ export function BuyingGuide({ c }: { c: Catalog }) {
           Measure straight across from one underarm to the other.
         </p>
         <p>
-          Compare the first measurement with body chest and the second with flat
-          width in the product size guide. A flat width measures only one side.
-          Check the shoulder seams and length before settling on a size.
+          If the size guide lists body chest and flat width, compare each
+          measurement with its own column. For a chart labeled garment
+          measurements, double the flat width to compare it with the chest
+          circumference. For example, 60 cm across the front is 120 cm around.
         </p>
         <p>
-          On the <a href={motorPath}>car racing jackets</a>, switching between
-          inches and centimeters lets you compare the chart with your own tape.
-          Select your size to see the price for that combination.
+          On the <a href={browse(motorPath)}>car racing jackets</a>, switching
+          between inches and centimeters lets you compare the chart with your
+          own tape. Select your size to see the price for that combination.
+        </p>
+        {examples.length > 1 && (
+          <table className="sizeExamples">
+            <caption>Size M examples from the jacket size guides</caption>
+            <thead>
+              <tr>
+                <th scope="col">Jacket</th>
+                <th scope="col">Flat width</th>
+                <th scope="col">Length</th>
+              </tr>
+            </thead>
+            <tbody>
+              {examples.map(({ p, width, length }) => (
+                <tr key={p.id}>
+                  <th scope="row">
+                    <a href={link(p)}>{p.name}</a>
+                  </th>
+                  <td>{measurement(width)}</td>
+                  <td>{measurement(length)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
+      <section id="styles">
+        <h2>How do the racing styles differ?</h2>
+        <p>
+          For <a href={browse("/motorsport/formula-1")}>F1 jackets</a>, look at
+          the shoulder panels and side stripes. If you wear your jacket open,
+          check which graphics cross the zipper. On the{" "}
+          <a href={browse("/motorsport/nascar")}>NASCAR jackets</a>, compare the
+          size of the sponsor lettering on the chest with the artwork across the
+          back.
+        </p>
+        <p>
+          If you like a vintage look, compare the graphics on the{" "}
+          <a href={browse("/jackets/vintage-team-jackets")}>
+            retro team jackets
+          </a>{" "}
+          with the fabric on the{" "}
+          <a href={browse("/jackets/vintage-racing-jackets")}>
+            vintage Originals
+          </a>
+          . Look for the ribs in corduroy, the seams on denim and the way the
+          collar sits on a canvas jacket.
         </p>
       </section>
       <section id="layers">
@@ -247,10 +376,10 @@ export function BuyingGuide({ c }: { c: Catalog }) {
           name usually leaves more space around an existing patch.
         </p>
         <p>
-          Use the <a href="/personalize">embroidery preview</a> to check the
-          spelling, placement and thread color together. You can enter up to 12
-          characters. Custom lettering adds {money(s.embroidery, s)} per item
-          and {c.rules.days} business days to preparation.
+          Use the <a href={browse("/personalize")}>embroidery preview</a> to
+          check the spelling, placement and thread color together. You can enter
+          up to 12 characters. Custom lettering adds {money(s.embroidery, s)}{" "}
+          per item and {c.rules.days} business days to preparation.
         </p>
         <p>
           Check every letter and the size before you confirm. For care, follow
@@ -262,15 +391,23 @@ export function BuyingGuide({ c }: { c: Catalog }) {
         <h2>Which accessories go with the jacket?</h2>
         <p>
           To repeat one detail from a jacket, look for the same crest or a small
-          accent color on the brim of a <a href={racingCapsPath}>racing cap</a>.
-          Check the side and back photos for lettering and the adjustment style.
+          accent color on the brim of a{" "}
+          <a href={browse(racingCapsPath)}>racing cap</a>. Check the side and
+          back photos for lettering and the adjustment style.
         </p>
         <p>
           A sleeveless vest leaves the graphics on a crew shirt visible. Compare
           collar height and how far the shoulder extends on the{" "}
-          <a href={pitCrewPath}>crew shirts and vests</a>. Each item is sold
-          separately.
+          <a href={browse(pitCrewPath)}>crew shirts and vests</a>. Each item is
+          sold separately.
         </p>
+        {product("RCA-BMWSHIRT") && product("RCJ-BMW") && (
+          <p>
+            The {compare("RCA-BMWSHIRT")} has white bands on the navy sleeves.
+            For a different BMW color scheme, the {compare("RCJ-BMW")} pairs
+            pink trim with black.
+          </p>
+        )}
       </section>
     </article>
   );

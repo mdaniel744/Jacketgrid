@@ -1,7 +1,14 @@
 "use client";
 import "./purchase.css";
 import { paymentsIntro } from "../lib/policies";
+import {
+  originalFocus,
+  previewSource,
+  framePhoto,
+  detailScale,
+} from "../lib/originals";
 import { ProductFacts, ProductTags, garmentDetails } from "./merchandise";
+import { routes, shopPath, originalsEdits } from "../lib/shop";
 import { LetterPhoto, stitchView } from "./stitch";
 import {
   timeline,
@@ -30,6 +37,7 @@ import {
 import {
   type Custom,
   type Product,
+  link,
   money,
   optionsFor,
   position,
@@ -346,16 +354,16 @@ function Magnifier({ children }: { children: React.ReactNode }) {
   );
 }
 export function ProductPage({
-  id,
+  product: p,
   query,
   reviews,
 }: {
-  id: string;
+  product: Product;
   query: string;
   reviews: string[];
 }) {
   const { c, s: shopper, open, busy, update } = useShop(),
-    p = c.products.find((x) => x.id === id)!,
+    id = p.id,
     cat = c.categories.find((x) => x.key === p.category)!,
     theme = c.themes.find((x) => x.key === p.theme)!,
     s = c.settings;
@@ -392,6 +400,9 @@ export function ProductPage({
     motor = isMotor(p),
     accessory = isRacingAccessory(p),
     sourced = motor || accessory,
+    makeUrl = shopPath(c, makePath(theme)),
+    modelUrl = shopPath(c, resolve(theme).vehicle),
+    seriesUrl = shopPath(c, resolve(theme).series),
     cap = accessory && p.category === "cap",
     teamShirt = accessory && !!p.drop,
     collection = cap
@@ -421,6 +432,7 @@ export function ProductPage({
     detailIndex = shots.findIndex(
       (photo, i) => i > 0 && photo.src === shots[0].src,
     ),
+    detailFocus = originalFocus(shots[0].src),
     credit = [
       shot.src.startsWith("/media/")
         ? ""
@@ -658,8 +670,16 @@ export function ProductPage({
                 >
                   <img
                     className={i === detailIndex ? "detail" : ""}
+                    style={
+                      i === detailIndex && detailFocus
+                        ? {
+                            transformOrigin: "center",
+                            transform: framePhoto(detailFocus, detailScale),
+                          }
+                        : undefined
+                    }
                     loading={p.drop ? "lazy" : undefined}
-                    src={x.src}
+                    src={previewSource(x.src, "thumb")}
                     title={x.title}
                     alt=""
                   />
@@ -680,11 +700,7 @@ export function ProductPage({
             <a
               className="overline"
               href={
-                motor
-                  ? makePath(theme)
-                  : accessory
-                    ? collection
-                    : resolve(theme).team
+                motor ? makeUrl : accessory ? collection : resolve(theme).team
               }
             >
               {motor
@@ -936,7 +952,14 @@ export function ProductPage({
             {p.description.split(/\n+/).map((part, i) => (
               <p key={i}>{part}</p>
             ))}
-            <ProductFacts c={c} p={p} cat={cat} theme={theme} color={color} />
+            <ProductFacts
+              c={c}
+              p={p}
+              cat={cat}
+              theme={theme}
+              color={color}
+              size={size}
+            />
             {sourced && (
               <p>
                 Independent fan apparel. No manufacturer or team affiliation is
@@ -1031,7 +1054,7 @@ export function ProductPage({
               </p>
             )}
           </details>
-          <ProductTags p={p} theme={theme} cat={cat} />
+          <ProductTags c={c} p={p} theme={theme} cat={cat} />
         </div>
       </div>
       {modal && (
@@ -1082,19 +1105,32 @@ export function ProductPage({
         )}
         <div className="chips">
           {motor ? (
-            <a href={makePath(theme)}>{theme.make}</a>
+            <a href={makeUrl}>{theme.make}</a>
           ) : accessory ? (
             <a href={collection}>{collectionLabel}</a>
           ) : (
             <>
               <a href={originalsPath}>{c.settings.brand} Originals</a>
-              <a href={resolve(theme).driver}>{theme.competitor.name}</a>
+              <a href={resolve(theme).team}>
+                {theme.team} / {theme.competitor.name}
+              </a>
+              {Object.entries(originalsEdits).map(([key, [href, label]]) =>
+                p.collections.includes(key) && routes(c)[href] ? (
+                  <a key={href} href={href}>
+                    {label}
+                  </a>
+                ) : null,
+              )}
             </>
           )}
-          <a href={resolve(theme).vehicle}>
-            {theme.make} {theme.model}
-          </a>
-          <a href={resolve(theme).series}>{theme.series}</a>
+          {sourced && modelUrl !== link(p) && modelUrl !== makeUrl && (
+            <a href={modelUrl}>
+              {theme.make} {theme.model}
+            </a>
+          )}
+          {seriesUrl !== (motor ? makeUrl : collection) && (
+            <a href={seriesUrl}>{theme.series}</a>
+          )}
         </div>
       </section>
       {pairings.length > 0 && (

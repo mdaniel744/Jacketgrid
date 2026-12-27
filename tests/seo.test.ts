@@ -214,7 +214,7 @@ test("Catalog SEO, images and editorial safeguards", async (t) => {
   await t.test(
     "Paginated canonicals, crawlable routes, production-only image sitemap and feed",
     () => {
-      const list = Object.values(routes(c));
+      const list = Object.values(routes(c)).filter((route) => !route.target);
       assert.equal(new Set(list.map((route) => route.intro)).size, list.length);
       const shop = routes(c)["/shop"];
       assert.equal(

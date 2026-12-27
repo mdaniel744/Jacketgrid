@@ -1,6 +1,12 @@
 "use client";
 import { useId } from "react";
 import {
+  originalFocus,
+  previewSource,
+  framePhoto,
+  detailScale,
+} from "../lib/originals";
+import {
   colors,
   type Custom,
   type Shot,
@@ -84,6 +90,7 @@ export function LetterPhoto({
   custom,
   close = false,
   priority = false,
+  thumbnail = false,
   detail = false,
 }: {
   id: string;
@@ -91,6 +98,7 @@ export function LetterPhoto({
   custom?: Custom;
   close?: boolean;
   priority?: boolean;
+  thumbnail?: boolean;
   detail?: boolean;
 }) {
   const uid = useId().replace(/[^A-Za-z0-9]/g, "");
@@ -117,36 +125,28 @@ export function LetterPhoto({
   const scale = close
     ? Math.min(4.4, 65 / w)
     : detail
-      ? 2.05
+      ? detailScale
       : shot.src.includes("cadillac-pink")
         ? 1.27
         : 1;
   const pivot = close
     ? [x, y]
     : detail
-      ? id === "RCA-ALFACAP"
-        ? [45, 45]
-        : [id.startsWith("RCJ-") ? 50 : 60, id === "RCJ-CAD" ? 32 : 34]
+      ? (originalFocus(shot.src) ??
+        (id === "RCA-ALFACAP"
+          ? [45, 45]
+          : [id.startsWith("RCJ-") ? 50 : 60, id === "RCJ-CAD" ? 32 : 34]))
       : [50, 50];
   return (
     <span className="letterPhoto">
       <span
         className="photoSurface"
-        style={{
-          transform:
-            "scale(" +
-            scale +
-            ") translate(" +
-            (50 - pivot[0]) +
-            "%," +
-            (50 - pivot[1]) +
-            "%)",
-        }}
+        style={{ transform: framePhoto(pivot, scale) }}
       >
         <img
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
-          src={shot.src}
+          src={thumbnail ? previewSource(shot.src, "thumb") : shot.src}
           alt={shot.alt}
           title={shot.title || shot.alt}
         />

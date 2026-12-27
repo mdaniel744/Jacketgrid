@@ -1,5 +1,6 @@
 "use client";
 import { identity } from "../lib/identity";
+import { previewSource } from "../lib/originals";
 import "./navigation.css";
 import "./bag.css";
 import { LetterPhoto, placementName, stitchView } from "./stitch";
@@ -58,6 +59,8 @@ import {
   type Custom,
   type Quote,
   type Variant,
+  cardLink,
+  resolve,
   link,
   colors,
   swatch,
@@ -66,7 +69,7 @@ import {
   money,
 } from "../lib/model";
 import { PaymentLogos } from "./paymentOptions";
-import { match, routes } from "../lib/shop";
+import { match, routes, shopPath } from "../lib/shop";
 type Info = {
   c: Catalog;
   s: Shopper;
@@ -175,15 +178,18 @@ function shopNavigation(c: Catalog) {
   const jackets = r[motorPath]?.products || [];
   const originals = r[originalsPath]?.products || [];
   const themes = c.themes.filter((t) => jackets.some((p) => p.theme === t.key));
-  const makes = Array.from(new Map(themes.map((t) => [t.make, makePath(t)])))
+  const makes = Array.from(
+    new Map(themes.map((t) => [t.make, shopPath(c, makePath(t))])),
+  )
     .filter(([, path]) => r[path])
     .sort(([a], [b]) => a.localeCompare(b, "en"));
-  const series = Array.from(new Set(themes.map((t) => t.series)))
-    .sort()
-    .map<MenuLink>((name) => [
-      name,
-      motorPath + "?series=" + encodeURIComponent(name),
-    ]);
+  const series = Array.from(
+    new Map(
+      themes.map((t) => [t.series, shopPath(c, resolve(t).series)] as MenuLink),
+    ),
+  )
+    .filter(([, path]) => r[path])
+    .sort(([a], [b]) => a.localeCompare(b, "en"));
   const available = (links: MenuLink[]) => links.filter(([, path]) => r[path]);
   const categories = (department: string, onlyOriginals = false) =>
     c.categories
@@ -198,7 +204,7 @@ function shopNavigation(c: Catalog) {
           (p) => isMotor(p) || isRacingAccessory(p),
         )
           ? originalsPath + "?category=" + encodeURIComponent(x.key)
-          : categoryUrl(x),
+          : shopPath(c, categoryUrl(x)),
       ]);
   const newStyles = available([
     ["New racing arrivals", "/collections/racing-arrivals"],
@@ -220,10 +226,10 @@ function shopNavigation(c: Catalog) {
   ]);
   const picks = accessories.slice(0, 2).map(([, path]) => r[path].products[0]);
   const allCollections = available(
-    Object.entries(c.collections).map(([key, label]) => [
-      label,
-      "/collections/" + key,
-    ]),
+    Object.entries(c.collections).map(([key, label]) => {
+      const path = shopPath(c, "/collections/" + key);
+      return [r[path]?.name || label, path];
+    }),
   ).filter(
     ([, url]) =>
       ![
@@ -464,7 +470,10 @@ function Header({ panel }: { panel: string }) {
                         {item.picks?.map((p) => (
                           <a className="turnPick" key={p.id} href={link(p)}>
                             <img
-                              src={p.media[p.colors[0]][0].src}
+                              src={previewSource(
+                                p.media[p.colors[0]][0].src,
+                                "card",
+                              )}
                               title={p.media[p.colors[0]][0].title}
                               alt=""
                             />
@@ -581,7 +590,12 @@ function SearchDialog() {
     r = routes(c),
     { rows, approx } = match(c.products, c, new URLSearchParams({ q })),
     matches = Object.values(r)
-      .filter((x) => q.trim() && x.name.toLowerCase().includes(q.toLowerCase()))
+      .filter(
+        (x) =>
+          !x.target &&
+          q.trim() &&
+          x.name.toLowerCase().includes(q.toLowerCase()),
+      )
       .slice(0, 3);
   const suggestions = (
     !q.trim() && r[motorPath] ? rows.filter(({ p }) => isMotor(p)) : rows
@@ -604,7 +618,7 @@ function SearchDialog() {
           if (e.key === "Enter" && suggestions[index]) {
             e.preventDefault();
             const { p, v, size } = suggestions[index];
-            location.href = link(p, v.color, size);
+            location.href = cardLink(p, v.color, size);
           }
         }}
       >
@@ -641,11 +655,11 @@ function SearchDialog() {
       {suggestions.map(({ p, v, size }, i) => (
         <a
           className={"suggest " + (i === index ? "chosen" : "")}
-          href={link(p, v.color, size)}
+          href={cardLink(p, v.color, size)}
           key={p.id}
         >
           <img
-            src={p.media[v.color][0].src}
+            src={previewSource(p.media[v.color][0].src, "thumb")}
             title={p.media[v.color][0].title}
             alt=""
           />
@@ -871,7 +885,7 @@ export function Card({
     sourced = isMotor(p) || isRacingAccessory(p),
     variablePrice = vs.some((v) => v.priceCents !== vs[0].priceCents),
     shots = p.media[color],
-    href = link(p, color, size);
+    href = cardLink(p, color, size);
   async function add(v: Variant) {
     if (await update({ action: "add", item: { sku: v.sku, qty: 1 } })) {
       toggle(false);
@@ -895,7 +909,7 @@ export function Card({
         <a href={href} className={back ? "flipped" : ""}>
           <img
             loading="lazy"
-            src={shots[0].src}
+            src={previewSource(shots[0].src, "card")}
             alt={shots[0].alt}
             title={shots[0].title}
           />
@@ -907,7 +921,7 @@ export function Card({
                   ? { transform: "scale(1.55)", transformOrigin: "43% 43%" }
                   : undefined
               }
-              src={shots[1].src}
+              src={previewSource(shots[1].src, "card")}
               alt={shots[1].alt}
               title={shots[1].title}
             />
@@ -1470,7 +1484,12 @@ export function Bag({
           return (
             <div className="bagItem" key={i} role="group" aria-label={l.name}>
               <a className="bagPhoto" href={href}>
-                <LetterPhoto id={l.id} shot={shot} custom={l.custom} />
+                <LetterPhoto
+                  id={l.id}
+                  shot={shot}
+                  custom={l.custom}
+                  thumbnail
+                />
               </a>
               <div className="bagDetail">
                 <div className="bagName">

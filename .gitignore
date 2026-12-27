@@ -16,6 +16,8 @@ next-env.d.ts
 .next-cart/
 .next-motion/
 .next-jacketgrid/
+public/originals/
+.originals-versions.json
 .store/
 *.sqlite
 *.sqlite-*

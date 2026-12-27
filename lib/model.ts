@@ -391,6 +391,11 @@ export const link = (p: Product, color?: string, size?: string) =>
       slug(color) +
       (size ? "&size=" + encodeURIComponent(size) : "")
     : "");
+// A card's first photo already describes the product's default selection.
+// Keep explicit options on order links, shared URLs and SKU offers.
+export function cardLink(p: Product, color: string, size?: string) {
+  return color === p.colors[0] && !size ? link(p) : link(p, color, size);
+}
 export const timeline = {
   handling: 2,
   standard: [3, 5],

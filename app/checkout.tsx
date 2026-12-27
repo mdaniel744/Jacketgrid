@@ -1,5 +1,6 @@
 "use client";
 import { orderPrefix } from "../lib/identity";
+import { previewSource } from "../lib/originals";
 import { LetterPhoto } from "./stitch";
 import { topics } from "../lib/policies";
 import { PaymentLogos } from "./paymentOptions";
@@ -169,6 +170,7 @@ export function Lines({ q }: { q: Quote }) {
           <span className="orderPreview">
             {x.custom ? (
               <LetterPhoto
+                thumbnail
                 id={x.id}
                 shot={{
                   src: x.image,
@@ -178,7 +180,11 @@ export function Lines({ q }: { q: Quote }) {
                 custom={x.custom}
               />
             ) : (
-              <img src={x.image} title={x.name + " · " + x.color} alt="" />
+              <img
+                src={previewSource(x.image, "thumb")}
+                title={x.name + " · " + x.color}
+                alt=""
+              />
             )}
           </span>
           <div>
